@@ -1,32 +1,36 @@
-import { Text, StyleSheet, View, ImageBackground, Pressable } from 'react-native'
-import React, { Component } from 'react'
-import { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { RootStackParamList } from "@/Navigation";
-import { RootScreens } from "..";
+import * as React from 'react';
+import { View, Image, Text , StyleSheet, ImageBackground } from 'react-native';
+import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
+import { Item_props } from "./Onboarding_list";
+import { Paginator, Paginator_props } from './Paginator';
+// import { NativeStackScreenProps } from "@react-navigation/native-stack";
+// import { RootStackParamList } from "@/Navigation";
+// import { RootScreens } from "..";
 // import assets
 import background from "assets/Background/Onboarding_2_cover.png";
 import Poppins_SemiBold from "assets/Fonts/Poppins/Poppins-SemiBold.ttf";
 import Poppins_Regular from "assets/Fonts/Poppins/Poppins-Regular.ttf";
 import Poppins_Bold from "assets/Fonts/Poppins/Poppins-Bold.ttf";
 
-type Onboarding_2ScreenNavigatorProps = NativeStackScreenProps<
-  RootStackParamList,
-  RootScreens.ONBOARDING_2
->;
+// type Onboarding_2ScreenNavigatorProps = NativeStackScreenProps<
+//   RootStackParamList,
+//   RootScreens.ONBOARDING_2
+// >;
 
-export const Onboarding_2 = ({navigation,} : Onboarding_2ScreenNavigatorProps) => {
+export const Onboarding_2 = ({buttonClick, navigation}: Item_props) => {
     const [fontsLoaded] = useFonts({
-        "Poppins_SemiBold": Poppins_SemiBold,
-        "Poppins_Regular": Poppins_Regular,
-        "Poppins_Bold": Poppins_Bold,
+        "Poppins-SemiBold": Poppins_SemiBold,
+        "Poppins-Regular": Poppins_Regular,
+        "Poppins-Bold": Poppins_Bold,
     })
     if (!fontsLoaded) {
         return (
             <Text>Loading...</Text>
         )
     }
+    const PageOrder = 1;
     return (
       <View style={styles.container_view}>
         <ImageBackground source={background} resizeMode='cover' style={styles.background_image}>
@@ -36,12 +40,13 @@ export const Onboarding_2 = ({navigation,} : Onboarding_2ScreenNavigatorProps) =
                 <Text style={styles.body_text}>Bạn cần gì, RecipeLens đều có hết</Text>
             </SafeAreaView>
             <SafeAreaView style={styles.lower_background_view}>
-                <Pressable onPress={() => navigation.navigate(RootScreens.ONBOARDING_0)}>
-                    <Text style={styles.skip_text}>Skip</Text>
-                </Pressable>
-                <Pressable onPress={() => navigation.navigate(RootScreens.ONBOARDING_2)}>
-                    <Text style={styles.next_text}>Tiếp theo</Text>
-                </Pressable>
+                <View style={styles.text_view}>
+                    <Text onPress={() => {navigation()}} style={styles.skip_text}>Skip</Text>
+                    <Text onPress={() => {buttonClick()}} style={styles.next_text}>Tiếp theo</Text>
+                </View>
+                <View style={styles.paginator_view}>
+                    <Paginator PageOrder={PageOrder}></Paginator>
+                </View>
             </SafeAreaView>
         </ImageBackground>
       </View>
@@ -55,45 +60,57 @@ const styles = StyleSheet.create({
     },
     background_image: {
         flex: 1,
+        backgroundColor: "black",
+        shadowColor: "black",
+        opacity: 0.8,
     },
     upper_background_view: {
-        flex: 15,
+        flex: 9,
         alignItems: "center",
     },
     title_text: {
         marginTop: 16,
         marginBottom: 17,
-        fontFamily: "Poppins_SemiBold",
+        fontFamily: "Poppins-SemiBold",
         fontSize: 27,
         lineHeight: 38,
         color: "#FFF",
     },
     body_text: {
         alignContent: "center",
-        fontFamily: "Poppins_Regular",
+        fontFamily: "Poppins-Regular",
         fontSize: 16,
         lineHeight: 22,
         color: "#FFF",
     },
     lower_background_view: {
         flex: 1,
+        flexWrap: "wrap",
+    },
+    text_view: {
         flexDirection: "row",
         justifyContent: "space-between",
+        width: "100%",
         alignItems: "baseline",
     },
     skip_text: {
         paddingLeft: 37,
-        fontFamily: "Poppins_Bold",
+        fontFamily: "Poppins-Bold",
         fontSize: 18,
         lineHeight: 25,
         color: "#FFF",
     },
     next_text: {
         paddingRight: 37,
-        paddingLeft: 37,
-        fontFamily: "Poppins_Bold",
+        fontFamily: "Poppins-Bold",
         fontSize: 18,
         lineHeight: 25,
         color: "#00D03A",
+    },
+    paginator_view: {
+        flex: 1,
+        flexDirection: "column",
+        justifyContent: "flex-end",
+        alignItems: "center",
     },
 })

@@ -22,9 +22,9 @@ type Onboarding_0ScreenNavigatorProps = NativeStackScreenProps<
 
 export const Onboarding_0 = ({ navigation, }: Onboarding_0ScreenNavigatorProps) => {
     const [fontsLoaded] = useFonts({
-        "Poppins_Black": Poppins_Black,
-        "Poppins_Regular": Poppins_Regular,
-        "Poppins_Bold": Poppins_Bold,
+        "Poppins-Black": Poppins_Black,
+        "Poppins-Regular": Poppins_Regular,
+        "Poppins-Bold": Poppins_Bold,
     })
     if (!fontsLoaded) {
         return (
@@ -43,7 +43,7 @@ export const Onboarding_0 = ({ navigation, }: Onboarding_0ScreenNavigatorProps) 
                 </SafeAreaView>
                 <SafeAreaView style={styles.lower_background_view}>
                     {/* <View style={styles.findMore_button}> */}
-                        <Pressable onPress={() => navigation.navigate(RootScreens.ONBOARDING_1)}
+                        <Pressable onPress={() => navigation.navigate(RootScreens.ONBOARDING_LIST)}
                         style={styles.findMore_button}>
                             <Text style={styles.findMore_text}>Tìm hiểu thêm</Text>
                         </Pressable>
@@ -65,6 +65,8 @@ const styles = StyleSheet.create({
     },
     background_image: {
         flex: 1,
+        shadowColor: "black",
+        shadowOpacity: 0.8,
     },
     upper_background_view: {
         flex: 1,
@@ -77,7 +79,7 @@ const styles = StyleSheet.create({
     },
     slogan_text: {
         alignContent: 'center',
-        fontFamily: 'Poppins_Black',
+        fontFamily: 'Poppins-Black',
         fontSize: 45,
         color: "#fff",
     },
@@ -98,14 +100,14 @@ const styles = StyleSheet.create({
     },
     findMore_text: {
         alignContent: "center",
-        fontFamily: "Poppins_Bold",
+        fontFamily: "Poppins-Bold",
         fontSize: 19,
         lineHeight: 27,
         color: '#fff',
     },
     startNow_text: {
         alignContent: "center",
-        fontFamily: "Poppins_Regular",
+        fontFamily: "Poppins-Regular",
         fontSize: 14,
         color: '#fff',
     },

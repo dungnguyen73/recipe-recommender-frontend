@@ -33,10 +33,23 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/Fonts/Poppins/Poppins-Black.ttf"
+          ]
+        }
+      ]
     ],
     "runtimeVersion": {
       "policy": "sdkVersion"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "2f716002-5f13-40da-b4a4-4559c25b73cc"
+      }
     }
   }
 }
