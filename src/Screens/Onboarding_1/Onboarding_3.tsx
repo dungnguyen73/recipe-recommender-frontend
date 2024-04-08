@@ -1,5 +1,6 @@
 import { Text, Image, StyleSheet, View, ImageBackground, Pressable } from 'react-native'
-import React, { Component } from 'react'
+import React, { Component } from 'react';
+import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
 import { Item_props } from "./Onboarding_list";
@@ -10,6 +11,8 @@ import Raleway_Bold from "assets/Fonts/Raleway/static/Raleway-Bold.ttf";
 import Raleway_Regular from "assets/Fonts/Raleway/static/Raleway-Regular.ttf";
 import Poppins_Bold from "assets/Fonts/Poppins/Poppins-Bold.ttf";
 import { Paginator } from './Paginator';
+import { Button } from '@/Components';
+
 
 export const Onboarding_3 = ({buttonClick, navigation}: Item_props) => {
     const [fontsLoaded] = useFonts({
@@ -23,19 +26,20 @@ export const Onboarding_3 = ({buttonClick, navigation}: Item_props) => {
         )
     }
     const PageOrder = 2;
+   
     return (
       <View style={styles.container_view}>
         <ImageBackground source={background} resizeMode="cover" style={styles.background_image}>
+        <LinearGradient colors={['rgba(0, 0, 0, 0.2)', 'rgba(0, 0, 0, 0.8)']} style={[styles.gradient]}>
             <SafeAreaView style={styles.background_view}>
                 <Image source={logo} resizeMode="cover" style={styles.logo_image}></Image>
                 <Text style={styles.title_text}>Cùng RecipeLens nấu thôi!</Text>
                 <Text style={styles.body_text}>Chọn công thức bạn yêu thích nhất</Text>
-                <Text style={styles.body_text}>RecipeLens đã sẵn sàng!</Text>
-                <Pressable style={styles.start_button}>
-                    <Text style={styles.start_text}>Bắt đầu với RecipeLens</Text>
-                </Pressable>
+                <Text style={[styles.body_text,{marginBottom:40}]}>RecipeLens đã sẵn sàng!</Text>
+                <Button title="Bắt đầu với Recipelens" onPress={() => {navigation()}}></Button>
                 <Paginator PageOrder={PageOrder}></Paginator>
             </SafeAreaView>
+            </LinearGradient>
         </ImageBackground>
       </View>
     )
@@ -50,6 +54,12 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: "black",
         shadowColor: "black",
+    },
+    gradient: {
+        // flexWrap: "wrap",
+        ...StyleSheet.absoluteFillObject,
+        justifyContent: 'center',
+
     },
     background_view: {
         flex: 1,
@@ -74,21 +84,4 @@ const styles = StyleSheet.create({
         lineHeight: 22,
         color: "#FFFEFE",
     },
-    start_button: {
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: 54,
-        width: "90%",
-        borderRadius: 20,
-        marginTop: 40,
-        marginBottom: 15,
-        backgroundColor: '#008000',
-    },
-    start_text: {
-        alignContent: "center",
-        fontFamily: "Poppins-Bold",
-        fontSize: 18,
-        lineHeight: 25,
-        color: "#FFF",
-    }
 })

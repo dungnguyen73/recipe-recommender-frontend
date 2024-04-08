@@ -1,13 +1,6 @@
 import { Text, StyleSheet, View } from 'react-native'
 import React, { Component } from 'react'
 
-// const drawPaginator = () => {
-//     Slides.forEach(
-//         (item) => {
-//             <View style={styles.paginator}></View>
-//         }
-//     )
-// }
 
 export type Paginator_props = {
     PageOrder: number;

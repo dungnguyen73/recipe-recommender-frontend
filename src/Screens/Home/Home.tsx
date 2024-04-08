@@ -2,7 +2,7 @@ import { i18n, LocalizationKey } from "@/Localization";
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { StatusBar } from "expo-status-bar";
-import { HStack, Spinner, Heading } from "native-base";
+import { HStack, Spinner, Heading, Button } from "native-base";
 import { User } from "@/Services";
 
 export interface IHomeProps {
@@ -28,6 +28,7 @@ export const Home = (props: IHomeProps) => {
           <Heading color="primary.500" fontSize="md">
             {data?.username}
           </Heading>
+        
         </>
       )}
     </View>

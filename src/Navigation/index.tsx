@@ -8,6 +8,8 @@ import { Onboarding_0 } from "@/Screens/Onboarding_0"
 import { Onboarding_1, Onboarding_2, Onboarding_list } from "@/Screens/Onboarding_1";
 import { Welcome } from "@/Screens/Welcome";
 import { RootScreens } from "@/Screens";
+import { MainNavigator } from "./Main";
+import { OCameraContainer } from "@/Screens/OpenCamera";
 // import { Onboarding_2 } from "@/Screens/Onboarding_1/Onboarding_2";
 
 export type RootStackParamList = {
@@ -17,6 +19,8 @@ export type RootStackParamList = {
   [RootScreens.ONBOARDING_1]: undefined;
   [RootScreens.ONBOARDING_2]: undefined;
   [RootScreens.ONBOARDING_LIST]: undefined;
+  [RootScreens.OCAMERA]: undefined;
+
 };
 // Create a native stack navigator
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -42,6 +46,10 @@ const ApplicationNavigator = () => {
             name={RootScreens.ONBOARDING_LIST}
             component={Onboarding_list}
           />
+           <RootStack.Screen
+            name={RootScreens.OCAMERA}
+            component={OCameraContainer}
+          />
           {/* <RootStack.Screen
             name={RootScreens.ONBOARDING_1}
             component={Onboarding_1}
@@ -50,9 +58,14 @@ const ApplicationNavigator = () => {
             name={RootScreens.ONBOARDING_2}
             component={Onboarding_2}
           /> */}
-          {/* <RootStack.Screen
+          <RootStack.Screen
             name={RootScreens.MAIN}
-            component={HomeContainer}
+            component={MainNavigator}
+            options={{}}
+          />
+          {/* <RootStack.Screen
+            name={RootScreens.NOTIFY}
+            component={MainNavigator}
             options={{}}
           /> */}
         </RootStack.Navigator>

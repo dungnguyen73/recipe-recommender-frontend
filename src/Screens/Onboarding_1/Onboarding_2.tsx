@@ -62,7 +62,6 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: "black",
         shadowColor: "black",
-        opacity: 0.8,
     },
     upper_background_view: {
         flex: 9,

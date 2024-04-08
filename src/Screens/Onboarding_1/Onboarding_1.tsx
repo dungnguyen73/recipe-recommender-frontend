@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { View, Image, Text , StyleSheet, ImageBackground } from 'react-native';
+import { View, Image, Text, StyleSheet, ImageBackground } from 'react-native';
 import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
@@ -21,7 +21,7 @@ import Poppins_Bold from "assets/Fonts/Poppins/Poppins-Bold.ttf";
 
 // type onPress = () => void;
 
-export const Onboarding_1 = ({buttonClick, navigation}: Item_props) => {
+export const Onboarding_1 = ({ buttonClick, navigation }: Item_props) => {
     const [fontsLoaded] = useFonts({
         "Poppins-SemiBold": Poppins_SemiBold,
         "Poppins-Regular": Poppins_Regular,
@@ -42,14 +42,23 @@ export const Onboarding_1 = ({buttonClick, navigation}: Item_props) => {
                     <Text style={styles.body_text}>chỉ trong vài giây</Text>
                 </SafeAreaView>
                 <SafeAreaView style={styles.lower_background_view}>
-                    <LinearGradient colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 1)']} style={styles.gradient}>
-                        <View style={styles.text_view}>
-                            <Text onPress={() => {navigation()}} style={styles.skip_text}>Skip</Text>
+                    <LinearGradient colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 1)']} style={[styles.gradient]}>
+                        {/* <View style={styles.text_view}>
+                            <Text onPress={() => {navigation()}} style={styles.skip_text}>Bỏ qua</Text>
                             <Text onPress={() => {buttonClick()}} style={styles.next_text}>Tiếp theo</Text>
+                            
                         </View>
-                        <View style={styles.paginator_view}>
-                            <Paginator PageOrder={PageOrder}></Paginator>
+                        <View style={{marginTop: '6%'}}>
+                        <Paginator PageOrder={PageOrder}></Paginator>
+                        </View> */}
+                        <View style={{ flexDirection: 'row', marginTop:'5%' }}>
+                            <View style={[styles.item, { alignItems: 'flex-start', }]}>
+                                <Text onPress={() => { navigation() }} style={styles.skip_text}>Bỏ qua</Text>
+                            </View >
+                            <View style={[styles.item, { alignItems: 'flex-end', }]}><Text onPress={() => { buttonClick() }} style={styles.next_text}>Tiếp theo</Text></View>
+
                         </View>
+                        <View style={{marginTop:'3%'}}><Paginator PageOrder={PageOrder}></Paginator></View>
                     </LinearGradient>
                 </SafeAreaView>
             </ImageBackground>
@@ -66,7 +75,6 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: "black",
         shadowColor: "black",
-        opacity: 0.8,
     },
     upper_background_view: {
         flex: 9,
@@ -89,12 +97,18 @@ const styles = StyleSheet.create({
     },
     lower_background_view: {
         flex: 1,
+        justifyContent: 'center',
+
     },
     gradient: {
-        flex: 1,
-        flexWrap: "wrap",
+        // flexWrap: "wrap",
+        ...StyleSheet.absoluteFillObject,
+        justifyContent: 'center',
+
     },
     text_view: {
+        marginTop: '12%',
+        // backgroundColor: 'red',
         flexDirection: "row",
         justifyContent: "space-between",
         width: "100%",
@@ -120,4 +134,9 @@ const styles = StyleSheet.create({
         justifyContent: "flex-end",
         alignItems: "center",
     },
+    item: {
+        flex: 1,
+        justifyContent: 'center',
+        width: '50%',
+    }
 })
