@@ -13,6 +13,7 @@ import {
   REGISTER,
 } from "redux-persist";
 import { homeReducers, themeReducers } from "./reducers";
+import { TypedUseSelectorHook, useSelector } from "react-redux";
 
 const reducers = combineReducers({
   api: API.reducer,
@@ -45,6 +46,9 @@ const store = configureStore({
     return middlewares;
   },
 });
+
+type RootState = ReturnType<typeof store.getState>
+export const useTypedSelector: TypedUseSelectorHook<RootState> = useSelector
 
 const persistor = persistStore(store);
 

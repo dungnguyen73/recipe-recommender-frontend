@@ -1,16 +1,16 @@
 import { Notify } from "./Notify";
 import React, { useState, useEffect } from "react";
-import { useLazyGetUserQuery } from "@/Services";
+import { useLazyGetRecipeQuery } from "@/Services";
 
 export const NotifyContainer = () => {
-  const [userId, setUserId] = useState("9");
+ // const [userId, setUserId] = useState("1");
 
   const [fetchOne, { data, isSuccess, isLoading, isFetching, error }] =
-    useLazyGetUserQuery();
+  useLazyGetRecipeQuery();
 
   useEffect(() => {
-    fetchOne(userId);
-  }, [fetchOne, userId]);
+    fetchOne();
+  }, [fetchOne]);
 
   return <Notify data={data} isLoading={isLoading} />;
 };

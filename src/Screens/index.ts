@@ -10,5 +10,8 @@ export enum RootScreens {
   CAMERA ='Camera',
   USERPROFILE = 'UserProfile',
   HOME = 'Home',
-  OCAMERA ='OCamera'
+  OCAMERA ='OCamera',
+  DETAIL ='Detail',
+  DETAILALL='RecipeDetail',
+  PROFILE ='Profile'
 }

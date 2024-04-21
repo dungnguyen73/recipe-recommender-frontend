@@ -3,10 +3,10 @@ import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading } from "native-base";
-import { User } from "@/Services";
+import { Recipe } from "@/Services";
 
 export interface INotifyProps {
-  data: User | undefined;
+  data: Recipe | void;
   isLoading: boolean;
 }
 
@@ -26,7 +26,7 @@ export const Notify = (props: INotifyProps) => {
         <>
           <Text>{i18n.t(LocalizationKey.HOME)}</Text>
           <Heading color="primary.500" fontSize="md">
-            {data?.username}
+            {data?.AuthorName}
           </Heading>
         </>
       )}

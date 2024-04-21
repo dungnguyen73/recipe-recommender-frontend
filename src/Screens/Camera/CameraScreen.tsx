@@ -8,12 +8,17 @@ import { Camera, CameraType, FlashMode } from 'expo-camera'
 import * as MediaLibrary from 'expo-media-library'
 import { Button } from "@/Components";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { RouteProp,useRoute } from "@react-navigation/native";
 
 export interface ICameraProps {
   data: User | undefined;
   isLoading: boolean;
 }
-
+type CameraScreenRouteProps = {
+  CAMERA: {
+    authorId: string; // Assuming authorId is of type string
+  };
+};
 
 export const CameraScreen = (props: ICameraProps) => {
   const { data, isLoading } = props;
@@ -62,6 +67,8 @@ export const CameraScreen = (props: ICameraProps) => {
   if (hasCameraPermission === false) {
     return <Text> No access to camera</Text>
   }
+  const route = useRoute<RouteProp<CameraScreenRouteProps, 'CAMERA'>>();
+  const authorId = route.params?.authorId;
   return (
     <View style={styles.container}>
       {!image ?

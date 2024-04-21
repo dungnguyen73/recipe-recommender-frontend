@@ -10,6 +10,11 @@ import { Welcome } from "@/Screens/Welcome";
 import { RootScreens } from "@/Screens";
 import { MainNavigator } from "./Main";
 import { OCameraContainer } from "@/Screens/OpenCamera";
+import { HomeDetails } from "@/Screens/HomeDetails/HomeDetails";
+import { HomeDetailContainer } from "@/Screens/HomeDetails";
+import { RecipeDetailAllContainer } from "@/Screens/RecipeDetailAll";
+import { ProfileDetail } from "@/Screens/ProfileDetail/ProfileDetail";
+import { ProfileDetailContainer } from "@/Screens/ProfileDetail";
 // import { Onboarding_2 } from "@/Screens/Onboarding_1/Onboarding_2";
 
 export type RootStackParamList = {
@@ -19,8 +24,10 @@ export type RootStackParamList = {
   [RootScreens.ONBOARDING_1]: undefined;
   [RootScreens.ONBOARDING_2]: undefined;
   [RootScreens.ONBOARDING_LIST]: undefined;
-  [RootScreens.OCAMERA]: undefined;
-
+  [RootScreens.OCAMERA]: {authorId: string};
+  [RootScreens.DETAIL]: {authorId: number};
+  [RootScreens.DETAILALL]: undefined;
+  [RootScreens.PROFILE]: undefined;
 };
 // Create a native stack navigator
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -50,24 +57,27 @@ const ApplicationNavigator = () => {
             name={RootScreens.OCAMERA}
             component={OCameraContainer}
           />
-          {/* <RootStack.Screen
-            name={RootScreens.ONBOARDING_1}
-            component={Onboarding_1}
+           <RootStack.Screen
+            name={RootScreens.DETAIL}
+            component={HomeDetailContainer}
+            options={{}}
           />
-          <RootStack.Screen
-            name={RootScreens.ONBOARDING_2}
-            component={Onboarding_2}
-          /> */}
+           <RootStack.Screen
+            name={RootScreens.DETAILALL}
+            component={RecipeDetailAllContainer}
+            options={{}}
+          />
+           <RootStack.Screen
+            name={RootScreens.PROFILE}
+            component={ProfileDetailContainer}
+            options={{}}
+          />
           <RootStack.Screen
             name={RootScreens.MAIN}
             component={MainNavigator}
             options={{}}
           />
-          {/* <RootStack.Screen
-            name={RootScreens.NOTIFY}
-            component={MainNavigator}
-            options={{}}
-          /> */}
+         
         </RootStack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>

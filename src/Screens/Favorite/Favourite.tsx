@@ -3,18 +3,18 @@ import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading } from "native-base";
-import { User } from "@/Services";
+// import { User } from "@/Services";
 
 export interface IFavouriteProps {
-  data: User | undefined;
-  isLoading: boolean;
+  // data: User | undefined;
+  //isLoading: boolean;
 }
 
 export const Favourite = (props: IFavouriteProps) => {
-  const { data, isLoading } = props;
+  //const { data, isLoading } = props;
   return (
     <View style={styles.container}>
-      <StatusBar style="auto" />
+      {/* <StatusBar style="auto" />
       {isLoading ? (
         <HStack space={2} justifyContent="center">
           <Spinner accessibilityLabel="Loading posts" />
@@ -29,7 +29,7 @@ export const Favourite = (props: IFavouriteProps) => {
             {data?.username}
           </Heading>
         </>
-      )}
+      )} */}
     </View>
   );
 };

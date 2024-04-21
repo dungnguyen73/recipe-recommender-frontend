@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const slice = createSlice({
   name: "home",
-  initialState: { theme: null, darkMode: null },
+  initialState: { theme: null, darkMode: null, userId: '' },
   reducers: {
     actionA: (state, { payload: { theme, darkMode } }) => {
       if (typeof theme !== "undefined") {
@@ -18,9 +18,14 @@ const slice = createSlice({
         state.darkMode = darkMode;
       }
     },
+    setUser: (state, { payload: {userId} }) => {
+      console.log(333,userId);
+      
+      state.userId = userId;
+    }
   },
 });
 
-export const { actionA, actionB } = slice.actions;
+export const { actionA, actionB, setUser } = slice.actions;
 
 export const homeReducers = slice.reducer;

@@ -1,20 +1,29 @@
 import { Home } from "./Home";
 import React, { useState, useEffect } from "react";
-import { useLazyGetUserQuery } from "@/Services";
+import { useLazyGetRecipeQuery } from "@/Services";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "@/Navigation";
 import { RootScreens } from "..";
+import { useSelector } from "react-redux";
+import { useTypedSelector } from "@/Store";
+
 
 export const HomeContainer = () => {
-  const [userId, setUserId] = useState("9");
+  const userId = useTypedSelector(state => state.home.userId)
 
   const [fetchOne, { data, isSuccess, isLoading, isFetching, error }] =
-    useLazyGetUserQuery();
+  useLazyGetRecipeQuery();
 
   useEffect(() => {
-    fetchOne(userId);
-  }, [fetchOne, userId]);
+    fetchOne();
+  }, [fetchOne]);
 
+    
+useEffect(() => {
+  if (isSuccess) {
+
+  }
+}, []);
 
   return <Home data={data} isLoading={isLoading}  />;
 };
