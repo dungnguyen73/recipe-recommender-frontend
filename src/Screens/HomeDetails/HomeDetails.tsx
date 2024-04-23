@@ -1,135 +1,4 @@
-// // import { i18n, LocalizationKey } from "@/Localization";
-// // import React, { useEffect, useState } from "react";
-// // import { View, Text, StyleSheet, FlatList, Touchable, TouchableOpacity } from "react-native";
-// // import { StatusBar } from "expo-status-bar";
-// // import { HStack, Spinner, Heading, Button } from "native-base";
-// // import { User, Recipe } from "@/Services";
-// // import { RootScreens } from "..";
-// // import { isEmbeddedLaunch } from "expo-updates";
-// // import { useNavigation, NavigationProp } from '@react-navigation/native';
-// // import { RootStackParamList } from "@/Navigation";
-// // import { useSelector } from "react-redux";
-// // import { RouteProp } from "@react-navigation/native";
 
-
-// // export interface IHomeDetailsProps {
-// //   data: User | undefined;
-// //   recipeData: Recipe | undefined;
-// //   isLoading: boolean;
-// //   navigation: any;
-// //   route: any
-// // }
-// // // type Recipe = {
-// // //   id: string,
-// // //   AuthorName: string,
-// // //   RecipeId: number,
-// // //   RecipeCategory: string
-// // // }
-
-// // export const HomeDetails = (props: IHomeDetailsProps) => {
-// //   const { data, isLoading, navigation , route, recipeData} = props;
-// //   //console.log(navigation, route.params);
-// //   const id = route.params;
-// //   console.log(id);
-// //   // const [recipe, setRecipe] = useState<Recipe | null>(null);
-
-// //   // const { authorId } = route.params;
-
-// //   // const getData = async (id: number) => {
-// //   //   try {
-// //   //     const response = await fetch(`http://192.168.0.2:3000/recipes/getbyId/${id}`);
-// //   //     if (!response.ok) {
-// //   //       throw new Error('Failed to fetch recipe');
-// //   //     }
-// //   //     const json = await response.json();
-// //   //     setRecipe(json);
-// //   //   } catch (error) {
-// //   //     console.log('Error fetching recipe:', error);
-// //   //   }
-// //   // }
-
-// //   // useEffect(() => {
-// //   //   getData(authorId);
-// //   // }, [authorId]);
-
-// //   if (!recipeData) {
-// //     return (
-// //       <View style={styles.container}>
-// //         {/* Display loading spinner or placeholder */}
-// //       </View>
-// //     );
-// //   }
-
-// //   const { AuthorName, RecipeId, RecipeCategory } = recipeData;
-// //   console.log("Author Name:", AuthorName);
-// //   console.log("Recipe Id:", RecipeId);
-// //   console.log("Recipe Category:", RecipeCategory);
-
-// //   return (
-// //     <View style={styles.container}>
-
-// //     </View>
-// //   );
-// // };
-
-// // const styles = StyleSheet.create({
-// //   container: {
-// //     flex: 1,
-// //     backgroundColor: "#fff",
-// //     alignItems: "center",
-// //     justifyContent: "center",
-// //   },
-// // });
-
-// import { i18n, LocalizationKey } from "@/Localization";
-// import React from "react";
-// import { View, Text, StyleSheet } from "react-native";
-// import { StatusBar } from "expo-status-bar";
-// import { HStack, Spinner, Heading } from "native-base";
-// import { Recipe, User } from "@/Services";
-
-// export interface IHomeDetails {
-//   data: Recipe | undefined;
-//   isLoading: boolean;
-//   route :any
-// }
-
-// export const HomeDetails = (props: IHomeDetails) => {
-//   const { data, isLoading, route } = props;
-//   console.log(data);
-//  console.log(route.params);
-//   return (
-//     <View style={styles.container}>
-//       <StatusBar style="auto" />
-//       {isLoading ? (
-//         <HStack space={2} justifyContent="center">
-//           <Spinner accessibilityLabel="Loading posts" />
-//           <Heading color="primary.500" fontSize="md">
-//             {i18n.t(LocalizationKey.LOADING)}
-//           </Heading>
-//         </HStack>
-//       ) : (
-//         <>
-//           <Text>{i18n.t(LocalizationKey.HOME)}</Text>
-//           <Heading color="primary.500" fontSize="md">
-//             {data?.AuthorName}
-//           </Heading>
-//         </>
-//       )}
-//       {/* <Text>{data?.AuthorName}</Text> */}
-
-//     </View>
-//   );
-// };
-
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//     backgroundColor: "#fff",
-//     alignItems: "center",
-//     justifyContent: "center",
-//   },
-// });
 import { i18n, LocalizationKey } from "@/Localization";
 import React,{useState} from "react";
 import { View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, TouchableOpacity,  } from "react-native";
@@ -144,12 +13,35 @@ import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import Modal from "react-native-modal";
 import {Button} from "@/Components";
+import { ScrollView } from 'react-native';
+import autoMergeLevel1 from "redux-persist/es/stateReconciler/autoMergeLevel1";
+import {convertTotalTime} from '@/Services/recipe/index'
 export interface IHomeDetails {
   data: Recipe | undefined;
   isLoading: boolean;
   route: any
 }
 const widthImage = Dimensions.get('screen').width - 1;
+function checkImageLink(link: string){
+  if (!link) return ""
+  if (link === "character(0)"){
+      link = "https://media.istockphoto.com/id/1316145932/vi/anh/b%E1%BA%A3ng-xem-tr%C3%AAn-c%C3%B9ng-c%E1%BB%A7a-th%E1%BB%A9c-%C4%83n-cay.jpg?s=612x612&w=is&k=20&c=jpR2SrHobrE2hJF1r7xIovMBTItK7-0JPVYSAMLeHq4=";
+  }
+  else{
+      let imagesstr = link.toString();
+      if(imagesstr[0] !== 'c'){
+          link  = imagesstr.slice(1,-1)
+      }
+      else{
+          let imagesList = imagesstr.slice(2,-2).split(', ')
+          link = imagesList[0]
+      }
+      
+  }
+ 
+  
+  return link;
+}
 
 export const HomeDetails = (props: IHomeDetails) => {
   const navigation = useNavigation();
@@ -161,79 +53,87 @@ export const HomeDetails = (props: IHomeDetails) => {
     navigation.navigate(RootScreens.HOME as never);
   }
   const { data, isLoading, route } = props;
-  console.log(route.params);
-  // console.log(data);
+let imglink = "https://picsum.photos/700";
+  if (data !== undefined){
+
+    imglink = data.Images
+    imglink = checkImageLink(imglink)
+  }
+  const ingredientQuantitiesList = (data !== undefined) ? data?.RecipeIngredientQuantities.toString().slice(3,-2).split('", "'):[];
+  const ingredientPartsList = (data !== undefined) ? data?.RecipeIngredientParts.toString().slice(3,-2).split('", "') :[];
+
+  // console.log(data?.TotalTime);
+  const totaltime = (data !== undefined)
+  ? convertTotalTime(data.TotalTime)
+  : "Figure out yourself!";  
+  // console.log(typeof(totaltime));
   return (
-    <SafeAreaView style={styles.container}>
-      {/* <StatusBar style="auto" />
-      {isLoading ? (
-        <HStack space={2} justifyContent="center">
-          <Spinner accessibilityLabel="Loading posts" />
-          <Heading color="primary.500" fontSize="md">
-            {i18n.t(LocalizationKey.LOADING)}
-          </Heading>
-        </HStack>
-      ) : (
-        <>
-          <Text>{i18n.t(LocalizationKey.HOME)}</Text>
-          <Heading color="primary.500" fontSize="md">
-            {data?.AuthorName}
-          </Heading>
-        </>
-      )} */}
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10, marginVertical: 10 }}>
-        <Pressable onPress={handlePress} >
-          <FontAwesome name="arrow-left" size={24} />
-        </Pressable>
-        <Text style={{ fontSize: 18 }}>Món ăn chi tiết</Text>
-        <Pressable onPress={() => setModalVisible(true)} >
-          <SimpleLineIcons name="options-vertical" size={24} />
-        </Pressable>
-      </View>
-      <ImageBackground
-        source={{ uri: 'https://picsum.photos/700' }}
-        resizeMode="cover"
-        style={styles.cardImage}
-      >
-      </ImageBackground>
-      <Text style={{ fontSize: 24, marginHorizontal: 10, }}>{data?.Name}</Text>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10, marginVertical: 10 }}>
-        <Text>Author: {data?.AuthorName}</Text>
-        <Text>TotalTime: {data?.TotalTime}</Text>
-      </View>
-
-      <Text style={{ marginHorizontal: 10, marginVertical: 10 }}>Description: {data?.Description}</Text>
-      <Text style={{ marginHorizontal: 10 }}> Ingredients: </Text>
-      <Text style={{ marginHorizontal: 10 }}>
-        {data?.RecipeIngredientQuantities.toString().slice(2,-1)}
-      </Text>
-      <Text style={{ marginHorizontal: 10 }}>{data?.RecipeIngredientParts.toString().slice(2,-1)}</Text>
-      <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
-        <Button title="Xem chi tiết" onPress={() => { navigation.navigate(RootScreens.DETAILALL as never); }} ></Button>
-      </View>
-      <Modal 
-      isVisible={modalVisible}
-     // onModalHide={() => setModalVisible(false)}
-     onBackdropPress={toggleModal} // Close modal when clicking outside
-     backdropOpacity={0.5} 
-
-      >
-        <View style={{
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
-          marginTop: 22
-        }}>
-           <View style={styles.modalContainer}>
-            <Text>Home</Text>
-            <Text>Camera</Text>
-            <Text>Favourite</Text>
-            
-          </View> 
+    <ScrollView contentContainerStyle={styles.scrollContainer}>
+      <SafeAreaView style={styles.container}>
+        
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10, marginVertical: 10 }}>
+          <Pressable onPress={handlePress} >
+            <FontAwesome name="arrow-left" size={24} />
+          </Pressable>
+          <Text style={{ fontSize: 18, fontWeight: 600, }}>Món ăn chi tiết</Text>
+          <Pressable onPress={() => setModalVisible(true)} >
+            <SimpleLineIcons name="options-vertical" size={24} />
+          </Pressable>
         </View>
-      </Modal>
-     
-    </SafeAreaView>
+        <ImageBackground
+          source={{ uri: imglink }}
+          resizeMode="cover"
+          style={styles.cardImage}
+        >
+        </ImageBackground>
+        <Text style={{ fontSize: 24, marginHorizontal: 10, }}>{data?.Name}</Text>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10, marginVertical: 10 }}>
+          <Text>Author: {data?.AuthorName}</Text>
+          <Text>{"TotalTime: " + totaltime}</Text>
+        </View>
+
+        <Text style={{ marginHorizontal: 10, marginVertical: 10 }}>Description: {data?.Description}</Text>
+        <Text style={styles.ingredientsTitle}>Ingredients:</Text>
+        <View style={styles.ingredientsList}>
+          {ingredientPartsList.map((ingredient, index) => (
+            <View key={index} style={styles.ingredientItem}>
+              <Text>
+              {"- " +ingredient  + (ingredientQuantitiesList[index] !== undefined ? ( ': ' + ingredientQuantitiesList[index]) : " ")}
+              {index !== ingredientPartsList.length - 1 && '\n '}
+              </Text>
+            </View>
+          ))}
+        </View>
+        {/* <Text style={{ marginHorizontal: 10 }}>
+          {ingredientPartsList}
+          </Text> */}
+        <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
+          <Button title="Xem chi tiết" onPress={() => { navigation.navigate(RootScreens.DETAILALL as never); }} ></Button>
+        </View>
+        <Modal 
+        isVisible={modalVisible}
+      // onModalHide={() => setModalVisible(false)}
+      onBackdropPress={toggleModal} // Close modal when clicking outside
+      backdropOpacity={0.5} 
+
+        >
+          <View style={{
+            flex: 1,
+            justifyContent: "center",
+            alignItems: "center",
+            marginTop: 22
+          }}>
+            <View style={styles.modalContainer}>
+              <Text>Home</Text>
+              <Text>Camera</Text>
+              <Text>Favourite</Text>
+              
+            </View> 
+          </View>
+        </Modal>
+      
+      </SafeAreaView>
+    </ScrollView>
   );
 };
 
@@ -269,5 +169,20 @@ const styles = StyleSheet.create({
   modal: {
     width: 155,
     height: 300
+  },
+  ingredientsTitle: {
+    marginHorizontal: 10,
+    marginTop: 10,
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  ingredientsList: {
+    paddingLeft: 20,
+    marginHorizontal: 10,
+    marginVertical: 10, // Adjust margin top as needed
+  },
+  ingredientItem: {
+    paddingVertical: 2, // Adjust padding as needed
+    
   },
 });

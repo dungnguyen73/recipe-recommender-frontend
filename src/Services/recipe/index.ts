@@ -26,5 +26,31 @@ import { API } from "../base";
     overrideExisting: true,
   });
   
-  export const { useLazyGetRecipeQuery, useLazyGetRecipeIdQuery } = fetchRecipeById;
+  function convertTotalTime(isoTime : string) : Promise<String> {
+    // Check if isoTime is provided and in the correct format
+    if (!isoTime || !/^PT(\d+H)?(\d+M)?$/.test(isoTime)) {
+      return 'Invalid format';
+    }
   
+    // Extract hours and minutes from the ISO format
+    const match = isoTime.match(/^PT(?:(\d+)H)?(?:(\d+)M)?$/);
+    const hours = match[1] ? parseInt(match[1]) : 0;
+    const minutes = match[2] ? parseInt(match[2]) : 0;
+  
+    // Construct the comprehensive format string
+    let comprehensiveFormat = '';
+    if (hours > 0) {
+      comprehensiveFormat += `${hours} hour${hours > 1 ? 's' : ''}`;
+    }
+    if (minutes > 0) {
+      if (comprehensiveFormat) {
+        comprehensiveFormat += ' ';
+      }
+      comprehensiveFormat += `${minutes} minute${minutes > 1 ? 's' : ''}`;
+    }
+  
+    return comprehensiveFormat;
+  }
+
+  export const { useLazyGetRecipeQuery, useLazyGetRecipeIdQuery } = fetchRecipeById;
+  export { convertTotalTime };

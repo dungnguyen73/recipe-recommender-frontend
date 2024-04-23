@@ -17,6 +17,11 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { Card } from 'react-native-paper';
 import { CardRecipe } from "@/Components";
 import { useDispatch } from "react-redux";
+
+
+import RecipeCategoriesComponent from "./CategoriesDisplay"
+import RecommendedRecipeDisplay from "./RecommendRecipesDisplay"
+import HomeDetailContainer from "../HomeDetails/HomeDetailsContainer"
 export interface IHomeProps {
   data: Recipe | any;
   isLoading: boolean;
@@ -58,17 +63,17 @@ export const Home = (props: IHomeProps) => {
     <SafeAreaView style={styles.container}>
 
 
-      <Text style={{ marginLeft: '5%' }}>Recipes chào bạn</Text>
-      <Text style={{ marginLeft: '5%', fontSize: 24, marginVertical: 10 }}>Hôm nay bạn muốn {'\n'} nấu món gì?</Text>
+      <Text style={{ marginLeft: '5%' , marginTop: 12}}>Recipes chào bạn</Text>
+      <Text style={{ marginLeft: '5%', fontSize: 24, marginVertical: 10, fontWeight: "bold" }}>Hôm nay bạn muốn {'\n'}nấu món gì? 🤔 </Text>
 
 
 
       {/* <Stack alignItems="center">
-     <InputGroup>
-     <Input w={{base: "70%", md: "100%"}} placeholder="search" />
-     
+    <InputGroup>
+    <Input w={{base: "70%", md: "100%"}} placeholder="search" />
+    
       <Button >Hi</Button>
-     </InputGroup>
+    </InputGroup>
      </Stack> */}
       <View style={{ justifyContent: 'center', alignItems: 'center', flex: 1 }}>
         <Box alignItems="center" style={styles.inputContainer}>
@@ -76,43 +81,30 @@ export const Home = (props: IHomeProps) => {
           {/* <InputRightAddon children={""}  style={{marginLeft: 20}}/> */}
           <Button style={{ marginLeft: 20 }}>Hi</Button>
         </Box>
-        <Box style={styles.catalogContainer}>
-          <Text style={{ marginRight: '40%', fontSize: 20 }}>Danh mục món ăn</Text>
-          <Text>Xem thêm</Text>
+
+
+        <Box style = {styles.CategoryDisplay}>
+            <RecipeCategoriesComponent/>
         </Box>
 
         <Box style={styles.catalogContainer}>
           <Text style={{ marginRight: '40%', fontSize: 20 }}>Có thể bạn thích</Text>
           <Text >Xem thêm</Text>
+          <Box>
+            {/* let recipesList = fetch('http://localhost:3000/recipes').then( ) */}
+            {/* <RecommendedRecipeDisplay/> */}
+            {/* <HomeDetailContainer/> */}
+          </Box>
         </Box>
 
 
         <FlatList data={data} keyExtractor={item => item.RecipeId.toString()} numColumns={2} renderItem={({ item }) => (
-          //    <TouchableOpacity
-          //    key={item.RecipeId}
-          //    onPress={() => {
-          //      navigation.navigate(RootScreens.DETAIL,{authorId: item?.RecipeId});
-          //      //console.log(item._id);
-          //      setUser(item._id)
-          //    }}
-          //  >
-          //       <Text >
-          //         {item.AuthorName}
-          //       </Text>
-          //     </TouchableOpacity>
-          // <Pressable onPress={() => navigation.navigate(RootScreens.MAIN as never)}>
-          //   <Card style={{ width: 180, margin: 5 }}>
-          //     <Card.Cover source={{ uri: 'https://picsum.photos/700' }} />
-          //     <View style={styles.titleContainer}>
-          //       <Card.Title title={item.Name} titleStyle={{ color: "#f00" }} />
-          //     </View>
-          //   </Card>
-          // </Pressable>
+          
           <CardRecipe
             onPress={() => {
                //navigation.navigate(RootScreens.MAIN as never);
               console.log(222,item?.RecipeId);
-               dispatch(setUser({userId: item?.RecipeId}));
+                dispatch(setUser({userId: item?.RecipeId}));
               navigation.navigate(RootScreens.DETAIL,{authorId: item?.RecipeId});
               
             }
@@ -120,7 +112,7 @@ export const Home = (props: IHomeProps) => {
 
             name={item.Name} 
            //  link={item.Images.toString().slice(0,-1)}
-            link="https://picsum.photos/700"
+            link = {item.Images} 
             />
 
 
@@ -139,7 +131,7 @@ const styles = StyleSheet.create({
   },
   inputContainer: {
     flexDirection: 'row',
-    marginVertical: 10
+    marginVertical: 10,
   },
   titleContainer: {
     position: 'absolute',
@@ -156,5 +148,8 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     paddingHorizontal:5
 
-  }
+  },
+  CategoryDisplay:{
+
+  },
 });
