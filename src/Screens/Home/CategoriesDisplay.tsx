@@ -1,11 +1,16 @@
 import * as React from "react";
 import { View, StyleSheet, Image, Text , ScrollView } from "react-native";
-
-interface CategoryItemProps {
+import { useNavigation, NavigationProp } from '@react-navigation/native';
+import { RootStackParamList } from "@/Navigation";
+import { Pressable, PressableProps } from "react-native";
+import { RootScreens } from "..";
+interface CategoryItemProps extends PressableProps {
   imageUri: string;
   title: string;
+  
 }
-
+type HomeScreenNavigationProp = NavigationProp<RootStackParamList>;
+const navigation = useNavigation<HomeScreenNavigationProp>();
 function RecipeCategoriesComponent() {
   return (
     <View style={styles.componentstyle}>
@@ -22,23 +27,27 @@ function RecipeCategoriesComponent() {
             <ScrollView horizontal style={styles.scrollView}> 
                 <>
                     <CategoryItem
-                    imageUri="https://cdn.builder.io/api/v1/image/assets/TEMP/2356e5b8c79dae7e7b46dc36bc085daea486ac3974f03f604ed6d35540cb7c94?"
-                    title="Bữa sáng"
+                    imageUri="https://www.foodiesfeed.com/wp-content/uploads/2015/05/proper-healthy-breakfast-eggs-beans-and-vegetables.jpg"
+                    title="Bữa sáng" 
+                    // onPress={() => {
+                    //     navigation.navigate(RootScreens.SEARCHRESULT);
+                    //   }
+                    // }  
                     />
                     <CategoryItem
-                    imageUri="https://cdn.builder.io/api/v1/image/assets/TEMP/f06b92e51a50e747ac50916fb718d7453db7133698d334b613bb95f697279b40?"
+                    imageUri="https://www.foodiesfeed.com/wp-content/uploads/2021/01/korean-spicy-seafood-soup-with-king-prawns.jpg"
                     title="Bữa trưa"
                     />
                     <CategoryItem
-                    imageUri="https://cdn.builder.io/api/v1/image/assets/TEMP/ed81a25ee194665c5fd658d1c6dc136568270594d2c598d22c961614926fb2b1?"
+                    imageUri="https://www.foodiesfeed.com/wp-content/uploads/2023/08/grilled-crispy-pork-with-rice.jpg"
                     title="Bữa tối"
                     />
                     <CategoryItem
-                    imageUri="https://media.istockphoto.com/id/1447673516/vi/anh/b%C3%A1nh-pudding-caramel-kem-v%E1%BB%9Bi-s%E1%BB%91t-caramel-trong-%C4%91%C4%A9a.jpg?s=612x612&w=is&k=20&c=_tAYeYkTn2Yh1eBBSA8Vvg8lbSpIiD0U_3D-SEUwYM0="
+                    imageUri="https://www.foodiesfeed.com/wp-content/uploads/2023/04/fresh-fruit-salad-with-mint.jpg"
                     title="Tráng miệng"
                     />
                     <CategoryItem
-                    imageUri="https://cdn.builder.io/api/v1/image/assets/TEMP/ca046a62429c37a5d23bb1958ac42ad182f0ee37fd489e5948612e413e1fc012?"
+                    imageUri="https://www.foodiesfeed.com/wp-content/uploads/2020/04/gin-and-tonic-cocktail-with-orange-and-thyme.jpg"
                     title="Đồ uống"
                     />
                 </>
@@ -48,12 +57,14 @@ function RecipeCategoriesComponent() {
   );
 }
 
-function CategoryItem({ imageUri, title }: CategoryItemProps) {
+function CategoryItem({ imageUri, title, onPress}: CategoryItemProps) {
   return (
+    // <Pressable onPress={onPress}>
     <View style={styles.categoryItem}>
       <Image source={{ uri: imageUri }} style={styles.image} />
       <Text style={styles.title}>{title}</Text>
     </View>
+    // </Pressable>
   );
 }
 
@@ -66,7 +77,7 @@ const styles = StyleSheet.create({
   },
   categoryItem: {
     alignItems: "center",
-    marginRight: 16,
+    marginRight: 18,
   },
   image: {
     width: 100,

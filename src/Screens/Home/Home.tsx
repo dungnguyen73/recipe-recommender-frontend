@@ -90,11 +90,6 @@ export const Home = (props: IHomeProps) => {
         <Box style={styles.catalogContainer}>
           <Text style={{ marginRight: '40%', fontSize: 20 }}>Có thể bạn thích</Text>
           <Text >Xem thêm</Text>
-          <Box>
-            {/* let recipesList = fetch('http://localhost:3000/recipes').then( ) */}
-            {/* <RecommendedRecipeDisplay/> */}
-            {/* <HomeDetailContainer/> */}
-          </Box>
         </Box>
 
 
@@ -102,16 +97,12 @@ export const Home = (props: IHomeProps) => {
           
           <CardRecipe
             onPress={() => {
-               //navigation.navigate(RootScreens.MAIN as never);
-              console.log(222,item?.RecipeId);
                 dispatch(setUser({userId: item?.RecipeId}));
               navigation.navigate(RootScreens.DETAIL,{authorId: item?.RecipeId});
               
             }
             }
-
             name={item.Name} 
-           //  link={item.Images.toString().slice(0,-1)}
             link = {item.Images} 
             />
 

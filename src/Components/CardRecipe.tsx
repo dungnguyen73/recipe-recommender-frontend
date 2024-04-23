@@ -3,36 +3,18 @@ import { View, StyleSheet, ImageBackground , Text, Dimensions} from "react-nativ
 import { Pressable, PressableProps } from "react-native";
 import { IconButtonProps } from "react-native-paper";
 import { SafeAreaView } from "react-native-safe-area-context";
-
+import {checkImageLink} from "@/Services/recipe/index"
 interface CardRecipeProps extends PressableProps {
     name?: string,
     link?: string
 }
 
-function checkImageLink(link: string){
-    if (!link) return ""
-    if (link === "character(0)"){
-        link = "https://img.sndimg.com/food/image/upload/w_555,h_416,c_fit,fl_progressive,q_95/v1/img/recipes/54/12/12/GYTjm2vrT4eXIxEV7GjV_Finished-Cookies-4.jpg";
-    }
-    else{
-        let imagesstr = link.toString();
-        if(imagesstr[0] != 'c'){
-            link  = imagesstr.slice(1,-1)
-        }
-        else{
-            let imagesList = imagesstr.slice(2,-2).split(', ')
-            link = imagesList[0]
-        }
-        
-    }
-   
-    
-    return link;
-}
+
 
 const widthCard = Dimensions.get('screen').width /2 -10;
 const CardRecipe: React.FC<CardRecipeProps> = ({ name, onPress , link}) => {
     link = checkImageLink(link);
+    // console.log(link)
     return (
         <Pressable onPress={onPress}>
                <View style={styles.container}>

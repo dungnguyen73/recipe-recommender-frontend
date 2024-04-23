@@ -16,32 +16,14 @@ import {Button} from "@/Components";
 import { ScrollView } from 'react-native';
 import autoMergeLevel1 from "redux-persist/es/stateReconciler/autoMergeLevel1";
 import {convertTotalTime} from '@/Services/recipe/index'
+import {checkImageLink} from "@/Services/recipe/index"
 export interface IHomeDetails {
   data: Recipe | undefined;
   isLoading: boolean;
   route: any
 }
 const widthImage = Dimensions.get('screen').width - 1;
-function checkImageLink(link: string){
-  if (!link) return ""
-  if (link === "character(0)"){
-      link = "https://media.istockphoto.com/id/1316145932/vi/anh/b%E1%BA%A3ng-xem-tr%C3%AAn-c%C3%B9ng-c%E1%BB%A7a-th%E1%BB%A9c-%C4%83n-cay.jpg?s=612x612&w=is&k=20&c=jpR2SrHobrE2hJF1r7xIovMBTItK7-0JPVYSAMLeHq4=";
-  }
-  else{
-      let imagesstr = link.toString();
-      if(imagesstr[0] !== 'c'){
-          link  = imagesstr.slice(1,-1)
-      }
-      else{
-          let imagesList = imagesstr.slice(2,-2).split(', ')
-          link = imagesList[0]
-      }
-      
-  }
- 
-  
-  return link;
-}
+
 
 export const HomeDetails = (props: IHomeDetails) => {
   const navigation = useNavigation();
@@ -57,6 +39,7 @@ let imglink = "https://picsum.photos/700";
   if (data !== undefined){
 
     imglink = data.Images
+    console.log(imglink);
     imglink = checkImageLink(imglink)
   }
   const ingredientQuantitiesList = (data !== undefined) ? data?.RecipeIngredientQuantities.toString().slice(3,-2).split('", "'):[];
