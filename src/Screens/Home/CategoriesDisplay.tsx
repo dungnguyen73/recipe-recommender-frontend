@@ -9,8 +9,8 @@ interface CategoryItemProps extends PressableProps {
   title: string;
   
 }
-type HomeScreenNavigationProp = NavigationProp<RootStackParamList>;
-const navigation = useNavigation<HomeScreenNavigationProp>();
+// type HomeScreenNavigationProp = NavigationProp<RootStackParamList>;
+// const navigation = useNavigation<HomeScreenNavigationProp>();
 function RecipeCategoriesComponent() {
   return (
     <View style={styles.componentstyle}>

@@ -21,7 +21,7 @@ import { useDispatch } from "react-redux";
 
 import RecipeCategoriesComponent from "./CategoriesDisplay"
 import RecommendedRecipeDisplay from "./RecommendRecipesDisplay"
-import HomeDetailContainer from "../HomeDetails/HomeDetailsContainer"
+// import HomeDetailContainer from "../HomeDetails/HomeDetailsContainer"
 export interface IHomeProps {
   data: Recipe | any;
   isLoading: boolean;
