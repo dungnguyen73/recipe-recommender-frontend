@@ -1,6 +1,5 @@
 import { API } from "../base";
 
-
   export interface Recipe {
     id: string,
     AuthorName: string,
@@ -21,6 +20,9 @@ import { API } from "../base";
       }),
       getRecipeId: build.query<Recipe, string>({
         query: (id) => `recipes/${id}`,
+      }),
+      searchByCategory: build.query<Recipe, string>({
+        query: (name) => `recipes/?text=${name}`,
       }),
     }),
     overrideExisting: true,
@@ -76,5 +78,5 @@ import { API } from "../base";
     return link;
 }
 
-  export const { useLazyGetRecipeQuery, useLazyGetRecipeIdQuery } = fetchRecipeById;
+  export const { useLazyGetRecipeQuery, useLazyGetRecipeIdQuery,useLazySearchByCategoryQuery } = fetchRecipeById;
   export { convertTotalTime , checkImageLink};

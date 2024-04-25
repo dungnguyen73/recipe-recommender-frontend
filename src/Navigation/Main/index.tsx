@@ -37,17 +37,16 @@ export const MainNavigator = () => {
         //   tabBarLabelPosition: "beside-icon",
         }}
       />
-      <Tab.Screen
-        name={RootScreens.NOTIFY}
-        component={NotifyContainer}
+       <Tab.Screen
+        name={RootScreens.FAVOURITE}
+        component={FavouriteContainer}
         options={{
             tabBarIcon:({color, size}) =>(
-                <Ionicons name="notifications" size={size} color={color} />
+                <AntDesign name="heart" size={size} color={color} />
             )
-        //   tabBarIconStyle: { display: "none" },
-        //   tabBarLabelPosition: "beside-icon",
         }}
       />
+     
         <Tab.Screen
         name={RootScreens.CAMERA}
         component={CameraContainer}
@@ -62,12 +61,14 @@ export const MainNavigator = () => {
         }}
       />
         <Tab.Screen
-        name={RootScreens.FAVOURITE}
-        component={FavouriteContainer}
+        name={RootScreens.NOTIFY}
+        component={NotifyContainer}
         options={{
             tabBarIcon:({color, size}) =>(
-                <AntDesign name="heart" size={size} color={color} />
+                <Ionicons name="notifications" size={size} color={color} />
             )
+        //   tabBarIconStyle: { display: "none" },
+        //   tabBarLabelPosition: "beside-icon",
         }}
       />
        <Tab.Screen

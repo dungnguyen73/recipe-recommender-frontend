@@ -14,5 +14,7 @@ export enum RootScreens {
   DETAIL ='Detail',
   DETAILALL='RecipeDetail',
   PROFILE ='Profile',
-  SEARCHRESULT = 'SearchResult'
+  SEARCHRESULT = 'SearchResult',
+  SEARCHINPUT ='SearcgInput',
+  AUTHEN ='Authen'
 }

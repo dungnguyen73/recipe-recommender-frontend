@@ -68,7 +68,7 @@ export const Onboarding_list = ({navigation,}: Onboarding_ListScreenNavigatorPro
     }
 
     const SreensNavigation = () => {
-        navigation.navigate(RootScreens.MAIN);
+        navigation.navigate(RootScreens.AUTHEN);
     }
 
     return (

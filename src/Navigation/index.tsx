@@ -16,6 +16,8 @@ import { RecipeDetailAllContainer } from "@/Screens/RecipeDetailAll";
 import { ProfileDetail } from "@/Screens/ProfileDetail/ProfileDetail";
 import { ProfileDetailContainer } from "@/Screens/ProfileDetail";
 import { SearchResultContainer } from "@/Screens/SearchResultsDisplay";
+import { SearchInputContainer } from "@/Screens/SearchInput";
+import { AuthenContainer } from "@/Screens/Authen";
 // import { Onboarding_2 } from "@/Screens/Onboarding_1/Onboarding_2";
 
 export type RootStackParamList = {
@@ -30,6 +32,8 @@ export type RootStackParamList = {
   [RootScreens.DETAILALL]: undefined;
   [RootScreens.PROFILE]: undefined;
   [RootScreens.SEARCHRESULT]: undefined;
+  [RootScreens.SEARCHINPUT]: undefined;
+  [RootScreens.AUTHEN]: undefined;
 };
 // Create a native stack navigator
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -80,6 +84,17 @@ const ApplicationNavigator = () => {
               component={SearchResultContainer}
               options={{}}
           />
+           <RootStack.Screen
+              name={RootScreens.SEARCHINPUT}
+              component={SearchInputContainer}
+              options={{}}
+          />
+           <RootStack.Screen
+              name={RootScreens.AUTHEN}
+              component={AuthenContainer}
+              options={{}}
+          />
+
 
           <RootStack.Screen
             name={RootScreens.MAIN}

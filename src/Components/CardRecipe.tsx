@@ -11,7 +11,7 @@ interface CardRecipeProps extends PressableProps {
 
 
 
-const widthCard = Dimensions.get('screen').width /2 -10;
+const widthCard = Dimensions.get('screen').width /2 - Dimensions.get('screen').width * 0.06;
 const CardRecipe: React.FC<CardRecipeProps> = ({ name, onPress , link}) => {
     link = checkImageLink(link);
     // console.log(link)
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems:'center',
          height: 60,
-         width:200
+         width:190
     },
 })
 export default CardRecipe;

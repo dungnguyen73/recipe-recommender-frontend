@@ -1,7 +1,7 @@
 
 import { i18n, LocalizationKey } from "@/Localization";
-import React,{useState} from "react";
-import { View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, TouchableOpacity,  } from "react-native";
+import React, { useState } from "react";
+import { View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, TouchableOpacity, } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Icon, Box, } from "native-base";
 import { Recipe, } from "@/Services";
@@ -12,11 +12,11 @@ import { SimpleLineIcons } from '@expo/vector-icons';
 import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import Modal from "react-native-modal";
-import {Button} from "@/Components";
+import { Button } from "@/Components";
 import { ScrollView } from 'react-native';
 import autoMergeLevel1 from "redux-persist/es/stateReconciler/autoMergeLevel1";
-import {convertTotalTime} from '@/Services/recipe/index'
-import {checkImageLink} from "@/Services/recipe/index"
+import { convertTotalTime } from '@/Services/recipe/index'
+import { checkImageLink } from "@/Services/recipe/index"
 export interface IHomeDetails {
   data: Recipe | undefined;
   isLoading: boolean;
@@ -35,34 +35,35 @@ export const HomeDetails = (props: IHomeDetails) => {
     navigation.navigate(RootScreens.HOME as never);
   }
   const { data, isLoading, route } = props;
-let imglink = "https://picsum.photos/700";
-  if (data !== undefined){
+  let imglink = "https://picsum.photos/700";
+  if (data !== undefined) {
 
     imglink = data.Images
     console.log(imglink);
     imglink = checkImageLink(imglink)
   }
-  const ingredientQuantitiesList = (data !== undefined) ? data?.RecipeIngredientQuantities.toString().slice(3,-2).split('", "'):[];
-  const ingredientPartsList = (data !== undefined) ? data?.RecipeIngredientParts.toString().slice(3,-2).split('", "') :[];
+  const ingredientQuantitiesList = (data !== undefined) ? data?.RecipeIngredientQuantities.toString().slice(3, -2).split('", "') : [];
+  const ingredientPartsList = (data !== undefined) ? data?.RecipeIngredientParts.toString().slice(3, -2).split('", "') : [];
 
   // console.log(data?.TotalTime);
   const totaltime = (data !== undefined)
-  ? convertTotalTime(data.TotalTime)
-  : "Figure out yourself!";  
+    ? convertTotalTime(data.TotalTime)
+    : "Figure out yourself!";
   // console.log(typeof(totaltime));
   return (
-    <ScrollView contentContainerStyle={styles.scrollContainer}>
-      <SafeAreaView style={styles.container}>
-        
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10, marginVertical: 10 }}>
+
+    <SafeAreaView style={styles.container}>
+       <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginVertical: 10 }}>
           <Pressable onPress={handlePress} >
             <FontAwesome name="arrow-left" size={24} />
           </Pressable>
-          <Text style={{ fontSize: 18, fontWeight: 600, }}>Món ăn chi tiết</Text>
+          <Text style={{ fontSize: 18, fontWeight: '600', }}>Món ăn chi tiết</Text>
           <Pressable onPress={() => setModalVisible(true)} >
             <SimpleLineIcons name="options-vertical" size={24} />
           </Pressable>
         </View>
+      <ScrollView  style={styles.scrollview}>
+       
         <ImageBackground
           source={{ uri: imglink }}
           resizeMode="cover"
@@ -81,8 +82,8 @@ let imglink = "https://picsum.photos/700";
           {ingredientPartsList.map((ingredient, index) => (
             <View key={index} style={styles.ingredientItem}>
               <Text>
-              {"- " +ingredient  + (ingredientQuantitiesList[index] !== undefined ? ( ': ' + ingredientQuantitiesList[index]) : " ")}
-              {index !== ingredientPartsList.length - 1 && '\n '}
+                {"- " + ingredient + (ingredientQuantitiesList[index] !== undefined ? (': ' + ingredientQuantitiesList[index]) : " ")}
+                {index !== ingredientPartsList.length - 1 && '\n '}
               </Text>
             </View>
           ))}
@@ -90,14 +91,12 @@ let imglink = "https://picsum.photos/700";
         {/* <Text style={{ marginHorizontal: 10 }}>
           {ingredientPartsList}
           </Text> */}
-        <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
-          <Button title="Xem chi tiết" onPress={() => { navigation.navigate(RootScreens.DETAILALL as never); }} ></Button>
-        </View>
-        <Modal 
-        isVisible={modalVisible}
-      // onModalHide={() => setModalVisible(false)}
-      onBackdropPress={toggleModal} // Close modal when clicking outside
-      backdropOpacity={0.5} 
+        
+        <Modal
+          isVisible={modalVisible}
+          // onModalHide={() => setModalVisible(false)}
+          onBackdropPress={toggleModal} // Close modal when clicking outside
+          backdropOpacity={0.5}
 
         >
           <View style={{
@@ -110,13 +109,16 @@ let imglink = "https://picsum.photos/700";
               <Text>Home</Text>
               <Text>Camera</Text>
               <Text>Favourite</Text>
-              
-            </View> 
+
+            </View>
           </View>
         </Modal>
-      
-      </SafeAreaView>
-    </ScrollView>
+      </ScrollView>
+      <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
+          <Button title="Xem chi tiết" onPress={() => { navigation.navigate(RootScreens.DETAILALL as never); }} ></Button>
+        </View>
+    </SafeAreaView>
+
   );
 };
 
@@ -142,7 +144,7 @@ const styles = StyleSheet.create({
     marginVertical: 30,
     borderRadius: 20,
     alignItems: 'center',
-    paddingHorizontal:10
+    paddingHorizontal: 10
   },
   modalContainer1: {
     flex: 1,
@@ -166,6 +168,9 @@ const styles = StyleSheet.create({
   },
   ingredientItem: {
     paddingVertical: 2, // Adjust padding as needed
-    
+
   },
+  scrollview:{
+    marginBottom: '15%'
+  }
 });

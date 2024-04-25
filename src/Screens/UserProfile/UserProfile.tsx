@@ -19,18 +19,19 @@ export interface IUserProfileProps {
 }
 
 export const UserProfile = (props: IUserProfileProps) => {
+  const navigation = useNavigation();
   const [fontsLoaded] = useFonts({
     // "Raleway-Bold": Raleway_Bold,
     "Poppins_Regular": Poppins_Regular,
     "Poppins-SemiBold": Poppins_SemiBold,
-  })
+  });
   if (!fontsLoaded) {
     return (
       <Text>Loading...</Text>
-    )
+    );
   }
-  const navigation = useNavigation();
- // const { data, isLoading } = props;
+  
+ //const { data, isLoading } = props;
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.block1}>
@@ -74,9 +75,9 @@ export const UserProfile = (props: IUserProfileProps) => {
         </Card>
       </View>
       <View style={styles.block3}>
-        <Text style={{ alignItems: 'flex-start', margin: 20 , fontFamily: "Poppins-SemiBold",}}>More</Text>
+        <Text style={{ alignItems: 'flex-start', margin: 20 , fontFamily: "Poppins-SemiBold",}}>Cài đặt</Text>
         <Card style={styles.card}>
-          <Card.Title style={styles.card} title="Help & Support"
+          <Card.Title style={styles.card} title="Hỗ trợ"
             titleStyle={styles.titleText}
             left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent'}} color="#000" icon={({ color, size }) => (
               <Ionicons  name="settings" color={color} size={size} />
@@ -84,7 +85,7 @@ export const UserProfile = (props: IUserProfileProps) => {
             right={(props) => <IconButton {...props} icon="chevron-right" onPress={() => { }} />}
           />
           <TouchableOpacity>
-            <Card.Title title="About App"
+            <Card.Title title="Thông tin App"
               titleStyle={styles.titleText}
               left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent'}} color="#000" icon={({ color, size }) => (
                 <Ionicons  name="apps-sharp" color={color} size={size} />

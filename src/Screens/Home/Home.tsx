@@ -1,114 +1,111 @@
 import { i18n, LocalizationKey } from "@/Localization";
 import React, { useEffect, useState } from "react";
-import { View, Text, StyleSheet, FlatList, Touchable, TouchableOpacity, Pressable } from "react-native";
+import { View, Text, StyleSheet, FlatList, Touchable, TouchableOpacity, Pressable, ScrollView } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Button, InputRightAddon, InputGroup, Box } from "native-base";
 import { Recipe } from "@/Services";
 import { RootScreens } from "..";
-import { isEmbeddedLaunch } from "expo-updates";
-// import { StackNavigationProp } from '@react-navigation/stack';
-// import { RootStackParamList } from 'path-to-your-root-stack-param-list';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { RootStackParamList } from "@/Navigation";
-import { setUser } from "@/Store/reducers";
+import { setSearchKey, setUser } from "@/Store/reducers";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Input, Stack, Icon } from "native-base";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Card } from 'react-native-paper';
 import { CardRecipe } from "@/Components";
 import { useDispatch } from "react-redux";
-
-
-import RecipeCategoriesComponent from "./CategoriesDisplay"
-import RecommendedRecipeDisplay from "./RecommendRecipesDisplay"
-// import HomeDetailContainer from "../HomeDetails/HomeDetailsContainer"
+import { CategoryCard } from "@/Components";
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 export interface IHomeProps {
   data: Recipe | any;
   isLoading: boolean;
+  dataCategories: {
+    id: string;
+    imageUri: string;
+    title: string;
+  }[];
 }
-// type Recipes = {
-//   _id: string,
-//   AuthorName: string,
-//   RecipeId: number,
-//   RecipeCategory: string
-// }
+
 type HomeScreenNavigationProp = NavigationProp<RootStackParamList>;
 
 
 export const Home = (props: IHomeProps) => {
   const navigation = useNavigation<HomeScreenNavigationProp>();
-  const { data, isLoading } = props;
+  const { data, isLoading, dataCategories } = props;
   const dispatch = useDispatch()
-  //console.log(data);
-  // const [redata, setRedata] = useState<Recipes[]>([])
-  // const getData = async () => {
-  //   try {
-  //     const reponse = await
-  //       fetch('http://localhost:3000/recipes');
-  //     // fetch('https://recipelens-backend.vercel.app/users');
-  //     const json = await reponse.json();
-  //     setRedata(json)
-  //     //console.log(json)
-  //   }
-  //   catch (error) {
-  //     console.log(error)
-  //   }
-  // }
-  // useEffect(() => {
-  //   getData();
-  // }, []);
 
+  console.log(dataCategories)
 
   return (
     <SafeAreaView style={styles.container}>
 
-
-      <Text style={{ marginLeft: '5%' , marginTop: 12}}>Recipes chào bạn</Text>
-      <Text style={{ marginLeft: '5%', fontSize: 24, marginVertical: 10, fontWeight: "bold" }}>Hôm nay bạn muốn {'\n'}nấu món gì? 🤔 </Text>
-
-
-
-      {/* <Stack alignItems="center">
-    <InputGroup>
-    <Input w={{base: "70%", md: "100%"}} placeholder="search" />
-    
-      <Button >Hi</Button>
-    </InputGroup>
-     </Stack> */}
-      <View style={{ justifyContent: 'center', alignItems: 'center', flex: 1 }}>
-        <Box alignItems="center" style={styles.inputContainer}>
-          <Input w={{ base: "75%", md: "100%" }} size="2xl" InputLeftElement={<Icon as={<MaterialIcons name="search" />} size={5} ml="2" color="muted.400" />} />
-          {/* <InputRightAddon children={""}  style={{marginLeft: 20}}/> */}
-          <Button style={{ marginLeft: 20 }}>Hi</Button>
-        </Box>
-
-
-        <Box style = {styles.CategoryDisplay}>
-            <RecipeCategoriesComponent/>
-        </Box>
-
-        <Box style={styles.catalogContainer}>
-          <Text style={{ marginRight: '40%', fontSize: 20 }}>Có thể bạn thích</Text>
-          <Text >Xem thêm</Text>
-        </Box>
-
-
-        <FlatList data={data} keyExtractor={item => item.RecipeId.toString()} numColumns={2} renderItem={({ item }) => (
-          
-          <CardRecipe
-            onPress={() => {
-                dispatch(setUser({userId: item?.RecipeId}));
-              navigation.navigate(RootScreens.DETAIL,{authorId: item?.RecipeId});
-              
-            }
-            }
-            name={item.Name} 
-            link = {item.Images} 
-            />
-
-
-        )} />
+      <View style={styles.header}>
+        <Text style={{ marginLeft: '5%', }}>Recipes chào bạn</Text>
+        <Text style={{ marginLeft: '5%', fontSize: 24, marginVertical: 10, fontWeight: "bold" }}>Hôm nay bạn muốn {'\n'}nấu món gì? 🤔 </Text>
+        <View style={{ marginLeft: '5%', marginVertical: 0 }}>
+          <Box alignItems="center" style={styles.inputContainer}>
+            <Input w={{ base: "75%", md: "100%" }} size="2xl" InputLeftElement={<Icon as={<MaterialIcons name="search" />} size={5} ml="2" color="muted.400" />
+          } onPressIn={(e) => {
+            navigation.navigate(RootScreens.SEARCHINPUT);
+          }}/>
+           
+            <Button style={{ marginLeft: 20 }} colorScheme='success'><MaterialCommunityIcons name="tune-variant" size={24} color="white" /></Button>
+          </Box>
+        </View>
       </View>
+
+      <View style={styles.categoryContainer}>
+        <Box >
+          <View style={styles.heading}>
+            <View >
+              <Text style={styles.categorystyle}>Danh mục món ăn</Text>
+            </View>
+          </View>
+          {/* <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            {dataCategories.map((category) => (
+              <CategoryCard key={category.id} imageUri={category.imageUri} title={category.title} />
+            ))}
+          </ScrollView> */}
+
+          <FlatList removeClippedSubviews={false} showsHorizontalScrollIndicator={false} horizontal data={dataCategories.slice(0, 5)} keyExtractor={item => item.id} renderItem={({ item }) => (
+            <CategoryCard
+              onPress={() => {
+                dispatch(setSearchKey({ searchKey: item.id }))
+                navigation.navigate(RootScreens.SEARCHRESULT)
+              }}
+              imageUri={item.imageUri} title={item.title} />
+
+          )} />
+        </Box>
+      </View>
+      <View style={styles.recommendedContainer}>
+        <Box style={styles.catalogContainer}>
+          <Text style={{ marginRight: '40%', fontSize: 20, fontWeight: '600' }}>Có thể bạn thích</Text>
+          <Pressable onPress={() => {
+            dispatch(setSearchKey({ searchKey: "" }))
+            navigation.navigate(RootScreens.SEARCHRESULT)
+          }}>
+            <Text >Xem thêm</Text>
+          </Pressable>
+        </Box>
+
+        <FlatList removeClippedSubviews={false}
+          data={data ? data.slice(0, 6) : []}
+          keyExtractor={item => item.RecipeId.toString()}
+          numColumns={2} renderItem={({ item }) => (
+            <CardRecipe
+              onPress={() => {
+                dispatch(setUser({ userId: item?.RecipeId }));
+                navigation.navigate(RootScreens.DETAIL, { authorId: item?.RecipeId });
+              }
+              }
+              name={item.Name}
+              link={item.Images}
+            />
+          )}
+
+        />
+      </View>
+
     </SafeAreaView>
   );
 };
@@ -116,9 +113,12 @@ export const Home = (props: IHomeProps) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
-    // alignItems: "center",
-    // justifyContent: "center",
+  },
+  header: {
+    marginTop: 12
+  },
+  categoryContainer: {
+    marginLeft: '5%'
   },
   inputContainer: {
     flexDirection: 'row',
@@ -137,10 +137,27 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     paddingVertical: 20,
-    paddingHorizontal:5
+    paddingHorizontal: 5
 
   },
-  CategoryDisplay:{
-
+  heading: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: 'center',
+    marginTop: 10,
+    paddingHorizontal: 5,
+    fontWeight: "bold",
   },
+  categorystyle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    color: "#000",
+    marginVertical: 20
+  },
+  recommendedContainer: {
+    flex: 1,
+    marginHorizontal: '5%',
+    marginVertical: 25
+  }
 });

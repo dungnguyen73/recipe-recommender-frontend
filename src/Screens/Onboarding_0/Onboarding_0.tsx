@@ -44,7 +44,7 @@ export const Onboarding_0 = ({ navigation, }: Onboarding_0ScreenNavigatorProps) 
                 </SafeAreaView>
                 <SafeAreaView style={styles.lower_background_view}>
                     <Button title="Tìm hiểu thêm" onPress={() => navigation.navigate(RootScreens.ONBOARDING_LIST)}></Button>
-                    <Pressable onPress={() => navigation.navigate(RootScreens.MAIN)}>
+                    <Pressable onPress={() => navigation.navigate(RootScreens.AUTHEN)}>
                         <Text style={styles.startNow_text}> Hoặc bắt đầu ngay với RecipeLens 
                         <ArrowForwardIcon style={{color:"#fff"}} /></Text>
                     </Pressable>
