@@ -12,13 +12,14 @@ import {
   PURGE,
   REGISTER,
 } from "redux-persist";
-import { homeReducers, themeReducers } from "./reducers";
+import { homeReducers, themeReducers, authReducers } from "./reducers";
 import { TypedUseSelectorHook, useSelector } from "react-redux";
 
 const reducers = combineReducers({
   api: API.reducer,
   theme: themeReducers,
   home: homeReducers,
+  auth: authReducers,
 });
 
 const persistConfig = {

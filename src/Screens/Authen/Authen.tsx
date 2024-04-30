@@ -10,14 +10,8 @@ import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 
 const widthscreen = Dimensions.get('screen').width;
-export interface IAuthenProps {
-  data: Recipe | void;
-  isLoading: boolean;
-}
 
-
-export const Authen = (props: IAuthenProps) => {
-  const { data, isLoading } = props;
+export const Authen = () => {
   const navigation = useNavigation();
   return (
     <View style={styles.container}>
@@ -28,10 +22,14 @@ export const Authen = (props: IAuthenProps) => {
           <Text style={{ marginVertical: 10 }}>Có ngay món ăn ngay tầm tay</Text>
         </View>
         <View style={styles.buttonContainer}>
-          <Button title="Đăng nhập" />
+          <Button title="Đăng nhập" onPress={() => {
+            navigation.navigate(RootScreens.LOGIN as never)
+          }}/>
         </View>
         <View style={styles.buttonContainer}>
-          <Pressable style={styles.button}>
+          <Pressable style={styles.button} onPress={() => {
+            navigation.navigate(RootScreens.REGISTER as never)
+          }}>
             <Text style={styles.buttonText}>Đăng ký</Text>
           </Pressable>
         </View>

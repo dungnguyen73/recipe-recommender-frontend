@@ -1,0 +1,106 @@
+import React, { useEffect, useState } from "react";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from "react-native";
+import { useDispatch } from 'react-redux';
+import { login } from "@/Store/reducers";
+import { ThunkDispatch } from 'redux-thunk';
+import { AnyAction } from 'redux';
+import { RootScreens } from "..";
+import { useSelector } from "react-redux";
+import { useNavigation } from "@react-navigation/native";
+
+
+export const Login = () => {
+  const [email, setEmail] = useState<string | null>(null);
+  const [password, setPassword] = useState<string | null>(null);
+
+  const { userData, isLoading, isSuccess, isError } = useSelector((state: any) => state.auth);
+  const navigation = useNavigation();
+  const dispatch: ThunkDispatch<{}, {}, AnyAction> = useDispatch();
+
+  const handleLogin = () => {
+    if (email && password) {
+      const params = {
+        email,
+        password,
+      };
+      dispatch(login(params));
+    } else {
+      alert("Vui lòng điền đầy đủ thông tin");
+    }
+  };
+
+  useEffect(() => {
+    if (isSuccess) {
+      navigation.navigate(RootScreens.MAIN as never);
+    }
+  }, [isSuccess]);
+
+  useEffect(() => {
+    if (isError) {
+      alert(userData.message);
+    }
+  }, [isError]);
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.wrapper}>
+        <Text style={styles.title}>Đăng nhập</Text>
+        <TextInput 
+          style={styles.input}
+          value={email || ""}
+          placeholder="Email"
+          onChangeText={text => setEmail(text)}
+        />
+        <TextInput 
+          style={styles.input} 
+          value={password || ""}
+          placeholder="Mật khẩu"
+          onChangeText={text => setPassword(text)}
+          secureTextEntry 
+        />
+        <Text style={{marginBottom: 30, textAlign: "right"}} >Quên mật khẩu ?</Text>
+        <TouchableOpacity onPress={handleLogin} style={{ backgroundColor: 'black', alignItems: 'center', justifyContent: 'center', height: 50 }}>
+          {isLoading ? (
+            <ActivityIndicator color="#fff" />
+          ) : (
+            <Text style={{ color: '#fff' }}>Đăng nhập</Text>
+          )}
+        </TouchableOpacity>
+        <View style={{flexDirection: 'row', marginTop: 20}}>
+            <Text>Chưa có tài khoản? </Text>
+            <TouchableOpacity onPress={() => {}}>
+                <Text style={styles.link}>Đăng ký</Text>
+            </TouchableOpacity>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  wrapper: {
+    width: '80%',
+  },
+  title: {
+    fontSize: 24,
+    marginBottom: 20,
+    fontFamily: 'Poppins-SemiBold',
+    textAlign: 'center',
+  },
+  input: {
+    marginBottom: 30,
+    borderWidth: 1,
+    borderColor: '#bbb',
+    borderRadius: 5,
+    padding: 10,
+  },
+  link: {
+    fontFamily: 'Poppins-SemiBold',
+    textDecorationLine: 'underline',   
+  },
+});
