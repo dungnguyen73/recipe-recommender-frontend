@@ -32,6 +32,8 @@ export const Login = () => {
   useEffect(() => {
     if (isSuccess) {
       navigation.navigate(RootScreens.MAIN as never);
+      setEmail(null);
+      setPassword(null);
     }
   }, [isSuccess]);
 
@@ -68,7 +70,7 @@ export const Login = () => {
         </TouchableOpacity>
         <View style={{flexDirection: 'row', marginTop: 20}}>
             <Text>Chưa có tài khoản? </Text>
-            <TouchableOpacity onPress={() => {}}>
+            <TouchableOpacity onPress={() => {navigation.navigate(RootScreens.REGISTER as never)}}>
                 <Text style={styles.link}>Đăng ký</Text>
             </TouchableOpacity>
         </View>

@@ -43,8 +43,8 @@ export const UserProfile = () => {
       <View style={styles.block1}>
         <Text style={styles.NavText}>Profile</Text>
         <Image source={logo} style={styles.avatar} />
-        <Text style={styles.name}>{userData.user.name}</Text>
-        <Text style={styles.email}>{userData.user.email}</Text>
+        <Text style={styles.name}>{userData ? userData.user.name : "User"}</Text>
+        <Text style={styles.email}>{userData ? userData.user.email : "Email"}</Text>
       </View>
       <View style={styles.block2}>
         <Card style={styles.card}>

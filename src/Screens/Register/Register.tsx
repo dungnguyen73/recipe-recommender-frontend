@@ -31,6 +31,9 @@ export const Register = () => {
   useEffect(() => {
     if (isSuccess) {
       navigation.navigate(RootScreens.MAIN as never);
+      setName(null);
+      setEmail(null);
+      setPassword(null);
     }
   }, [isSuccess]);
 
@@ -74,7 +77,7 @@ export const Register = () => {
         </TouchableOpacity>
         <View style={{flexDirection: 'row', marginTop: 20}}>
             <Text>Đã có tài khoản? </Text>
-            <TouchableOpacity onPress={() => {}}>
+            <TouchableOpacity onPress={() => {navigation.navigate(RootScreens.LOGIN as never)}}>
                 <Text style={styles.link}>Đăng nhập</Text>
             </TouchableOpacity>
         </View>
@@ -96,6 +99,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     marginBottom: 20,
     textAlign: 'center',
+    fontFamily: 'Poppins-SemiBold',
   },
   input: {
     marginBottom: 30,
@@ -105,6 +109,7 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   link: {
+    fontFamily: 'Poppins-SemiBold',
     textDecorationLine: 'underline',   
   },
 });

@@ -17,8 +17,7 @@ export const login = createAsyncThunk('login', async (params: { email: string; p
             },
             body: JSON.stringify(params),
         });
-        const data = await response.json();
-        return data;
+        return response.json();
     }
     catch (error) {
         return thunkApi.rejectWithValue(error);
