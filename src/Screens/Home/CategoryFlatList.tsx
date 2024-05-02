@@ -25,7 +25,7 @@ const CategoryFlatList: React.FC<RecipeFlatListProps> = ({ data }) => {
 
 
   return (
-     <FlatList removeClippedSubviews={false} showsHorizontalScrollIndicator={false} horizontal data={data.slice(0, 5)} keyExtractor={item => item.id} renderItem={({ item }) => (
+    <FlatList removeClippedSubviews={false} showsHorizontalScrollIndicator={false} horizontal data={data.slice(0, 5)} keyExtractor={item => item.id} renderItem={({ item }) => (
             <CategoryCard
               onPress={() => {
                 dispatch(setSearchKey({ searchKey: item.id }))

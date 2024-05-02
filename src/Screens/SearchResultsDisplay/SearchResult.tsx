@@ -36,7 +36,7 @@ export const SearchResult = (props: SearchResultProp) => {
           <Pressable onPress={handlePress} >
             <FontAwesome name="arrow-left" size={24} />
           </Pressable>
-          <Text style={{ fontSize: 18, fontWeight: '600', }}> {!searchkey ?"Có thể bạn thích"  : "Món ăn theo danh mục"}</Text>
+          <Text style={{ fontSize: 18, fontWeight: '600', }}> {!searchkey ?"Có thể bạn thích"  : searchkey}</Text>
           <Pressable  >
             <SimpleLineIcons name="options-vertical" size={24} />
           </Pressable>

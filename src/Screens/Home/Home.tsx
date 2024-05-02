@@ -1,6 +1,9 @@
 import { i18n, LocalizationKey } from "@/Localization";
 import React, { useEffect, useState } from "react";
-import { View, Text, StyleSheet, FlatList, Touchable, TouchableOpacity, Pressable, ScrollView } from "react-native";
+import { View, Text, StyleSheet, FlatList, Touchable, TouchableOpacity, Pressable,
+  ScrollView, Keyboard, TextInput,
+  TouchableWithoutFeedback
+} from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Button, InputRightAddon, InputGroup, Box } from "native-base";
 import { Recipe } from "@/Services";
@@ -15,6 +18,8 @@ import { CardRecipe } from "@/Components";
 import { useDispatch } from "react-redux";
 import { CategoryCard } from "@/Components";
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import {SearchBar} from './SearchBar'
+
 export interface IHomeProps {
   data: Recipe | any;
   isLoading: boolean;
@@ -33,25 +38,40 @@ export const Home = (props: IHomeProps) => {
   const { data, isLoading, dataCategories } = props;
   const dispatch = useDispatch()
 
-  console.log(dataCategories)
-
   return (
     <SafeAreaView style={styles.container}>
 
-      <View style={styles.header}>
-        <Text style={{ marginLeft: '5%', }}>Recipes chào bạn</Text>
-        <Text style={{ marginLeft: '5%', fontSize: 24, marginVertical: 10, fontWeight: "bold" }}>Hôm nay bạn muốn {'\n'}nấu món gì? 🤔 </Text>
-        <View style={{ marginLeft: '5%', marginVertical: 0 }}>
-          <Box alignItems="center" style={styles.inputContainer}>
-            <Input w={{ base: "75%", md: "100%" }} size="2xl" InputLeftElement={<Icon as={<MaterialIcons name="search" />} size={5} ml="2" color="muted.400" />
-          } onPressIn={(e) => {
-            navigation.navigate(RootScreens.SEARCHINPUT);
-          }}/>
-           
-            <Button style={{ marginLeft: 20 }} colorScheme='success'><MaterialCommunityIcons name="tune-variant" size={24} color="white" /></Button>
-          </Box>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <View style={styles.header}>
+          <Text style={styles.headerText}>Recipes chào bạn</Text>
+          <Text style={styles.headerTitle}>Hôm nay bạn muốn {'\n'}nấu món gì? 🤔 </Text>
+          {/* BELOW ARE THE LEGACY SEARCH BAR- DO NOT DELETE */}
+          {/* Search bar component  */}
+          {/* <View style={{ marginLeft: '5%', marginVertical: 0 }}>
+            <Box alignItems="center" style={styles.inputContainer}>
+              <Input
+                w={{ base: "75%", md: "100%" }}
+                size="2xl"
+                InputLeftElement={<Icon as={<MaterialIcons name="search" />} size={5} ml="2" color="muted.400" />}
+                placeholder="Search..."
+                value={searchKeyword}
+                onChangeText={setSearchKeyword}
+                onSubmitEditing={() => Keyboard.dismiss()}
+              />
+
+              <Button
+                style={{ marginLeft: 20 }}
+                colorScheme='success'
+                onPress={handleSearch}
+              >
+                <MaterialCommunityIcons name="tune-variant" size={24} color="white" />
+              </Button>
+            </Box>
+          </View> */}
+          <SearchBar />
+          {/* End search bar component */} 
         </View>
-      </View>
+      </TouchableWithoutFeedback>
 
       <View style={styles.categoryContainer}>
         <Box >
@@ -60,11 +80,6 @@ export const Home = (props: IHomeProps) => {
               <Text style={styles.categorystyle}>Danh mục món ăn</Text>
             </View>
           </View>
-          {/* <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            {dataCategories.map((category) => (
-              <CategoryCard key={category.id} imageUri={category.imageUri} title={category.title} />
-            ))}
-          </ScrollView> */}
 
           <FlatList removeClippedSubviews={false} showsHorizontalScrollIndicator={false} horizontal data={dataCategories.slice(0, 5)} keyExtractor={item => item.id} renderItem={({ item }) => (
             <CategoryCard
@@ -115,7 +130,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    marginTop: 12
+    marginTop: 12,
+    marginLeft: '5%'
   },
   categoryContainer: {
     marginLeft: '5%'
@@ -159,5 +175,18 @@ const styles = StyleSheet.create({
     flex: 1,
     marginHorizontal: '5%',
     marginVertical: 25
-  }
+  },
+  headerText: {
+    marginLeft: 0, // Remove the left margin
+    fontSize: 16, // Decrease the font size for the first text
+    color: '#777', // Use a lighter color
+    fontWeight: 'bold', // Add bold weight
+  },
+  headerTitle: {
+    marginLeft: 0, // Remove the left margin
+    fontSize: 24,
+    marginVertical: 10,
+    fontWeight: 'bold',
+    color: '#333', // Use a darker color for the title
+  },
 });

@@ -24,6 +24,9 @@ import { API } from "../base";
       searchByCategory: build.query<Recipe, string>({
         query: (name) => `recipes/?text=${name}`,
       }),
+      searchByKeywords: build.query<Recipe, string>({
+        query: (name) => `recipes/?text=${name}`,
+      }),
     }),
     overrideExisting: true,
   });
@@ -78,5 +81,5 @@ import { API } from "../base";
     return link;
 }
 
-  export const { useLazyGetRecipeQuery, useLazyGetRecipeIdQuery,useLazySearchByCategoryQuery } = fetchRecipeById;
+  export const { useLazyGetRecipeQuery, useLazyGetRecipeIdQuery,useLazySearchByCategoryQuery, useLazySearchByKeywordsQuery } = fetchRecipeById;
   export { convertTotalTime , checkImageLink};
