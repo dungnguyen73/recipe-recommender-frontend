@@ -33,7 +33,7 @@ export const Home = (props: IHomeProps) => {
   const { data, isLoading, dataCategories } = props;
   const dispatch = useDispatch()
 
-  console.log(dataCategories)
+  //console.log(dataCategories)
 
   return (
     <SafeAreaView style={styles.container}>

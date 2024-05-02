@@ -5,13 +5,14 @@ import { useLazyGetRecipeIdQuery } from "@/Services";
 import { useNavigation } from "@react-navigation/native";
 import { RootScreens } from "..";
 import { View, Text, StyleSheet } from "react-native";
+import UFavourite from "./UFavourite";
 
 export const FavouriteContainer = () => {
   const { userData } = useSelector((state: any) => state.auth);
   const navigation = useNavigation();
 
   if (!userData) {
-    return null;
+    return <UFavourite />;
   }
 
   const favorites = userData.user.favorite;

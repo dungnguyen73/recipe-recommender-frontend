@@ -1,6 +1,6 @@
 import { i18n, LocalizationKey } from "@/Localization";
 import React, { useEffect } from "react";
-import { View, Text, StyleSheet, Image,TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, Image,TouchableOpacity, Pressable } from "react-native";
 import logo from "assets/Logo.png";
 import Poppins_SemiBold from "assets/Fonts/Poppins/Poppins-SemiBold.ttf";
 import Poppins_Regular from "assets/Fonts/Poppins/Poppins-Regular.ttf";
@@ -15,6 +15,7 @@ import { RootScreens } from '@/Screens';
 import { logout } from "@/Store/reducers";
 import { useDispatch } from 'react-redux';
 import { useSelector } from "react-redux";
+
 
 export const UserProfile = () => {
   const { userData } = useSelector((state: any) => state.auth);
@@ -37,14 +38,15 @@ export const UserProfile = () => {
       <Text>Loading...</Text>
     );
   }
-
+if( userData !== null)
   return (
+    
     <SafeAreaView style={styles.container}>
       <View style={styles.block1}>
         <Text style={styles.NavText}>Profile</Text>
         <Image source={logo} style={styles.avatar} />
-        <Text style={styles.name}>{userData ? userData.user.name : "User"}</Text>
-        <Text style={styles.email}>{userData ? userData.user.email : "Email"}</Text>
+        <Text style={styles.name}>{ userData.user.name }</Text>
+        <Text style={styles.email}>{ userData.user.email}</Text>
       </View>
       <View style={styles.block2}>
         <Card style={styles.card}>
@@ -102,12 +104,26 @@ export const UserProfile = () => {
               right={(props) => <IconButton {...props} icon="chevron-right" />}
             />
           </TouchableOpacity>
-
-
         </Card>
       </View>
     </SafeAreaView>
-  );
+  )
+  else{
+    return(
+      <SafeAreaView style={styles.container}>
+        <Text style={{fontSize:20, fontWeight:'600', marginVertical: 10}}>Đăng nhập hoặc đăng ký</Text>
+        <Text>để có thể cập nhật nhiều tính năng hơn</Text>
+        <View style={{flexDirection:'row', paddingHorizontal:20}}>
+          <Pressable style={styles.button} onPress={()=>{navigation.navigate(RootScreens.LOGIN as never)}}>
+            <Text style={{color: '#fff',fontWeight:'600',}}>Đăng nhập</Text>
+          </Pressable>
+          <Pressable style={styles.button} onPress={()=>{navigation.navigate(RootScreens.REGISTER as never)}}>
+            <Text style={{color: '#fff',fontWeight:'600',}}>Đăng ký</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    )
+  }
 };
 
 const styles = StyleSheet.create({
@@ -158,5 +174,13 @@ const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
     backgroundColor: '#fff',
+  },
+  button:{
+    borderRadius: 20,
+    backgroundColor: '#008000',height: 34,
+    width: "40%", justifyContent: 'center',
+    alignItems: 'center',
+    marginVertical: 30,
+    marginHorizontal:10
   }
 });

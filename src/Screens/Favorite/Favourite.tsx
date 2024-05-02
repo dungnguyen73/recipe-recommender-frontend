@@ -2,7 +2,6 @@ import React from "react";
 import { View, Text, StyleSheet, FlatList, Pressable, Image, SafeAreaView } from "react-native";
 import { Recipe, } from "@/Services";
 import { FontAwesome } from '@expo/vector-icons';
-import { SimpleLineIcons } from '@expo/vector-icons';
 import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import { checkImageLink, convertTotalTime } from "@/Services"
@@ -12,10 +11,11 @@ export interface IFavouriteProps {
 }
 
 export const Favourite = (props: IFavouriteProps) => {
+
   const { data } = props;
+
   const navigation = useNavigation();
   let image = "https://picsum.photos/700";
-
   return (
     <SafeAreaView style={styles.container}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginVertical: 10 }}>
@@ -50,7 +50,7 @@ export const Favourite = (props: IFavouriteProps) => {
         }}
       />
     </SafeAreaView>
-  );
+  )
 };
 
 const styles = StyleSheet.create({
@@ -95,4 +95,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 20,
   },
+  button:{
+    borderRadius: 20,
+    backgroundColor: '#008000',height: 34,
+    width: "40%", justifyContent: 'center',
+    alignItems: 'center',
+    marginVertical: 30,
+    marginHorizontal:10
+  }
 });

@@ -7,8 +7,9 @@ import { AnyAction } from 'redux';
 import { RootScreens } from "..";
 import { useSelector } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
-
-
+import Poppins_SemiBold from "assets/Fonts/Poppins/Poppins-SemiBold.ttf";
+import Poppins_Regular from "assets/Fonts/Poppins/Poppins-Regular.ttf";
+import { useFonts } from "expo-font";
 export const Login = () => {
   const [email, setEmail] = useState<string | null>(null);
   const [password, setPassword] = useState<string | null>(null);
@@ -42,7 +43,15 @@ export const Login = () => {
       alert(userData.message);
     }
   }, [isError]);
-
+  const [fontsLoaded] = useFonts({
+    "Poppins_Regular": Poppins_Regular,
+    "Poppins-SemiBold": Poppins_SemiBold,
+  });
+  if (!fontsLoaded) {
+    return (
+      <Text>Loading...</Text>
+    );
+  }
   return (
     <View style={styles.container}>
       <View style={styles.wrapper}>
