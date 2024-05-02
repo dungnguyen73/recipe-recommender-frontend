@@ -5,6 +5,9 @@ export enum RootScreens {
   ONBOARDING_1 = "Onboarding_1",
   ONBOARDING_2 = "Onboarding_2",
   ONBOARDING_LIST = "Onboarding_list",
+  AUTHEN ='Authen',
+  LOGIN ='Login',
+  REGISTER ='Register',
   NOTIFY = "Notify",
   FAVOURITE ='Favourite',
   CAMERA ='Camera',
@@ -16,5 +19,4 @@ export enum RootScreens {
   PROFILE ='Profile',
   SEARCHRESULT = 'SearchResult',
   SEARCHINPUT ='SearcgInput',
-  AUTHEN ='Authen'
 }

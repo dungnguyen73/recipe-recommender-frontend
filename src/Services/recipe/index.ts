@@ -31,7 +31,7 @@ import { API } from "../base";
     overrideExisting: true,
   });
   
-  function convertTotalTime(isoTime : string) : Promise<String> {
+  function convertTotalTime(isoTime : string) {
     // Check if isoTime is provided and in the correct format
     if (!isoTime || !/^PT(\d+H)?(\d+M)?$/.test(isoTime)) {
       return 'Invalid format';
@@ -39,8 +39,8 @@ import { API } from "../base";
   
     // Extract hours and minutes from the ISO format
     const match = isoTime.match(/^PT(?:(\d+)H)?(?:(\d+)M)?$/);
-    const hours = match[1] ? parseInt(match[1]) : 0;
-    const minutes = match[2] ? parseInt(match[2]) : 0;
+    const hours = match && match[1] ? parseInt(match[1]) : 0;
+    const minutes = match && match[2] ? parseInt(match[2]) : 0;
   
     // Construct the comprehensive format string
     let comprehensiveFormat = '';
@@ -51,7 +51,7 @@ import { API } from "../base";
       if (comprehensiveFormat) {
         comprehensiveFormat += ' ';
       }
-      comprehensiveFormat += `${minutes} minute${minutes > 1 ? 's' : ''}`;
+      comprehensiveFormat += `${minutes} min${minutes > 1 ? 's' : ''}`;
     }
   
     return comprehensiveFormat;

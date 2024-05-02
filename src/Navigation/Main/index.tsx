@@ -31,23 +31,21 @@ export const MainNavigator = () => {
         name={RootScreens.HOME}
         component={HomeContainer}
         options={{
-            tabBarIcon: ({ color, size }) => (
-                <Foundation name="home" size={size} color={color} />
-            ),
-        //   tabBarLabelPosition: "beside-icon",
+          tabBarIcon: ({ color, size }) => (
+              <Foundation name="home" size={size} color={color} />
+          ),
         }}
       />
-       <Tab.Screen
+      <Tab.Screen
         name={RootScreens.FAVOURITE}
         component={FavouriteContainer}
         options={{
-            tabBarIcon:({color, size}) =>(
-                <AntDesign name="heart" size={size} color={color} />
-            )
+          tabBarIcon:({color, size}) =>(
+              <AntDesign name="heart" size={size} color={color} />
+          )
         }}
       />
-     
-        <Tab.Screen
+      <Tab.Screen
         name={RootScreens.CAMERA}
         component={CameraContainer}
         options={{
@@ -56,22 +54,18 @@ export const MainNavigator = () => {
             ),
         tabBarIconStyle: styles.camera,
         tabBarLabel: "",
-         //tabBarStyle: styles.camera,
-        //   tabBarLabelPosition: "beside-icon",
         }}
       />
-        <Tab.Screen
+      <Tab.Screen
         name={RootScreens.NOTIFY}
         component={NotifyContainer}
         options={{
-            tabBarIcon:({color, size}) =>(
-                <Ionicons name="notifications" size={size} color={color} />
-            )
-        //   tabBarIconStyle: { display: "none" },
-        //   tabBarLabelPosition: "beside-icon",
+          tabBarIcon:({color, size}) =>(
+              <Ionicons name="notifications" size={size} color={color} />
+          )
         }}
       />
-       <Tab.Screen
+      <Tab.Screen
         name={RootScreens.USERPROFILE}
         component={UserProfileContainer}
         options={{
@@ -80,7 +74,6 @@ export const MainNavigator = () => {
             )
         }}
       />
-       
     </Tab.Navigator>
   );
 };

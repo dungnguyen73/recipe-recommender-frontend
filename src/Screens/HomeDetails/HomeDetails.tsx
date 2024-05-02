@@ -53,17 +53,17 @@ export const HomeDetails = (props: IHomeDetails) => {
   return (
 
     <SafeAreaView style={styles.container}>
-       <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginVertical: 10 }}>
-          <Pressable onPress={handlePress} >
-            <FontAwesome name="arrow-left" size={24} />
-          </Pressable>
-          <Text style={{ fontSize: 18, fontWeight: '600', }}>Món ăn chi tiết</Text>
-          <Pressable onPress={() => setModalVisible(true)} >
-            <SimpleLineIcons name="options-vertical" size={24} />
-          </Pressable>
-        </View>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginVertical: 10 }}>
+        <Pressable onPress={handlePress} >
+          <FontAwesome name="arrow-left" size={24} />
+        </Pressable>
+        <Text style={{ fontSize: 18, fontWeight: '600', }}>Món ăn chi tiết</Text>
+        <Pressable onPress={() => setModalVisible(true)} >
+          <SimpleLineIcons name="options-vertical" size={24} />
+        </Pressable>
+      </View>
+
       <ScrollView  style={styles.scrollview}>
-       
         <ImageBackground
           source={{ uri: imglink }}
           resizeMode="cover"

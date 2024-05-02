@@ -22,11 +22,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#008000',
    },
    buttonText:{
-         alignContent: "center",
+        alignContent: "center",
         fontFamily: "Poppins-Bold",
         fontSize: 19,
         lineHeight: 27, 
-        color: '#fff',
+        color: '#ffff',
    }
 });
 export default Button;

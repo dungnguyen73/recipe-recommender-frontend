@@ -1,35 +1,54 @@
-import { i18n, LocalizationKey } from "@/Localization";
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
-import { StatusBar } from "expo-status-bar";
-import { HStack, Spinner, Heading } from "native-base";
-// import { User } from "@/Services";
+import { View, Text, StyleSheet, FlatList, Pressable, Image } from "react-native";
+import { Recipe, } from "@/Services";
+import { FontAwesome } from '@expo/vector-icons';
+import { SimpleLineIcons } from '@expo/vector-icons';
+import { RootScreens } from '@/Screens';
+import { useNavigation } from '@react-navigation/native';
+import { checkImageLink, convertTotalTime } from "@/Services"
 
 export interface IFavouriteProps {
-  // data: User | undefined;
-  //isLoading: boolean;
+  data: Recipe[];
 }
 
 export const Favourite = (props: IFavouriteProps) => {
-  //const { data, isLoading } = props;
+  const { data } = props;
+  const navigation = useNavigation();
+  let image = "https://picsum.photos/700";
+
   return (
     <View style={styles.container}>
-      {/* <StatusBar style="auto" />
-      {isLoading ? (
-        <HStack space={2} justifyContent="center">
-          <Spinner accessibilityLabel="Loading posts" />
-          <Heading color="primary.500" fontSize="md">
-            {i18n.t(LocalizationKey.LOADING)}
-          </Heading>
-        </HStack>
-      ) : (
-        <>
-          <Text>{i18n.t(LocalizationKey.HOME)}</Text>
-          <Heading color="primary.500" fontSize="md">
-            {data?.username}
-          </Heading>
-        </>
-      )} */}
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginVertical: 10 }}>
+        <Pressable onPress={() => {navigation.navigate(RootScreens.HOME as never);}} >
+          <FontAwesome name="arrow-left" size={24} />
+        </Pressable>
+        <Text style={{ fontSize: 18, fontWeight: '600', }}>Danh mục yêu thích</Text>
+        <Pressable onPress={() => {}} >
+          <SimpleLineIcons name="options-vertical" size={24} />
+        </Pressable>
+      </View>
+      <FlatList
+        data={data}
+        renderItem={({item, index}) => {
+          if (item !== undefined) {
+            image = item.Images;
+            image = checkImageLink(image);
+          }
+          const totaltime = convertTotalTime(item.TotalTime);
+          return (
+            <Pressable
+              onPress={() => {}}
+              style={styles.cardBox}
+              key={item.id}>
+              <Image source={{uri: image}} style={styles.img} />
+              <View style={styles.footer}>
+                <Text style={styles.title}>{item.Name}</Text>
+                <Text style={styles.price}>{totaltime}</Text>
+              </View>
+            </Pressable>
+          );
+        }}
+      />
     </View>
   );
 };
@@ -37,8 +56,42 @@ export const Favourite = (props: IFavouriteProps) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
-    alignItems: "center",
-    justifyContent: "center",
+    paddingHorizontal: '5%',
+  },
+  img: {
+    width: '100%',
+    height: 200,
+    resizeMode: 'cover',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginTop: 10,
+  },
+  price: {
+    fontSize: 14,
+    marginTop: 10,
+  },
+  cardBox: {
+    marginBottom: 30,
+    paddingBottom: 20,
+    borderRadius: 20,
+    backgroundColor: 'white',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 5,
+  },
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
   },
 });

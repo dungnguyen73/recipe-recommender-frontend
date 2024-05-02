@@ -1,16 +1,34 @@
 import { Favourite } from "./Favourite";
-import React, { useState, useEffect } from "react";
-//import { useLazyGetUserQuery } from "@/Services";
+import React, { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { useLazyGetRecipeIdQuery } from "@/Services";
+import { useNavigation } from "@react-navigation/native";
+import { RootScreens } from "..";
+import { View, Text, StyleSheet } from "react-native";
 
 export const FavouriteContainer = () => {
-  const [userId, setUserId] = useState("9");
+  const { userData } = useSelector((state: any) => state.auth);
+  const navigation = useNavigation();
 
-  // const [fetchOne, { data, isSuccess, isLoading, isFetching, error }] =
-  //   useLazyGetUserQuery();
+  if (!userData) {
+    return null;
+  }
 
-  // useEffect(() => {
-  //   fetchOne(userId);
-  // }, [fetchOne, userId]);
+  const favorites = userData.user.favorite;
+  const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
+  const [fetchOne, { data, isSuccess, isLoading, isFetching, error }] = useLazyGetRecipeIdQuery();
 
-  return <Favourite  />;
+  useEffect(() => {
+    const fetchFavorites = async () => {
+      const recipes: any[] = [];
+      for (const id of favorites) {
+        const response = await fetchOne(id);
+        recipes.push(response.data);
+      }
+      setFavoriteRecipes(recipes);
+    };
+    fetchFavorites();
+  }, [fetchOne, favorites]);
+
+  return <Favourite data={favoriteRecipes} />;
 };

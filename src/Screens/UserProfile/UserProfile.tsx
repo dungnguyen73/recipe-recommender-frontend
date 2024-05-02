@@ -1,7 +1,6 @@
 import { i18n, LocalizationKey } from "@/Localization";
-import React from "react";
+import React, { useEffect } from "react";
 import { View, Text, StyleSheet, Image,TouchableOpacity } from "react-native";
-// import { User } from "@/Services";
 import logo from "assets/Logo.png";
 import Poppins_SemiBold from "assets/Fonts/Poppins/Poppins-SemiBold.ttf";
 import Poppins_Regular from "assets/Fonts/Poppins/Poppins-Regular.ttf";
@@ -13,15 +12,23 @@ import { FontAwesome } from '@expo/vector-icons';
 import IotIcon from '../../../assets/Icons/IotIcon.png'
 import { useNavigation } from '@react-navigation/native';
 import { RootScreens } from '@/Screens';
-export interface IUserProfileProps {
-  // data: User | undefined;
-  // isLoading: boolean;
-}
+import { logout } from "@/Store/reducers";
+import { useDispatch } from 'react-redux';
+import { useSelector } from "react-redux";
 
-export const UserProfile = (props: IUserProfileProps) => {
+export const UserProfile = () => {
+  const { userData } = useSelector((state: any) => state.auth);
   const navigation = useNavigation();
+  const dispatch = useDispatch();
+
+  console.log(userData);
+
+  const handleLogout = () => {
+    dispatch(logout());
+    navigation.navigate(RootScreens.LOGIN as never)
+  };
+
   const [fontsLoaded] = useFonts({
-    // "Raleway-Bold": Raleway_Bold,
     "Poppins_Regular": Poppins_Regular,
     "Poppins-SemiBold": Poppins_SemiBold,
   });
@@ -30,15 +37,14 @@ export const UserProfile = (props: IUserProfileProps) => {
       <Text>Loading...</Text>
     );
   }
-  
- //const { data, isLoading } = props;
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.block1}>
         <Text style={styles.NavText}>Profile</Text>
         <Image source={logo} style={styles.avatar} />
-        <Text style={styles.name}>Name</Text>
-        <Text style={styles.email}>@email</Text>
+        <Text style={styles.name}>{userData ? userData.user.name : "User"}</Text>
+        <Text style={styles.email}>{userData ? userData.user.email : "Email"}</Text>
       </View>
       <View style={styles.block2}>
         <Card style={styles.card}>
@@ -63,15 +69,17 @@ export const UserProfile = (props: IUserProfileProps) => {
             right={(props) => <IconButton {...props} icon="chevron-right" onPress={() => { }} />}
           />
           </TouchableOpacity>
-         <TouchableOpacity>
-         <Card.Title title="Đăng xuất" subtitle="Bảo mật tài khoản an toàn"
-            titleStyle={styles.titleText}
-            left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent'}} color="#000" icon={({ color, size }) => (
-              <FontAwesome  name="power-off" color={color} size={size} />
-            )} />}
-            right={(props) => <IconButton {...props} icon="chevron-right" onPress={() => { }} />}
-          />
-         </TouchableOpacity>
+          <TouchableOpacity onPress={handleLogout}>
+            <Card.Title 
+                title="Đăng xuất" 
+                subtitle="Bảo mật tài khoản an toàn"
+                titleStyle={styles.titleText}
+                left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent'}} color="#000" icon={({ color, size }) => (
+                    <FontAwesome  name="power-off" color={color} size={size} />
+                )} />}
+                right={(props) => <IconButton {...props} icon="chevron-right" />}
+            />
+          </TouchableOpacity>
         </Card>
       </View>
       <View style={styles.block3}>
