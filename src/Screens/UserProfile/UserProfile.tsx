@@ -59,7 +59,7 @@ if( userData !== null)
             right={(props) => <IconButton {...props} icon="chevron-right" onPress={() => { }} />}
           />
          </TouchableOpacity>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={() => navigation.navigate(RootScreens.IOTDASHBOARD as never)}>
           <Card.Title title="Hệ thống Iot" subtitle="Cập nhật dữ liệu, cảnh báo"
             titleStyle={styles.titleText}
             left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent'}} color="#000"  icon={({ color, size }) => (
