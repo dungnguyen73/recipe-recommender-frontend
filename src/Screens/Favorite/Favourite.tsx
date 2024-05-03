@@ -1,8 +1,7 @@
 import React from "react";
-import { View, Text, StyleSheet, FlatList, Pressable, Image } from "react-native";
+import { View, Text, StyleSheet, FlatList, Pressable, Image, SafeAreaView } from "react-native";
 import { Recipe, } from "@/Services";
 import { FontAwesome } from '@expo/vector-icons';
-import { SimpleLineIcons } from '@expo/vector-icons';
 import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import { checkImageLink, convertTotalTime } from "@/Services"
@@ -12,19 +11,20 @@ export interface IFavouriteProps {
 }
 
 export const Favourite = (props: IFavouriteProps) => {
+
   const { data } = props;
+
   const navigation = useNavigation();
   let image = "https://picsum.photos/700";
-
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginVertical: 10 }}>
         <Pressable onPress={() => {navigation.navigate(RootScreens.HOME as never);}} >
           <FontAwesome name="arrow-left" size={24} />
         </Pressable>
         <Text style={{ fontSize: 18, fontWeight: '600', }}>Danh mục yêu thích</Text>
         <Pressable onPress={() => {}} >
-          <SimpleLineIcons name="options-vertical" size={24} />
+          {/* <SimpleLineIcons name="options-vertical" size={24} /> */}
         </Pressable>
       </View>
       <FlatList
@@ -49,8 +49,8 @@ export const Favourite = (props: IFavouriteProps) => {
           );
         }}
       />
-    </View>
-  );
+    </SafeAreaView>
+  )
 };
 
 const styles = StyleSheet.create({
@@ -75,6 +75,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   cardBox: {
+    marginHorizontal: '5%',
     marginBottom: 30,
     paddingBottom: 20,
     borderRadius: 20,
@@ -94,4 +95,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 20,
   },
+  button:{
+    borderRadius: 20,
+    backgroundColor: '#008000',height: 34,
+    width: "40%", justifyContent: 'center',
+    alignItems: 'center',
+    marginVertical: 30,
+    marginHorizontal:10
+  }
 });

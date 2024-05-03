@@ -69,6 +69,9 @@ export const HomeDetails = (props: IHomeDetails) => {
           resizeMode="cover"
           style={styles.cardImage}
         >
+           <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
+                        <IconButton names="heart" />
+                    </View>
         </ImageBackground>
         <Text style={{ fontSize: 24, marginHorizontal: 10, }}>{data?.Name}</Text>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10, marginVertical: 10 }}>

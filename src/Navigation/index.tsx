@@ -16,6 +16,7 @@ import { SearchInputContainer } from "@/Screens/SearchInput";
 import { AuthenContainer } from "@/Screens/Authen";
 import { LoginContainer } from "@/Screens/Login";
 import { RegisterContainer } from "@/Screens/Register";
+import { IoTDashboardContainer } from "@/Screens/IoTDashboard"
 import { useSelector } from "react-redux";
 
 export type RootStackParamList = {
@@ -34,6 +35,7 @@ export type RootStackParamList = {
   [RootScreens.AUTHEN]: undefined;
   [RootScreens.LOGIN]: undefined;
   [RootScreens.REGISTER]: undefined;
+  [RootScreens.IOTDASHBOARD]: undefined;
 };
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -101,6 +103,11 @@ const ApplicationNavigator = () => {
           <RootStack.Screen
               name={RootScreens.SEARCHINPUT}
               component={SearchInputContainer}
+              options={{}}
+          />
+          <RootStack.Screen
+              name={RootScreens.IOTDASHBOARD}
+              component={IoTDashboardContainer}
               options={{}}
           />
         </RootStack.Navigator>
