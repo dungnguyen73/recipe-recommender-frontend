@@ -1,11 +1,12 @@
 import { LinearGradient } from "expo-linear-gradient";
-import { View, StyleSheet, ImageBackground, Text, Dimensions } from "react-native";
+import { Alert, View, StyleSheet, ImageBackground, Text, Dimensions } from "react-native";
 import { Pressable, PressableProps } from "react-native";
 import { checkImageLink } from "@/Services/recipe/index"
 import IconButton from "./IconButton";
 import { useAddFavoriteRecipeMutation } from "@/Services/users/index";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
+import React, { useState } from "react";
 
 interface CardRecipeProps extends PressableProps {
     id?: string,
@@ -19,6 +20,7 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ id, name, onPress, link }) => {
     const { userData } = useSelector((state: any) => state.auth);
     const dispatch = useDispatch();
     const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
+    const [color, setColor] = useState('white');
 
     link = link ? checkImageLink(link) : 'default_link';
     return (
@@ -32,6 +34,10 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ id, name, onPress, link }) => {
                     <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
                         <IconButton names="heart" onPress={() => {
                             addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [id ?? ''] });
+                            if (userData.user.favorite.includes(id)) {
+                                Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
+                                return;
+                            }
                             const updatedUserData = {
                                 ...userData,
                                 user: {
@@ -39,9 +45,10 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ id, name, onPress, link }) => {
                                     favorite: [...userData.user.favorite, id],
                                 },
                             };
+                            setColor('red');
                             dispatch(setUserData(updatedUserData));
-                            alert("Món ăn đã được thêm vào danh sách yêu thích")
-                        }}/>
+                            Alert.alert("Thông báo", "Món ăn đã được thêm vào danh sách yêu thích");
+                        }} color={color}/>
                     </View>
                     <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
 
