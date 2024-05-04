@@ -5,19 +5,25 @@ import { FontAwesome } from '@expo/vector-icons';
 import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import { checkImageLink, convertTotalTime } from "@/Services"
+import { StatusBar } from "expo-status-bar";
+import { Spinner } from "native-base";
+import { useDispatch } from "react-redux";
+import { setRecipe } from "@/Store/reducers";
 
 export interface IFavouriteProps {
   data: Recipe[];
+  isLoading: boolean;
 }
 
 export const Favourite = (props: IFavouriteProps) => {
-
-  const { data } = props;
-
+  const { data, isLoading } = props;
+  const dispatch = useDispatch()
   const navigation = useNavigation();
-  let image = "https://picsum.photos/700";
+  let imageUri = "https://picsum.photos/700";
+
   return (
     <SafeAreaView style={styles.container}>
+      <StatusBar style="auto" />
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginVertical: 10 }}>
         <Pressable onPress={() => {navigation.navigate(RootScreens.HOME as never);}} >
           <FontAwesome name="arrow-left" size={24} />
@@ -27,28 +33,37 @@ export const Favourite = (props: IFavouriteProps) => {
           {/* <SimpleLineIcons name="options-vertical" size={24} /> */}
         </Pressable>
       </View>
-      <FlatList
-        data={data}
-        renderItem={({item, index}) => {
-          if (item !== undefined) {
-            image = item.Images;
-            image = checkImageLink(image);
-          }
-          const totaltime = convertTotalTime(item.TotalTime);
-          return (
-            <Pressable
-              onPress={() => {}}
-              style={styles.cardBox}
-              key={item.id}>
-              <Image source={{uri: image}} style={styles.img} />
-              <View style={styles.footer}>
-                <Text style={styles.title}>{item.Name}</Text>
-                <Text style={styles.price}>{totaltime}</Text>
-              </View>
-            </Pressable>
-          );
-        }}
-      />
+      { isLoading ?
+        <Spinner style={{flex: 1, justifyContent: 'center', alignItems: 'center'}} />
+      :
+      !data.length ?
+        <Text style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>Không có món ăn trong danh mục yêu thích</Text>
+      :
+        <FlatList
+          data={data}
+          renderItem={({item, index}) => {
+            const totaltime = convertTotalTime(item.TotalTime);
+            if (item != undefined) {
+              imageUri = checkImageLink(item.Images);
+            }
+            return (
+              <Pressable
+                onPress={() => {
+                  dispatch(setRecipe({ recipeId: item?.RecipeId }));
+                  navigation.navigate(RootScreens.DETAIL as never);
+                }}
+                style={styles.cardBox}
+                key={item.id}>
+                <Image source={{uri: imageUri !== '' ? imageUri : 'https://picsum.photos/700'}} style={styles.img} />
+                <View style={styles.footer}>
+                  <Text style={styles.title}>{item.Name}</Text>
+                  <Text style={styles.price}>Time to cook - {totaltime}</Text>
+                </View>
+              </Pressable>
+            );
+          }}
+        />
+      }
     </SafeAreaView>
   )
 };
@@ -57,6 +72,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: '5%',
+    marginTop: 35,
   },
   img: {
     width: '100%',
@@ -91,7 +107,7 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   footer: {
-    flexDirection: 'row',
+    flexDirection: 'column',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
   },

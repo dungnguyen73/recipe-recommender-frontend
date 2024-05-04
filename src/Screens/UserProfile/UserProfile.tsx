@@ -22,8 +22,6 @@ export const UserProfile = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
 
-  console.log(userData);
-
   const handleLogout = () => {
     dispatch(logout());
     navigation.navigate(RootScreens.LOGIN as never)

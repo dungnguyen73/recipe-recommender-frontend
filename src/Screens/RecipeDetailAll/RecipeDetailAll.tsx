@@ -11,6 +11,7 @@ import { SimpleLineIcons } from '@expo/vector-icons';
 import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import { Animated, Easing } from 'react-native';
+import { checkImageLink } from "@/Services/recipe/index"
 
 export interface IRecipeDetailAll {
   data: Recipe | undefined;
@@ -54,12 +55,11 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
     transform: [{ scale: animation }],
   };
 
+  let image = "https://picsum.photos/700";
   const { data, isLoading, route } = props;
-  // console.log(route.params);
-  // console.log(data);
-  // const ingredientQuantitiesList = (data !== undefined) ? data?.RecipeIngredientQuantities.toString().slice(3, -2).split('", "') : [];
-  // const ingredientPartsList = (data !== undefined) ? data?.RecipeIngredientParts.toString().slice(3, -2).split('", "') : [];
-
+  if (data != undefined) {
+    image = checkImageLink(data.Images);
+  }
   const DATA :ItemData[] =[
     {
         id: '1',
@@ -73,7 +73,7 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
   return (
     <View style={styles.container}>     
       <ImageBackground
-        source={{ uri: data? data.Images: 'https://picsum.photos/700' }}
+        source={{ uri: image }}
         resizeMode="cover"
         style={styles.cardImage}
       >

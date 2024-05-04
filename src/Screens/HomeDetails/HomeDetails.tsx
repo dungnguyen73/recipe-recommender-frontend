@@ -37,21 +37,14 @@ export const HomeDetails = (props: IHomeDetails) => {
   const { data, isLoading, route } = props;
   let imglink = "https://picsum.photos/700";
   if (data !== undefined) {
-
     imglink = data.Images
-    console.log(imglink);
     imglink = checkImageLink(imglink)
   }
   const ingredientQuantitiesList = (data !== undefined) ? data?.RecipeIngredientQuantities.toString().slice(3, -2).split('", "') : [];
   const ingredientPartsList = (data !== undefined) ? data?.RecipeIngredientParts.toString().slice(3, -2).split('", "') : [];
-
-  // console.log(data?.TotalTime);
-  const totaltime = (data !== undefined)
-    ? convertTotalTime(data.TotalTime)
-    : "Figure out yourself!";
-  // console.log(typeof(totaltime));
+  const totaltime = (data !== undefined) ? convertTotalTime(data.TotalTime) : "Figure out yourself!";
+  
   return (
-
     <SafeAreaView style={styles.container}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginVertical: 10 }}>
         <Pressable onPress={handlePress} >
@@ -62,64 +55,69 @@ export const HomeDetails = (props: IHomeDetails) => {
           <SimpleLineIcons name="options-vertical" size={24} />
         </Pressable>
       </View>
-
-      <ScrollView  style={styles.scrollview}>
-        <ImageBackground
-          source={{ uri: imglink }}
-          resizeMode="cover"
-          style={styles.cardImage}
-        >
-           <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
-                        <IconButton names="heart" />
-                    </View>
-        </ImageBackground>
-        <Text style={{ fontSize: 24, marginHorizontal: 10, }}>{data?.Name}</Text>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10, marginVertical: 10 }}>
-          <Text>Author: {data?.AuthorName}</Text>
-          <Text>{"TotalTime: " + totaltime}</Text>
-        </View>
-
-        <Text style={{ marginHorizontal: 10, marginVertical: 10 }}>Description: {data?.Description}</Text>
-        <Text style={styles.ingredientsTitle}>Ingredients:</Text>
-        <View style={styles.ingredientsList}>
-          {ingredientPartsList.map((ingredient, index) => (
-            <View key={index} style={styles.ingredientItem}>
-              <Text>
-                {"- " + ingredient + (ingredientQuantitiesList[index] !== undefined ? (': ' + ingredientQuantitiesList[index]) : " ")}
-                {index !== ingredientPartsList.length - 1 && '\n '}
-              </Text>
+      { isLoading ?
+        <Spinner style={{ flex: 1 }} />
+      : 
+        <>
+          <ScrollView  style={styles.scrollview}>
+            <ImageBackground
+              source={{ uri: imglink }}
+              resizeMode="cover"
+              style={styles.cardImage}
+            >
+              <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
+                            <IconButton names="heart" />
+              </View>
+            </ImageBackground>
+            <Text style={{ fontSize: 24, marginHorizontal: 10, }}>{data?.Name}</Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10, marginVertical: 10 }}>
+              <Text>Author: {data?.AuthorName}</Text>
+              <Text>{"TotalTime: " + totaltime}</Text>
             </View>
-          ))}
-        </View>
-        {/* <Text style={{ marginHorizontal: 10 }}>
-          {ingredientPartsList}
-          </Text> */}
-        
-        <Modal
-          isVisible={modalVisible}
-          // onModalHide={() => setModalVisible(false)}
-          onBackdropPress={toggleModal} // Close modal when clicking outside
-          backdropOpacity={0.5}
 
-        >
-          <View style={{
-            flex: 1,
-            justifyContent: "center",
-            alignItems: "center",
-            marginTop: 22
-          }}>
-            <View style={styles.modalContainer}>
-              <Text>Home</Text>
-              <Text>Camera</Text>
-              <Text>Favourite</Text>
-
+            <Text style={{ marginHorizontal: 10, marginVertical: 10 }}>Description: {data?.Description}</Text>
+            <Text style={styles.ingredientsTitle}>Ingredients:</Text>
+            <View style={styles.ingredientsList}>
+              {ingredientPartsList.map((ingredient, index) => (
+                <View key={index} style={styles.ingredientItem}>
+                  <Text>
+                    {"- " + ingredient + (ingredientQuantitiesList[index] !== undefined ? (': ' + ingredientQuantitiesList[index]) : " ")}
+                    {index !== ingredientPartsList.length - 1 && '\n '}
+                  </Text>
+                </View>
+              ))}
             </View>
-          </View>
-        </Modal>
-      </ScrollView>
-      <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
-          <Button title="Xem chi tiết" onPress={() => { navigation.navigate(RootScreens.DETAILALL as never); }} ></Button>
-        </View>
+            {/* <Text style={{ marginHorizontal: 10 }}>
+              {ingredientPartsList}
+              </Text> */}
+            
+            <Modal
+              isVisible={modalVisible}
+              // onModalHide={() => setModalVisible(false)}
+              onBackdropPress={toggleModal} // Close modal when clicking outside
+              backdropOpacity={0.5}
+
+            >
+              <View style={{
+                flex: 1,
+                justifyContent: "center",
+                alignItems: "center",
+                marginTop: 22
+              }}>
+                <View style={styles.modalContainer}>
+                  <Text>Home</Text>
+                  <Text>Camera</Text>
+                  <Text>Favourite</Text>
+
+                </View>
+              </View>
+            </Modal>
+          </ScrollView>
+          <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
+              <Button title="Xem chi tiết" onPress={() => { navigation.navigate(RootScreens.DETAILALL as never); }} ></Button>
+            </View>
+        </>
+      }
     </SafeAreaView>
 
   );

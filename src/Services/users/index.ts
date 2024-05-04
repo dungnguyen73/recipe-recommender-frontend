@@ -35,8 +35,18 @@ const userApi = API.injectEndpoints({
     getUser: build.query<User, string>({
       query: (id) => `users/${id}`,
     }),
+    addFavoriteRecipe: build.mutation<User, { id: string, favorite: string[] }>({
+      query: ({ id, favorite }) => ({
+        url: `users/${id}/favorites`,
+        method: "POST",
+        body: {
+          id,
+          favorite
+        }
+      }),
+    }),
   }),
   overrideExisting: true,
 });
 
-export const { useLazyGetUserQuery } = userApi;
+export const { useLazyGetUserQuery, useAddFavoriteRecipeMutation } = userApi;

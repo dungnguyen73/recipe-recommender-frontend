@@ -10,7 +10,7 @@ import { Recipe } from "@/Services";
 import { RootScreens } from "..";
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { RootStackParamList } from "@/Navigation";
-import { setSearchKey, setUser } from "@/Store/reducers";
+import { setSearchKey, setRecipe } from "@/Store/reducers";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Input, Stack, Icon } from "native-base";
 import { MaterialIcons } from "@expo/vector-icons";
@@ -19,6 +19,7 @@ import { useDispatch } from "react-redux";
 import { CategoryCard } from "@/Components";
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {SearchBar} from './SearchBar'
+<StatusBar style="auto" />
 
 export interface IHomeProps {
   data: Recipe | any;
@@ -42,7 +43,7 @@ export const Home = (props: IHomeProps) => {
 
   return (
     <SafeAreaView style={styles.container}>
-
+      <StatusBar style="auto" />
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.header}>
           <Text style={styles.headerText}>Recipes chào bạn</Text>
@@ -104,23 +105,26 @@ export const Home = (props: IHomeProps) => {
             <Text >Xem thêm</Text>
           </Pressable>
         </Box>
-
-        <FlatList removeClippedSubviews={false}
-          data={data ? data.slice(0, 6) : []}
-          keyExtractor={item => item.RecipeId.toString()}
-          numColumns={2} renderItem={({ item }) => (
-            <CardRecipe
-              onPress={() => {
-                dispatch(setUser({ userId: item?.RecipeId }));
-                navigation.navigate(RootScreens.DETAIL, { authorId: item?.RecipeId });
-              }
-              }
-              name={item.Name}
-              link={item.Images}
-            />
-          )}
-
-        />
+        { isLoading ? 
+          <Spinner style={{flex: 1, justifyContent: 'center', alignItems: 'center'}} />
+        :
+          <FlatList removeClippedSubviews={false}
+            data={data ? data.slice(0, 6) : []}
+            keyExtractor={item => item.RecipeId.toString()}
+            numColumns={2} renderItem={({ item }) => (
+              <CardRecipe
+                onPress={() => {
+                  dispatch(setRecipe({ recipeId: item?.RecipeId }));
+                  navigation.navigate(RootScreens.DETAIL, { authorId: item?.RecipeId });
+                  }
+                }
+                id={item.RecipeId}
+                name={item.Name}
+                link={item.Images}
+              />
+            )}
+          />
+        }
       </View>
 
     </SafeAreaView>

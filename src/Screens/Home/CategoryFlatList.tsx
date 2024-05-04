@@ -23,7 +23,6 @@ const CategoryFlatList: React.FC<RecipeFlatListProps> = ({ data }) => {
   const navigation = useNavigation<HomeScreenNavigationProp>();
 
 
-
   return (
     <FlatList removeClippedSubviews={false} showsHorizontalScrollIndicator={false} horizontal data={data.slice(0, 5)} keyExtractor={item => item.id} renderItem={({ item }) => (
             <CategoryCard

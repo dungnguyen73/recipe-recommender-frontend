@@ -12,7 +12,7 @@ import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import { CardRecipe } from "@/Components";
 import { useDispatch } from "react-redux";
-import { setSearchKey, setUser } from "@/Store/reducers";
+import { setSearchKey, setRecipe } from "@/Store/reducers";
 import { useTypedSelector } from "@/Store";
 import { MaterialIcons } from "@expo/vector-icons";
 import { AntDesign } from '@expo/vector-icons';
@@ -50,13 +50,14 @@ export const SearchInput = (props: SearchInputProp) => {
                 />
             </View>
             <View style={styles.recommedRecipe}>
-                <FlatList data={data} keyExtractor={item => item.RecipeId.toString()} numColumns={2} renderItem={({ item }) => (
+                <FlatList data={data} keyExtractor={item => item.RecipeJId.toString()} numColumns={2} renderItem={({ item }) => (
                     <CardRecipe
                         onPress={() => {
-                            dispatch(setUser({ userId: item?.RecipeId }));
+                            dispatch(setRecipe({ recipeId: item?.RecipeId }));
                             navigation.navigate(RootScreens.DETAIL as never);
                         }
                         }
+                        id={item.RecipeId}
                         name={item.Name}
                         link={item.Images}
                     />

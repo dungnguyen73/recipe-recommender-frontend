@@ -1,9 +1,6 @@
-import { i18n, LocalizationKey } from "@/Localization";
 import React from "react";
 import { View, Text, StyleSheet, Image, Dimensions, Pressable } from "react-native";
 import { StatusBar } from "expo-status-bar";
-import { HStack, Spinner, Heading } from "native-base";
-import { Recipe } from "@/Services";
 import authenImage from "assets/Background/Authen.png";
 import { Button } from "@/Components";
 import { RootScreens } from '@/Screens';
@@ -15,6 +12,7 @@ export const Authen = () => {
   const navigation = useNavigation();
   return (
     <View style={styles.container}>
+      <StatusBar style="auto" />
       <Image source={authenImage} style={styles.image} />
       <View style={styles.body}>
         <View style={styles.header}>
@@ -59,8 +57,6 @@ const styles = StyleSheet.create({
   body: {
     flex: 1,
     width: '100%',
-    // alignItems: "center",
-    // justifyContent: "center",
   },
   header: {
     alignItems: "center",

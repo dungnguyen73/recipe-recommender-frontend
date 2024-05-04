@@ -5,8 +5,7 @@ import { RootStackParamList } from "@/Navigation";
 import { RootScreens } from "..";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
-import {ArrowForwardIcon} from 'native-base';
-// import assets
+import {ArrowForwardIcon, Spinner} from 'native-base';
 import background from "assets/Background/Onboarding_0_cover.png";
 import logo from "assets/Logo.png";
 import Poppins_Black from "assets/Fonts//Poppins/Poppins-Black.ttf";
@@ -29,7 +28,7 @@ export const Onboarding_0 = ({ navigation, }: Onboarding_0ScreenNavigatorProps) 
     })
     if (!fontsLoaded) {
         return (
-            <Text>Loading...</Text>
+            <Spinner style={{ flex: 1, alignContent: "center", alignItems: "center" }} />
         )
     }
     return (

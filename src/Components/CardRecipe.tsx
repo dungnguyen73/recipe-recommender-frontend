@@ -1,21 +1,26 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { View, StyleSheet, ImageBackground, Text, Dimensions } from "react-native";
 import { Pressable, PressableProps } from "react-native";
-import { IconButtonProps } from "react-native-paper";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { checkImageLink } from "@/Services/recipe/index"
 import IconButton from "./IconButton";
+import { useAddFavoriteRecipeMutation } from "@/Services/users/index";
+import { useDispatch, useSelector } from "react-redux";
+import { setUserData } from "@/Store/reducers";
+
 interface CardRecipeProps extends PressableProps {
+    id?: string,
     name?: string,
-    link?: string
+    link?: string,
 }
 
-
-
 const widthCard = Dimensions.get('screen').width / 2 - Dimensions.get('screen').width * 0.06;
-const CardRecipe: React.FC<CardRecipeProps> = ({ name, onPress, link }) => {
-    link = checkImageLink(link);
-    // console.log(link)
+
+const CardRecipe: React.FC<CardRecipeProps> = ({ id, name, onPress, link }) => {
+    const { userData } = useSelector((state: any) => state.auth);
+    const dispatch = useDispatch();
+    const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
+
+    link = link ? checkImageLink(link) : 'default_link';
     return (
         <Pressable onPress={onPress}>
             <View style={styles.container}>
@@ -25,7 +30,18 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ name, onPress, link }) => {
                     style={styles.cardImage}
                 >
                     <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
-                        <IconButton names="heart" />
+                        <IconButton names="heart" onPress={() => {
+                            addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [id ?? ''] });
+                            const updatedUserData = {
+                                ...userData,
+                                user: {
+                                    ...userData.user,
+                                    favorite: [...userData.user.favorite, id],
+                                },
+                            };
+                            dispatch(setUserData(updatedUserData));
+                            alert("Món ăn đã được thêm vào danh sách yêu thích")
+                        }}/>
                     </View>
                     <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
 
@@ -56,12 +72,11 @@ const styles = StyleSheet.create({
 
     },
     gradient: {
-        //flexWrap: "wrap",
-        // ...StyleSheet.absoluteFillObject,
         justifyContent: 'center',
         alignItems: 'center',
         height: 60,
         width: 190
     },
 })
+
 export default CardRecipe;

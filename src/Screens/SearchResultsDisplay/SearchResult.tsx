@@ -12,7 +12,7 @@ import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import { CardRecipe } from "@/Components";
 import { useDispatch } from "react-redux";
-import { setUser } from "@/Store/reducers";
+import { setRecipe } from "@/Store/reducers";
 import { useTypedSelector } from "@/Store";
 
 export interface SearchResultProp {
@@ -40,20 +40,25 @@ export const SearchResult = (props: SearchResultProp) => {
           <Pressable  >
             <SimpleLineIcons name="options-vertical" size={24} />
           </Pressable>
-        </View>
-        <View style={styles.recommedRecipe}>
-        <FlatList data={data} keyExtractor={item => item.RecipeId.toString()} numColumns={2} renderItem={({ item }) => (
-          <CardRecipe
-            onPress={() => {
-              dispatch(setUser({ userId: item?.RecipeId }));
-              navigation.navigate(RootScreens.DETAIL as never);
-            }
-            }
-            name={item.Name}
-            link={item.Images}
-          />
-        )} />
-        </View>
+        </View>      
+        { isLoading ?
+          <Spinner style={{ flex: 1, alignItems: "center", justifyContent: "center" }}/>
+        :
+          <View style={styles.recommedRecipe}>
+            <FlatList data={data} keyExtractor={item => item.RecipeId.toString()} numColumns={2} renderItem={({ item }) => (
+              <CardRecipe
+                onPress={() => {
+                  dispatch(setRecipe({ recipeId: item?.RecipeId }));
+                  navigation.navigate(RootScreens.DETAIL as never);
+                }
+                }
+                id={item.RecipeId}
+                name={item.Name}
+                link={item.Images}
+              />
+            )} />
+          </View>
+        }
     </SafeAreaView>
 
     );

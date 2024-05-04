@@ -1,8 +1,18 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { Config } from "@/Config";
 
+interface User {
+    access_token: string;
+    user: {
+        _id: string,
+        name: string,
+        email: string,
+        favorites: number[]
+    }
+}
+
 const initialState = {
-    userData: null,
+    userData: null as User | null,
     isLoading: false,
     isSuccess: false,
     isError: false,
@@ -50,6 +60,9 @@ const authSlice = createSlice({
             state.isSuccess = false;
             state.isError = false;
         },
+        setUserData: (state, action: PayloadAction<User>) => {
+            state.userData = action.payload;
+        }
     },
     extraReducers: (builder) => {
         builder.addCase(login.pending, (state) => {
@@ -87,5 +100,5 @@ const authSlice = createSlice({
     }
 });
 
-export const { logout } = authSlice.actions;
+export const { logout, setUserData } = authSlice.actions;
 export const authReducers = authSlice.reducer;

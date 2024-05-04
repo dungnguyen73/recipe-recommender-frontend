@@ -1,23 +1,14 @@
 import * as React from 'react';
 import { View, Image, Text , StyleSheet, ImageBackground } from 'react-native';
-import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
 import { Item_props } from "./Onboarding_list";
 import { Paginator, Paginator_props } from './Paginator';
-// import { NativeStackScreenProps } from "@react-navigation/native-stack";
-// import { RootStackParamList } from "@/Navigation";
-// import { RootScreens } from "..";
-// import assets
 import background from "assets/Background/Onboarding_2_cover.png";
 import Poppins_SemiBold from "assets/Fonts/Poppins/Poppins-SemiBold.ttf";
 import Poppins_Regular from "assets/Fonts/Poppins/Poppins-Regular.ttf";
 import Poppins_Bold from "assets/Fonts/Poppins/Poppins-Bold.ttf";
-
-// type Onboarding_2ScreenNavigatorProps = NativeStackScreenProps<
-//   RootStackParamList,
-//   RootScreens.ONBOARDING_2
-// >;
+import { Spinner } from 'native-base';
 
 export const Onboarding_2 = ({buttonClick, navigation}: Item_props) => {
     const [fontsLoaded] = useFonts({
@@ -27,7 +18,7 @@ export const Onboarding_2 = ({buttonClick, navigation}: Item_props) => {
     })
     if (!fontsLoaded) {
         return (
-            <Text>Loading...</Text>
+            <Spinner style={{ flex: 1, alignContent: "center", alignItems: "center" }} />
         )
     }
     const PageOrder = 1;

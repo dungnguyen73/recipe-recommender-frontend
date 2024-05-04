@@ -4,7 +4,6 @@ import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
 import { Item_props } from "./Onboarding_list";
-// import assets
 import background from "assets/Background/Onboarding_3_cover.png";
 import logo from "assets/Logo.png";
 import Raleway_Bold from "assets/Fonts/Raleway/static/Raleway-Bold.ttf";
@@ -12,6 +11,7 @@ import Raleway_Regular from "assets/Fonts/Raleway/static/Raleway-Regular.ttf";
 import Poppins_Bold from "assets/Fonts/Poppins/Poppins-Bold.ttf";
 import { Paginator } from './Paginator';
 import { Button } from '@/Components';
+import { Spinner } from 'native-base';
 
 
 export const Onboarding_3 = ({buttonClick, navigation}: Item_props) => {
@@ -22,7 +22,7 @@ export const Onboarding_3 = ({buttonClick, navigation}: Item_props) => {
     })
     if (!fontsLoaded) {
         return (
-            <Text>Loading...</Text>
+            <Spinner style={{ flex: 1, alignContent: "center", alignItems: "center" }} />
         )
     }
     const PageOrder = 2;
