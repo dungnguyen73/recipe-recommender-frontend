@@ -1,13 +1,115 @@
 import { Text, StyleSheet, View, Dimensions } from 'react-native'
-import React, { Component } from 'react'
+import React, { Component, useState, useEffect } from 'react'
 import {LineChart} from "react-native-chart-kit"
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { FontAwesome6 } from '@expo/vector-icons';
 import { Ionicons } from '@expo/vector-icons';
 import { useFonts } from "expo-font";
+import axios, { Axios } from "axios"
 import Poppins_Bold from "assets/Fonts/Poppins/Poppins-Bold.ttf";
 
+type Token = {
+  token: string;
+  refreshToken: string;
+  scope: null;
+}
+
+type Info_piece = {
+  ts: number;
+  value: string;
+}
+
 export const IotDashboard = () => {
+    const [token, setToken] = useState<Token>({
+      token: "",
+      refreshToken: "",
+      scope: null,
+    })
+    const [data, setData] = useState({
+      temperature: [],
+      humidity: [],
+      light: [],
+    })
+
+    const getIotToken = async () => {
+      try {
+        const response = await fetch("http://demo.thingsboard.io/api/auth/login", {
+          method: 'POST',
+          body: JSON.stringify({
+            username: "phamvannhatvu@gmail.com",
+            password: "thingsboardtest"
+          })
+        })
+        const json = await response.json();
+        setToken(json)
+      }
+      catch (error) {
+        console.error(error);
+        
+      }
+    }
+
+    useEffect(() => {
+      getIotToken();
+    }, []);
+
+    console.log(token)
+    console.log(token.token)
+
+    // const getIoTData = async () => {
+    //   try {
+    //       const request = await fetch("http://demo.thingsboard.io/api/plugins/telemetry/DEVICE/4d1ba020-ddd6-11ee-8542-2546a9cc72d5/values/timeseries?keys=temperature%2Chumidity%2Clight&startTs=1713171773290&endTs=1713171783290", {
+    //         method: 'GET',
+    //         headers: {
+    //           "Bearer": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGFtdmFubmhhdHZ1QGdtYWlsLmNvbSIsInVzZXJJZCI6IjJkMzg3YTgwLWRkZDYtMTFlZS04NTQyLTI1NDZhOWNjNzJkNSIsInNjb3BlcyI6WyJURU5BTlRfQURNSU4iXSwic2Vzc2lvbklkIjoiYmE5MjE4MDktZTlhMC00N2VhLTk4ZmUtNTE5YWMzYzEyNTFhIiwiaXNzIjoidGhpbmdzYm9hcmQuaW8iLCJpYXQiOjE3MTQ3Mjg5OTIsImV4cCI6MTcxNjUyODk5MiwiZmlyc3ROYW1lIjoiTmjhuq10IFbFqSIsImxhc3ROYW1lIjoiUGjhuqFtIFbEg24iLCJlbmFibGVkIjp0cnVlLCJwcml2YWN5UG9saWN5QWNjZXB0ZWQiOnRydWUsImlzUHVibGljIjpmYWxzZSwidGVuYW50SWQiOiIyYjBhOWUwMC1kZGQ2LTExZWUtODU0Mi0yNTQ2YTljYzcyZDUiLCJjdXN0b21lcklkIjoiMTM4MTQwMDAtMWRkMi0xMWIyLTgwODAtODA4MDgwODA4MDgwIn0.eSDFdpEm_IRedfDKr1Q-MHXDVsjvYLrA4pKfMQXdqpivCfwHO3SzLOcfEa-4KattlHWPUHouY4ulDheXfNcQ7Q"
+    //         }
+    //       })
+    //       const json = await request.json();
+    //       setData(json)
+    //   }
+    //   catch (error) {
+    //     console.error(error);
+        
+    //   }
+    // }
+
+    // useEffect(() => {
+    //   getIoTData();
+    // }, [])
+
+    // let currentTimeStamp = new Date().getTime() - 60000
+    // let threeMinutesAgoTimeStamp = currentTimeStamp - 60000
+    
+
+    // let URL = `http://demo.thingsboard.io/api/plugins/telemetry/DEVICE/4d1ba020-ddd6-11ee-8542-2546a9cc72d5/values/timeseries?keys=temperature%2Chumidity%2Clight&startTs=${1713171773290}&endTs=${1713171783290}`
+    // let URL = "http://demo.thingsboard.io/api/plugins/telemetry/DEVICE/4d1ba020-ddd6-11ee-8542-2546a9cc72d5/values/timeseries?keys=temperature%2Chumidity%2Clight&startTs=1713171773290&endTs=1713171783290"
+    let URL = "http://demo.thingsboard.io/api/plugins/telemetry/DEVICE/4d1ba020-ddd6-11ee-8542-2546a9cc72d5/values/timeseries?keys=temperature%2Chumidity%2Clight&startTs=1713171773290&endTs=1713171783290"
+
+    const AuthStr = 'Bearer '.concat(token.token)
+    const getIotInfo = () => {
+      axios.get(URL, {headers: {Authorization: AuthStr}})
+      .then(reponse => {
+        console.log(reponse.data)
+        setData(reponse.data)
+      })
+      .catch((error) => {
+        console.error(error);
+        
+      })
+    }
+
+    useEffect(() => {
+      getIotInfo();
+    }, []);
+
+    console.log(data)
+    // data.temperature.forEach((item: Info_piece) => console.log(item.value))
+    const temp_data = data.temperature.map((item: Info_piece) => +item.value)
+    const humid_data = data.humidity.map((item: Info_piece) => +item.value)
+    const temp_avg = temp_data.reduce((sum, cur) => sum + cur, 0) / temp_data.length
+    const humid_avg = humid_data.reduce((sum, cur) => sum + cur, 0) / humid_data.length
+    // console.log(temp_data)
+
     const [fontsLoaded] = useFonts({
         // "Poppins-SemiBold": Poppins_SemiBold,
         // "Poppins-Regular": Poppins_Regular,
@@ -23,11 +125,11 @@ export const IotDashboard = () => {
         <View style={styles.number_info_view}>
             <View style={styles.temp_info_view}>
                 <Text style={styles.temp_label_text}><FontAwesome6 name="temperature-half" size={25}/> Temperature</Text>
-                <Text style={styles.temp_text}>{Math.round(Math.random() * 100)}°C</Text>
+                <Text style={styles.temp_text}>{Math.round(temp_avg * 100)/100}°C</Text>
             </View>
             <View style={styles.humid_info_view}>
                 <Text style={styles.humid_label_text}><Ionicons name="water" size={25}/>Humidity</Text>
-                <Text style={styles.humid_text}>{Math.round(Math.random() * 100)}%</Text>
+                <Text style={styles.humid_text}>{Math.round(humid_avg * 100)/100}%</Text>
             </View>
         </View>
         <View style={styles.chart_info_view}>
@@ -38,15 +140,7 @@ export const IotDashboard = () => {
             labels: [],
             datasets: [
               {
-                data: [
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                ]
+                data: temp_data.length>0? temp_data: [11]
               }
             ]
           }}
@@ -85,15 +179,7 @@ export const IotDashboard = () => {
             labels: [],
             datasets: [
               {
-                data: [
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                ]
+                data: humid_data.length>0? humid_data: [11]
               }
             ]
           }}
