@@ -6,7 +6,7 @@ import IconButton from "./IconButton";
 import { useAddFavoriteRecipeMutation } from "@/Services/users/index";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 interface CardRecipeProps extends PressableProps {
     id?: string,
@@ -23,6 +23,14 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ id, name, onPress, link }) => {
     const [color, setColor] = useState('white');
 
     link = link ? checkImageLink(link) : 'default_link';
+    useEffect(() => {
+        if (userData.user.favorite.includes(id)) {
+            setColor('red');
+        } else {
+            setColor('white');
+        }
+    }, [userData, id]);
+
     return (
         <Pressable onPress={onPress}>
             <View style={styles.container}>
@@ -35,6 +43,7 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ id, name, onPress, link }) => {
                         <IconButton names="heart" onPress={() => {
                             addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [id ?? ''] });
                             if (userData.user.favorite.includes(id)) {
+                                setColor('red');
                                 Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
                                 return;
                             }
