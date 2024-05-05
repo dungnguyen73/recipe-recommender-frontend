@@ -9,14 +9,14 @@ import { setUserData } from "@/Store/reducers";
 import React, { useState, useEffect } from "react";
 
 interface CardRecipeProps extends PressableProps {
-    id?: string,
+    recipeId?: number,
     name?: string,
     link?: string,
 }
 
 const widthCard = Dimensions.get('screen').width / 2 - Dimensions.get('screen').width * 0.06;
 
-const CardRecipe: React.FC<CardRecipeProps> = ({ id, name, onPress, link }) => {
+const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }) => {
     const { userData } = useSelector((state: any) => state.auth);
     const dispatch = useDispatch();
     const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
@@ -24,12 +24,12 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ id, name, onPress, link }) => {
 
     link = link ? checkImageLink(link) : 'default_link';
     useEffect(() => {
-        if (userData.user.favorite.includes(id)) {
+        if (userData.user.favorite.includes(recipeId)) {
             setColor('red');
         } else {
             setColor('white');
         }
-    }, [userData, id]);
+    }, [userData, recipeId]);
 
     return (
         <Pressable onPress={onPress}>
@@ -41,8 +41,8 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ id, name, onPress, link }) => {
                 >
                     <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
                         <IconButton names="heart" onPress={() => {
-                            addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [id ?? ''] });
-                            if (userData.user.favorite.includes(id)) {
+                            addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [recipeId as never] });
+                            if (userData.user.favorite.includes(recipeId)) {
                                 setColor('red');
                                 Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
                                 return;
@@ -51,7 +51,7 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ id, name, onPress, link }) => {
                                 ...userData,
                                 user: {
                                     ...userData.user,
-                                    favorite: [...userData.user.favorite, id],
+                                    favorite: [...userData.user.favorite, recipeId],
                                 },
                             };
                             setColor('red');

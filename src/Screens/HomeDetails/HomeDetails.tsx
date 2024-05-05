@@ -1,7 +1,7 @@
 
 import { i18n, LocalizationKey } from "@/Localization";
-import React, { useState } from "react";
-import { View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, TouchableOpacity, } from "react-native";
+import React, { useState, useEffect } from "react";
+import { Alert, View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, TouchableOpacity, } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Icon, Box, } from "native-base";
 import { Recipe, } from "@/Services";
@@ -17,6 +17,10 @@ import { ScrollView } from 'react-native';
 import autoMergeLevel1 from "redux-persist/es/stateReconciler/autoMergeLevel1";
 import { convertTotalTime } from '@/Services/recipe/index'
 import { checkImageLink } from "@/Services/recipe/index"
+import { useAddFavoriteRecipeMutation } from "@/Services/users/index";
+import { useDispatch, useSelector } from "react-redux";
+import { setUserData } from "@/Store/reducers";
+
 export interface IHomeDetails {
   data: Recipe | undefined;
   isLoading: boolean;
@@ -26,6 +30,18 @@ const widthImage = Dimensions.get('screen').width - 1;
 
 
 export const HomeDetails = (props: IHomeDetails) => {
+  const { data, isLoading, route } = props;
+  const { userData } = useSelector((state: any) => state.auth);
+  const dispatch = useDispatch();
+  const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
+  const [color, setColor] = useState('white');
+  useEffect(() => {
+    if (userData.user.favorite.includes(data?.RecipeId)) {
+        setColor('red');
+    } else {
+        setColor('white');
+    }
+  }, [userData, data?.RecipeId]);
   const navigation = useNavigation();
   const [modalVisible, setModalVisible] = useState(false);
   const toggleModal = () => {
@@ -34,7 +50,6 @@ export const HomeDetails = (props: IHomeDetails) => {
   const handlePress = () => {
     navigation.navigate(RootScreens.HOME as never);
   }
-  const { data, isLoading, route } = props;
   let imglink = "https://picsum.photos/700";
   if (data !== undefined) {
     imglink = data.Images
@@ -66,7 +81,24 @@ export const HomeDetails = (props: IHomeDetails) => {
               style={styles.cardImage}
             >
               <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
-                            <IconButton names="heart" />
+                <IconButton names="heart" onPress={() => {
+                  addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId ?? 0] });
+                  if (userData.user.favorite.includes(data?.RecipeId)) {
+                      setColor('red');
+                      Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
+                      return;
+                  }
+                  const updatedUserData = {
+                      ...userData,
+                      user: {
+                          ...userData.user,
+                          favorite: [...userData.user.favorite, data?.RecipeId],
+                      },
+                  };
+                  setColor('red');
+                  dispatch(setUserData(updatedUserData));
+                  Alert.alert("Thông báo", "Món ăn đã được thêm vào danh sách yêu thích");
+                }} color={color}/>
               </View>
             </ImageBackground>
             <Text style={{ fontSize: 24, marginHorizontal: 10, }}>{data?.Name}</Text>

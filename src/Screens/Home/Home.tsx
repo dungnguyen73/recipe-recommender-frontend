@@ -118,7 +118,7 @@ export const Home = (props: IHomeProps) => {
                   navigation.navigate(RootScreens.DETAIL, { authorId: item?.RecipeId });
                   }
                 }
-                id={item.RecipeId}
+                recipeId={item.RecipeId}
                 name={item.Name}
                 link={item.Images}
               />
