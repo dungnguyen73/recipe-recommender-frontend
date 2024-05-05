@@ -30,9 +30,24 @@ type ItemData ={
 export const RecipeDetailAll = (props: IRecipeDetailAll) => {
   const { data, isLoading, route } = props;
   const { userData } = useSelector((state: any) => state.auth);
+
   const dispatch = useDispatch();
   const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
   const [color, setColor] = useState('white');
+  if (userData) {
+    useEffect(() => {
+        if (userData.user.favorite.includes(data?.RecipeId)) {
+            setColor('red');
+        } else {
+            setColor('white');
+        }
+    }, [userData, data?.RecipeId]);
+  }
+
+  let image = "https://picsum.photos/700";
+  if (data != undefined) {
+    image = checkImageLink(data.Images);
+  }
 
   const navigation = useNavigation();
   const [selectedButton, setSelectedButton] = useState<string | null>(null);
@@ -43,15 +58,6 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
   const handleButtonPress = (buttonName: string) => {
     setSelectedButton(buttonName);
   };
-
-  useEffect(() => {
-      if (userData.user.favorite.includes(data?.RecipeId)) {
-          setColor('red');
-      } else {
-          setColor('white');
-      }
-  }, [userData, data?.RecipeId]);
-  
   const animateButton = () => {
     Animated.sequence([
       Animated.timing(animation, {
@@ -72,11 +78,6 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
     transform: [{ scale: animation }],
   };
 
-  let image = "https://picsum.photos/700";
-
-  if (data != undefined) {
-    image = checkImageLink(data.Images);
-  }
   const DATA :ItemData[] =[
     {
         id: '1',
@@ -96,24 +97,27 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
       >
         <View style={{flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal:10, marginVertical:40}}>
         <IconButton names="arrow-left"  onPress={handlePress}></IconButton>
-        <IconButton names="heart" onPress={() => {
-            addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId ?? 0] });
-            if (userData.user.favorite.includes(data?.RecipeId)) {
-                setColor('red');
-                Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
-                return;
-            }
-            const updatedUserData = {
-                ...userData,
-                user: {
-                    ...userData.user,
-                    favorite: [...userData.user.favorite, data?.RecipeId],
-                },
-            };
-            setColor('red');
-            dispatch(setUserData(updatedUserData));
-            Alert.alert("Thông báo", "Món ăn đã được thêm vào danh sách yêu thích");
-        }} color={color}/>
+        {userData ?
+          <IconButton names="heart" onPress={() => {
+              addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId ?? 0] });
+              if (userData.user.favorite.includes(data?.RecipeId)) {
+                  setColor('red');
+                  Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
+                  return;
+              }
+              const updatedUserData = {
+                  ...userData,
+                  user: {
+                      ...userData.user,
+                      favorite: [...userData.user.favorite, data?.RecipeId],
+                  },
+              };
+              setColor('red');
+              dispatch(setUserData(updatedUserData));
+              Alert.alert("Thông báo", "Món ăn đã được thêm vào danh sách yêu thích");
+          }} color={color}/>
+          : null
+        }
       </View>
       </ImageBackground>
       <Text style={{fontSize:24, marginHorizontal:10, justifyContent:'center'}}>{data?.Name}</Text>

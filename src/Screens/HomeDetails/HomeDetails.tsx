@@ -35,13 +35,15 @@ export const HomeDetails = (props: IHomeDetails) => {
   const dispatch = useDispatch();
   const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
   const [color, setColor] = useState('white');
-  useEffect(() => {
-    if (userData.user.favorite.includes(data?.RecipeId)) {
-        setColor('red');
-    } else {
-        setColor('white');
-    }
-  }, [userData, data?.RecipeId]);
+  if (userData) {
+    useEffect(() => {
+      if (userData.user.favorite.includes(data?.RecipeId)) {
+          setColor('red');
+      } else {
+          setColor('white');
+      }
+    }, [userData, data?.RecipeId]);
+  }
   const navigation = useNavigation();
   const [modalVisible, setModalVisible] = useState(false);
   const toggleModal = () => {
@@ -81,24 +83,26 @@ export const HomeDetails = (props: IHomeDetails) => {
               style={styles.cardImage}
             >
               <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
-                <IconButton names="heart" onPress={() => {
-                  addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId ?? 0] });
-                  if (userData.user.favorite.includes(data?.RecipeId)) {
-                      setColor('red');
-                      Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
-                      return;
-                  }
-                  const updatedUserData = {
-                      ...userData,
-                      user: {
-                          ...userData.user,
-                          favorite: [...userData.user.favorite, data?.RecipeId],
-                      },
-                  };
-                  setColor('red');
-                  dispatch(setUserData(updatedUserData));
-                  Alert.alert("Thông báo", "Món ăn đã được thêm vào danh sách yêu thích");
-                }} color={color}/>
+                {userData ?
+                  <IconButton names="heart" onPress={() => {
+                    addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId ?? 0] });
+                    if (userData.user.favorite.includes(data?.RecipeId)) {
+                        setColor('red');
+                        Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
+                        return;
+                    }
+                    const updatedUserData = {
+                        ...userData,
+                        user: {
+                            ...userData.user,
+                            favorite: [...userData.user.favorite, data?.RecipeId],
+                        },
+                    };
+                    setColor('red');
+                    dispatch(setUserData(updatedUserData));
+                    Alert.alert("Thông báo", "Món ăn đã được thêm vào danh sách yêu thích");
+                  }} color={color}/>
+                : null}
               </View>
             </ImageBackground>
             <Text style={{ fontSize: 24, marginHorizontal: 10, }}>{data?.Name}</Text>

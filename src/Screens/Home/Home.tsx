@@ -19,7 +19,6 @@ import { useDispatch } from "react-redux";
 import { CategoryCard } from "@/Components";
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {SearchBar} from './SearchBar'
-<StatusBar style="auto" />
 
 export interface IHomeProps {
   data: Recipe | any;

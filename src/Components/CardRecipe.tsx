@@ -18,62 +18,87 @@ const widthCard = Dimensions.get('screen').width / 2 - Dimensions.get('screen').
 
 const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }) => {
     const { userData } = useSelector((state: any) => state.auth);
-    const dispatch = useDispatch();
-    const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
-    const [color, setColor] = useState('white');
-
     link = link ? checkImageLink(link) : 'default_link';
-    useEffect(() => {
-        if (userData.user.favorite.includes(recipeId)) {
-            setColor('red');
-        } else {
-            setColor('white');
-        }
-    }, [userData, recipeId]);
+    if (userData) {
+        const dispatch = useDispatch();
+        const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
+        const [color, setColor] = useState('white');
 
-    return (
-        <Pressable onPress={onPress}>
-            <View style={styles.container}>
-                <ImageBackground
-                    source={{ uri: link }}
-                    resizeMode="cover"
-                    style={styles.cardImage}
-                >
-                    <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
-                        <IconButton names="heart" onPress={() => {
-                            addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [recipeId as never] });
-                            if (userData.user.favorite.includes(recipeId)) {
+        useEffect(() => {
+            if (userData.user.favorite.includes(recipeId)) {
+                setColor('red');
+            } else {
+                setColor('white');
+            }
+        }, [userData, recipeId]);
+
+        return (
+            <Pressable onPress={onPress}>
+                <View style={styles.container}>
+                    <ImageBackground
+                        source={{ uri: link }}
+                        resizeMode="cover"
+                        style={styles.cardImage}
+                    >
+                        <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
+                            <IconButton names="heart" onPress={() => {
+                                addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [recipeId as never] });
+                                if (userData.user.favorite.includes(recipeId)) {
+                                    setColor('red');
+                                    Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
+                                    return;
+                                }
+                                const updatedUserData = {
+                                    ...userData,
+                                    user: {
+                                        ...userData.user,
+                                        favorite: [...userData.user.favorite, recipeId],
+                                    },
+                                };
                                 setColor('red');
-                                Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
-                                return;
-                            }
-                            const updatedUserData = {
-                                ...userData,
-                                user: {
-                                    ...userData.user,
-                                    favorite: [...userData.user.favorite, recipeId],
-                                },
-                            };
-                            setColor('red');
-                            dispatch(setUserData(updatedUserData));
-                            Alert.alert("Thông báo", "Món ăn đã được thêm vào danh sách yêu thích");
-                        }} color={color}/>
-                    </View>
-                    <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
+                                dispatch(setUserData(updatedUserData));
+                                Alert.alert("Thông báo", "Món ăn đã được thêm vào danh sách yêu thích");
+                            }} color={color}/>
+                        </View>
+                        <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
 
-                        <LinearGradient colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 1)']} style={[styles.gradient]}>
-                            <View style={{ alignItems: 'center', justifyContent: 'center', flex: 1, }}>
-                                <Text style={{ color: 'white', padding: 5, alignItems: 'center', }}>
+                            <LinearGradient colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 1)']} style={[styles.gradient]}>
+                                <View style={{ alignItems: 'center', justifyContent: 'center', flex: 1, }}>
+                                    <Text style={{ color: 'white', padding: 5, alignItems: 'center', }}>
+                                        {name}
+                                    </Text>
+                                </View>
+                            </LinearGradient>
+                        </View>
+                    </ImageBackground>
+                </View>
+
+            </Pressable>
+        )
+    } else {
+        return (
+            <Pressable onPress={onPress}>
+                <View style={styles.container}>
+                <ImageBackground
+                        source={{ uri: link }}
+                        resizeMode="cover"
+                        style={styles.cardImage}
+                    >
+                        <View style={{ flex: 1, justifyContent: 'flex-end', alignItems:'center' }}>
+                            <LinearGradient colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 1)']} style={[styles.gradient]}>
+                                <View style={{ alignItems: 'center', justifyContent: 'center', flex: 1, }}>
+                                    <Text style={{ color: 'white', padding: 5,alignItems:'center', }}>
                                     {name}
-                                </Text>
-                            </View>
-                        </LinearGradient>
-                    </View>
-                </ImageBackground>
-            </View>
-
-        </Pressable>
-    )
+                                    </Text>
+                                </View>
+                            </LinearGradient>
+                        </View>
+                    </ImageBackground>
+                </View>
+            
+            </Pressable>
+        )
+    }
 }
 
 const styles = StyleSheet.create({
