@@ -1,4 +1,4 @@
-import { Text, StyleSheet, View, Dimensions } from 'react-native'
+import { Text, StyleSheet, View, Dimensions, Pressable } from 'react-native'
 import React, { Component, useState, useEffect } from 'react'
 import {LineChart} from "react-native-chart-kit"
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -9,6 +9,7 @@ import { useFonts } from "expo-font";
 import axios, { Axios } from "axios";
 import init_data from "@/Config/IoT_init_state.json";
 import Poppins_Bold from "assets/Fonts/Poppins/Poppins-Bold.ttf";
+// import {IoTDashboard_NavigatorProps} from "./IoTDashboardContainer"
 
 
 type Info_piece = {
@@ -17,10 +18,11 @@ type Info_piece = {
 }
 
 type Token_bearer = {
-  token: string
+  token: string;
+  navigation: any
 }
 
-export const IotDashboard = ({token}: Token_bearer) => {
+export const IotDashboard = ({token, navigation}: Token_bearer) => {
     const [data, setData] = useState({
       temperature: [],
       humidity: [],
@@ -180,6 +182,11 @@ export const IotDashboard = ({token}: Token_bearer) => {
             borderRadius: 16
           }}
         />
+        </View>
+        <View style={{flex: 0.25}}>
+          <Pressable onPress={navigation}>
+            <Ionicons name="arrow-back" size={24} color="black" />
+          </Pressable>
         </View>
       </SafeAreaView>
     )
