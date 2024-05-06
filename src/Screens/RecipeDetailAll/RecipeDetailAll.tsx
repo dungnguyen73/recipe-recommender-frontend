@@ -34,15 +34,13 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
   const dispatch = useDispatch();
   const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
   const [color, setColor] = useState('white');
-  if (userData) {
-    useEffect(() => {
-        if (userData.user.favorite.includes(data?.RecipeId)) {
-            setColor('red');
-        } else {
-            setColor('white');
-        }
-    }, [userData, data?.RecipeId]);
-  }
+  useEffect(() => {
+    if (userData.user?.favorite.includes(data?.RecipeId)) {
+        setColor('red');
+    } else {
+        setColor('white');
+    }
+  }, [userData, data?.RecipeId]);
 
   let image = "https://picsum.photos/700";
   if (data != undefined) {

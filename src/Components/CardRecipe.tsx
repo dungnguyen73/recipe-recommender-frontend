@@ -19,20 +19,38 @@ const widthCard = Dimensions.get('screen').width / 2 - Dimensions.get('screen').
 const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }) => {
     const { userData } = useSelector((state: any) => state.auth);
     link = link ? checkImageLink(link) : 'default_link';
-    if (userData) {
-        const dispatch = useDispatch();
-        const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
-        const [color, setColor] = useState('white');
-
-        useEffect(() => {
-            if (userData.user.favorite.includes(recipeId)) {
-                setColor('red');
-            } else {
-                setColor('white');
-            }
-        }, [userData, recipeId]);
-
-        return (
+    const [color, setColor] = useState('white');
+    const dispatch = useDispatch();
+    const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
+    useEffect(() => {
+        if (userData?.user?.favorite.includes(recipeId)) {
+            setColor('red');
+        } else {
+            setColor('white');
+        }
+    }, [userData, recipeId]);
+    return (
+        !userData ?
+            <Pressable onPress={onPress}>
+                <View style={styles.container}>
+                <ImageBackground
+                        source={{ uri: link }}
+                        resizeMode="cover"
+                        style={styles.cardImage}
+                    >
+                        <View style={{ flex: 1, justifyContent: 'flex-end', alignItems:'center' }}>
+                            <LinearGradient colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 1)']} style={[styles.gradient]}>
+                                <View style={{ alignItems: 'center', justifyContent: 'center', flex: 1, }}>
+                                    <Text style={{ color: 'white', padding: 5,alignItems:'center', }}>
+                                    {name}
+                                    </Text>
+                                </View>
+                            </LinearGradient>
+                        </View>
+                    </ImageBackground>
+                </View>
+            </Pressable>
+        :
             <Pressable onPress={onPress}>
                 <View style={styles.container}>
                     <ImageBackground
@@ -74,31 +92,7 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
                 </View>
 
             </Pressable>
-        )
-    } else {
-        return (
-            <Pressable onPress={onPress}>
-                <View style={styles.container}>
-                <ImageBackground
-                        source={{ uri: link }}
-                        resizeMode="cover"
-                        style={styles.cardImage}
-                    >
-                        <View style={{ flex: 1, justifyContent: 'flex-end', alignItems:'center' }}>
-                            <LinearGradient colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 1)']} style={[styles.gradient]}>
-                                <View style={{ alignItems: 'center', justifyContent: 'center', flex: 1, }}>
-                                    <Text style={{ color: 'white', padding: 5,alignItems:'center', }}>
-                                    {name}
-                                    </Text>
-                                </View>
-                            </LinearGradient>
-                        </View>
-                    </ImageBackground>
-                </View>
-            
-            </Pressable>
-        )
-    }
+    )
 }
 
 const styles = StyleSheet.create({
