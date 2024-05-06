@@ -16,6 +16,7 @@
     "@react-navigation/native": "^6.0.13",
     "@react-navigation/native-stack": "^6.9.0",
     "@reduxjs/toolkit": "^1.8.5",
+    "axios": "^1.6.8",
     "expo": "^50.0.17",
     "expo-camera": "~14.0.5",
     "expo-device": "~5.9.3",
