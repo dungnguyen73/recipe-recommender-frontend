@@ -52,7 +52,7 @@ export const SearchResult = (props: SearchResultProp) => {
                   navigation.navigate(RootScreens.DETAIL as never);
                 }
                 }
-                id={item.RecipeId}
+                recipeId={item.RecipeId}
                 name={item.Name}
                 link={item.Images}
               />

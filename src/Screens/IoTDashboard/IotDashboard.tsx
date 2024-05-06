@@ -34,12 +34,12 @@ export const IotDashboard = ({token}: Token_bearer) => {
       let URL = `http://demo.thingsboard.io/api/plugins/telemetry/DEVICE/4d1ba020-ddd6-11ee-8542-2546a9cc72d5/values/timeseries?keys=temperature%2Chumidity%2Clight&startTs=${oneMinuteAgoTimeStamp}&endTs=${currentTimeStamp}`
       const AuthStr = 'Bearer '.concat(token)
       axios.get(URL, {headers: {Authorization: AuthStr}})
-        .then(reponse => {
+        .then((reponse : any) => {
           // console.log(reponse.data)
           // d = reponse.data
           setData(reponse.data)
         })
-        .catch((error) => {
+        .catch((error : any) => {
           console.error(error);    
       })
     }

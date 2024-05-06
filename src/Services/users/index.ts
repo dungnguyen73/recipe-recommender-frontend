@@ -35,7 +35,7 @@ const userApi = API.injectEndpoints({
     getUser: build.query<User, string>({
       query: (id) => `users/${id}`,
     }),
-    addFavoriteRecipe: build.mutation<User, { id: string, favorite: string[] }>({
+    addFavoriteRecipe: build.mutation<User, { id: string, favorite: number[] }>({
       query: ({ id, favorite }) => ({
         url: `users/${id}/favorites`,
         method: "POST",

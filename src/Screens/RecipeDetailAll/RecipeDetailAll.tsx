@@ -1,6 +1,6 @@
 import { i18n, LocalizationKey } from "@/Localization";
-import React,{useState} from "react";
-import { View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, FlatList } from "react-native";
+import React, { useState , useEffect } from "react";
+import { Alert, View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, FlatList } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Icon, Box,Button } from "native-base";
 import { Recipe, } from "@/Services";
@@ -11,7 +11,10 @@ import { SimpleLineIcons } from '@expo/vector-icons';
 import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import { Animated, Easing } from 'react-native';
-import { checkImageLink } from "@/Services/recipe/index"
+import { checkImageLink } from "@/Services/recipe/index";
+import { useAddFavoriteRecipeMutation } from "@/Services/users/index";
+import { useDispatch, useSelector } from "react-redux";
+import { setUserData } from "@/Store/reducers";
 
 export interface IRecipeDetailAll {
   data: Recipe | undefined;
@@ -25,6 +28,27 @@ type ItemData ={
 }
 
 export const RecipeDetailAll = (props: IRecipeDetailAll) => {
+  const { data, isLoading, route } = props;
+  const { userData } = useSelector((state: any) => state.auth);
+
+  const dispatch = useDispatch();
+  const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
+  const [color, setColor] = useState('white');
+  if (userData) {
+    useEffect(() => {
+        if (userData.user.favorite.includes(data?.RecipeId)) {
+            setColor('red');
+        } else {
+            setColor('white');
+        }
+    }, [userData, data?.RecipeId]);
+  }
+
+  let image = "https://picsum.photos/700";
+  if (data != undefined) {
+    image = checkImageLink(data.Images);
+  }
+
   const navigation = useNavigation();
   const [selectedButton, setSelectedButton] = useState<string | null>(null);
   const [animation] = useState(new Animated.Value(1));
@@ -34,7 +58,6 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
   const handleButtonPress = (buttonName: string) => {
     setSelectedButton(buttonName);
   };
-  
   const animateButton = () => {
     Animated.sequence([
       Animated.timing(animation, {
@@ -55,11 +78,6 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
     transform: [{ scale: animation }],
   };
 
-  let image = "https://picsum.photos/700";
-  const { data, isLoading, route } = props;
-  if (data != undefined) {
-    image = checkImageLink(data.Images);
-  }
   const DATA :ItemData[] =[
     {
         id: '1',
@@ -79,7 +97,27 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
       >
         <View style={{flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal:10, marginVertical:40}}>
         <IconButton names="arrow-left"  onPress={handlePress}></IconButton>
-        <IconButton names="heart"></IconButton>
+        {userData ?
+          <IconButton names="heart" onPress={() => {
+              addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId ?? 0] });
+              if (userData.user.favorite.includes(data?.RecipeId)) {
+                  setColor('red');
+                  Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
+                  return;
+              }
+              const updatedUserData = {
+                  ...userData,
+                  user: {
+                      ...userData.user,
+                      favorite: [...userData.user.favorite, data?.RecipeId],
+                  },
+              };
+              setColor('red');
+              dispatch(setUserData(updatedUserData));
+              Alert.alert("Thông báo", "Món ăn đã được thêm vào danh sách yêu thích");
+          }} color={color}/>
+          : null
+        }
       </View>
       </ImageBackground>
       <Text style={{fontSize:24, marginHorizontal:10, justifyContent:'center'}}>{data?.Name}</Text>

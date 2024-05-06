@@ -36,9 +36,6 @@ export const Favourite = (props: IFavouriteProps) => {
       { isLoading ?
         <Spinner style={{flex: 1, justifyContent: 'center', alignItems: 'center'}} />
       :
-      !data.length ?
-        <Text style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>Không có món ăn trong danh mục yêu thích</Text>
-      :
         <FlatList
           data={data}
           renderItem={({item, index}) => {

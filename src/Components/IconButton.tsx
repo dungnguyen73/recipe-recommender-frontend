@@ -6,13 +6,12 @@ interface IconButtonProps extends PressableProps {
     names?: string;
 }
 
-const IconButton: React.FC<IconButtonProps> = ({names,onPress}) => {
-  
+const IconButton: React.FC<IconButtonProps> = ({names, color, onPress}) => {
     return (
         <Pressable onPress={onPress}>
             <LinearGradient colors={['#263238', '#263238']} style={styles.gradient}>
                 <View style={styles.container}>
-                    {names ? <FontAwesome name={names as any} size={24} color="white" /> : null}
+                    {names ? <FontAwesome name={names as any} size={24} color={color as any} /> : null}
                 </View>
             </LinearGradient>
         </Pressable>
