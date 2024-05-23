@@ -19,6 +19,7 @@ import { useDispatch } from "react-redux";
 import { CategoryCard } from "@/Components";
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {SearchBar} from './SearchBar'
+import Toast from 'react-native-toast-message';
 
 export interface IHomeProps {
   data: Recipe | any;
@@ -125,7 +126,7 @@ export const Home = (props: IHomeProps) => {
           />
         }
       </View>
-
+      <Toast />
     </SafeAreaView>
   );
 };
