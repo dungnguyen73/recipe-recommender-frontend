@@ -7,15 +7,24 @@ import { AnyAction } from 'redux';
 import { useSelector } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
 import { RootScreens } from "..";
+import Toast from 'react-native-toast-message';
 
 export const Register = () => {
   const [name, setName] = useState<string | null>(null);
   const [email, setEmail] = useState<string | null>(null);
   const [password, setPassword] = useState<string | null>(null);
 
-  const { userData, isLoading, isSuccess, isError } = useSelector((state: any) => state.auth);
+  const { userData, isLoading, isSuccess } = useSelector((state: any) => state.auth);
   const dispatch: ThunkDispatch<{}, {}, AnyAction> = useDispatch();
   const navigation = useNavigation();
+
+  const showToast = (type1: string, text1: string, text2: string) => {
+    Toast.show({
+      type: type1,
+      text1: text1,
+      text2: text2
+    });
+  }
 
   const handleRegister = () => {
     if (name && email && password) {
@@ -25,6 +34,9 @@ export const Register = () => {
         password,
       };
       dispatch(register(params));
+    }
+    else {
+      showToast('error', 'Thất bại', 'Vui lòng điền đầy đủ thông tin');     
     }
   };
 
@@ -36,14 +48,6 @@ export const Register = () => {
       setPassword(null);
     }
   }, [isSuccess]);
-
-  useEffect(() => {
-    if (isError) {
-      alert(userData.message);
-    }
-  }, [isError]);
-
-  console.log(userData, isLoading, isSuccess, isError);
 
   return (
     <View style={styles.container}>
@@ -82,6 +86,7 @@ export const Register = () => {
             </TouchableOpacity>
         </View>
       </View>
+      <Toast />
     </View>
   );
 };
