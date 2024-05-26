@@ -19,11 +19,12 @@ type Info_piece = {
 }
 
 type Token_bearer = {
+  device_ID: string;
   token: string;
   navigation: any
 }
 
-export const IotDashboard = ({token, navigation}: Token_bearer) => {
+export const IotDashboard = ({token, navigation, device_ID}: Token_bearer) => {
     const [data, setData] = useState({
       temperature: [],
       humidity: [],
@@ -34,7 +35,7 @@ export const IotDashboard = ({token, navigation}: Token_bearer) => {
     const getIotInfo = async () => {
       let currentTimeStamp = Date.now()
       let oneMinuteAgoTimeStamp = currentTimeStamp - 60000
-      let URL = `http://demo.thingsboard.io/api/plugins/telemetry/DEVICE/4d1ba020-ddd6-11ee-8542-2546a9cc72d5/values/timeseries?keys=temperature%2Chumidity%2Clight&startTs=${oneMinuteAgoTimeStamp}&endTs=${currentTimeStamp}`
+      let URL = `http://demo.thingsboard.io/api/plugins/telemetry/DEVICE/${device_ID}/values/timeseries?keys=temperature%2Chumidity%2Clight&startTs=${oneMinuteAgoTimeStamp}&endTs=${currentTimeStamp}`
       const AuthStr = 'Bearer '.concat(token)
       axios.get(URL, {headers: {Authorization: AuthStr}})
         .then(reponse => {
@@ -101,9 +102,9 @@ export const IotDashboard = ({token, navigation}: Token_bearer) => {
                     <FontAwesome name="arrow-left" size={24} />
                 </Pressable>
                 <Text style={{ fontSize: 18 , fontFamily: "Poppins-Bold"}}>Hệ thống IoT</Text>
-                <Pressable onPress={() => { }} >
-
-                </Pressable>
+                <Pressable onPress={() => {}} >
+          {/* <SimpleLineIcons name="options-vertical" size={24} /> */}
+        </Pressable>
             </View>
         <View style={styles.number_info_view}>
             <View style={styles.temp_info_view}>
