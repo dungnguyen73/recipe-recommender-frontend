@@ -17,4 +17,8 @@ The following packages should be updated for best compatibility with the install
 #install NestJs for backend 
 npm i -g @nestjs/cli
 
+#install indicator lib
+pm install react-native-indicator --save 
+npm install @react-native-community/art --save
+
 #Start with :  npx expo start

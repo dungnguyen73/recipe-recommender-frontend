@@ -2,7 +2,8 @@ import { i18n, LocalizationKey } from "@/Localization";
 import React, { useEffect, useState } from "react";
 import { View, Text, StyleSheet, FlatList, Touchable, TouchableOpacity, Pressable,
   ScrollView, Keyboard, TextInput,
-  TouchableWithoutFeedback
+  TouchableWithoutFeedback,
+  ActivityIndicator
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Button, InputRightAddon, InputGroup, Box } from "native-base";
@@ -39,6 +40,7 @@ export const Home = (props: IHomeProps) => {
   const { data, isLoading, dataCategories } = props;
   const dispatch = useDispatch()
 
+  // const [isApiloading, setisApiloading] = useState(true)
   //console.log(dataCategories)
 
   return (
@@ -97,7 +99,7 @@ export const Home = (props: IHomeProps) => {
       </View>
       <View style={styles.recommendedContainer}>
         <Box style={styles.catalogContainer}>
-          <Text style={{ marginRight: '40%', fontSize: 20, fontWeight: '600' }}>Có thể bạn thích</Text>
+          <Text style={{ marginRight: '40%', fontSize: 20, fontWeight: "bold"}}>Có thể bạn thích</Text>
           <Pressable onPress={() => {
             dispatch(setSearchKey({ searchKey: "" }))
             navigation.navigate(RootScreens.SEARCHRESULT)
@@ -106,7 +108,12 @@ export const Home = (props: IHomeProps) => {
           </Pressable>
         </Box>
         { isLoading ? 
-          <Spinner style={{flex: 1, justifyContent: 'center', alignItems: 'center'}} />
+          // <Spinner style={{flex: 1, justifyContent: 'center', alignItems: 'center'}} />
+          
+          <SafeAreaView style={styles.loadingindicator} >
+            <ActivityIndicator size="large" color="#e00f0f" />
+            <Text>Loading...</Text>
+          </SafeAreaView>
         :
           <FlatList removeClippedSubviews={false}
             data={data ? data.slice(0, 6) : []}
@@ -194,5 +201,12 @@ const styles = StyleSheet.create({
     marginVertical: 10,
     fontWeight: 'bold',
     color: '#333', // Use a darker color for the title
+  },
+  loadingindicator: {
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center'
+
   },
 });
