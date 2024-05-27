@@ -20,8 +20,8 @@ import { useDispatch } from "react-redux";
 import { CategoryCard } from "@/Components";
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {SearchBar} from './SearchBar'
-// import { flexbox } from "native-base/lib/typescript/theme/styled-system";
-// import { CirclesLoader, PulseLoader, TextLoader, DotsLoader, NineCubesLoader } from 'react-native-indicator';
+import Toast from 'react-native-toast-message';
+
 export interface IHomeProps {
   data: Recipe | any;
   isLoading: boolean;
@@ -133,7 +133,7 @@ export const Home = (props: IHomeProps) => {
           />
         }
       </View>
-
+      <Toast />
     </SafeAreaView>
   );
 };

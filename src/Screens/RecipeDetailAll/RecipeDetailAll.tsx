@@ -12,9 +12,10 @@ import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import { Animated, Easing } from 'react-native';
 import { checkImageLink } from "@/Services/recipe/index";
-import { useAddFavoriteRecipeMutation } from "@/Services/users/index";
+import { useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
+import Toast from 'react-native-toast-message';
 
 export interface IRecipeDetailAll {
   data: Recipe | undefined;
@@ -33,6 +34,7 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
 
   const dispatch = useDispatch();
   const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
+  const [removeFavoriteRecipe] = useRemoveFavoriteRecipeMutation();
   const [color, setColor] = useState('white');
   useEffect(() => {
     if (userData.user?.favorite.includes(data?.RecipeId)) {
@@ -41,7 +43,13 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
         setColor('white');
     }
   }, [userData, data?.RecipeId]);
-
+  const showToast = (type1: string, text1: string, text2: string) => {
+    Toast.show({
+      type: type1,
+      text1: text1,
+      text2: text2
+    });
+  }
   let image = "https://picsum.photos/700";
   if (data != undefined) {
     image = checkImageLink(data.Images);
@@ -97,22 +105,30 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
         <IconButton names="arrow-left"  onPress={handlePress}></IconButton>
         {userData ?
           <IconButton names="heart" onPress={() => {
-              addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId ?? 0] });
-              if (userData.user.favorite.includes(data?.RecipeId)) {
-                  setColor('red');
-                  Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
-                  return;
-              }
+            if (userData.user.favorite.includes(data?.RecipeId)) {
+              removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId ?? 0] });
               const updatedUserData = {
-                  ...userData,
-                  user: {
-                      ...userData.user,
-                      favorite: [...userData.user.favorite, data?.RecipeId],
-                  },
+                ...userData,
+                user: {
+                    ...userData.user,
+                    favorite: [...userData.user.favorite, data?.RecipeId],
+                },
               };
-              setColor('red');
-              dispatch(setUserData(updatedUserData));
-              Alert.alert("Thông báo", "Món ăn đã được thêm vào danh sách yêu thích");
+              setColor('white');
+              showToast('error', 'Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
+              return;
+            }
+            addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId ?? 0] });
+            const updatedUserData = {
+              ...userData,
+              user: {
+                  ...userData.user,
+                  favorite: [...userData.user.favorite, data?.RecipeId],
+              },
+            };
+            setColor('red');
+            dispatch(setUserData(updatedUserData));
+            showToast('success', 'Success', 'Thành công - món ăn thêm vào danh mục yêu thích');
           }} color={color}/>
           : null
         }
@@ -152,6 +168,7 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
         ))}
         </>
       ):null}/>
+      <Toast/>
     </View>
   );
 };

@@ -3,10 +3,11 @@ import { Alert, View, StyleSheet, ImageBackground, Text, Dimensions } from "reac
 import { Pressable, PressableProps } from "react-native";
 import { checkImageLink } from "@/Services/recipe/index"
 import IconButton from "./IconButton";
-import { useAddFavoriteRecipeMutation } from "@/Services/users/index";
+import { useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
 import React, { useState, useEffect } from "react";
+import Toast from 'react-native-toast-message';
 
 interface CardRecipeProps extends PressableProps {
     recipeId?: number,
@@ -22,6 +23,14 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
     const [color, setColor] = useState('white');
     const dispatch = useDispatch();
     const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
+    const [removeFavoriteRecipe] = useRemoveFavoriteRecipeMutation();
+    const showToast = (type1: string, text1: string, text2: string) => {
+        Toast.show({
+          type: type1,
+          text1: text1,
+          text2: text2
+        });
+    }
     useEffect(() => {
         if (userData?.user?.favorite.includes(recipeId)) {
             setColor('red');
@@ -60,12 +69,21 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
                     >
                         <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
                             <IconButton names="heart" onPress={() => {
-                                addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [recipeId as never] });
                                 if (userData.user.favorite.includes(recipeId)) {
-                                    setColor('red');
-                                    Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
+                                    removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [recipeId as never] });
+                                    const updatedUserData = {
+                                        ...userData,
+                                        user: {
+                                            ...userData.user,
+                                            favorite: userData.user.favorite.filter((id: number) => id !== recipeId),
+                                        },
+                                    };
+                                    setColor('white');
+                                    dispatch(setUserData(updatedUserData));
+                                    showToast('error', 'Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
                                     return;
                                 }
+                                addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [recipeId as never] });
                                 const updatedUserData = {
                                     ...userData,
                                     user: {
@@ -75,7 +93,7 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
                                 };
                                 setColor('red');
                                 dispatch(setUserData(updatedUserData));
-                                Alert.alert("Thông báo", "Món ăn đã được thêm vào danh sách yêu thích");
+                                showToast('success', 'Success', 'Thành công - món ăn thêm vào danh mục yêu thích');
                             }} color={color}/>
                         </View>
                         <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
@@ -90,7 +108,6 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
                         </View>
                     </ImageBackground>
                 </View>
-
             </Pressable>
     )
 }

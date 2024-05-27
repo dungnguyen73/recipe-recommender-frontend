@@ -10,6 +10,8 @@ import { useNavigation } from "@react-navigation/native";
 import Poppins_SemiBold from "assets/Fonts/Poppins/Poppins-SemiBold.ttf";
 import Poppins_Regular from "assets/Fonts/Poppins/Poppins-Regular.ttf";
 import { useFonts } from "expo-font";
+import Toast from 'react-native-toast-message';
+
 export const Login = () => {
   const [email, setEmail] = useState<string | null>(null);
   const [password, setPassword] = useState<string | null>(null);
@@ -17,6 +19,14 @@ export const Login = () => {
   const { userData, isLoading, isSuccess, isError } = useSelector((state: any) => state.auth);
   const navigation = useNavigation();
   const dispatch: ThunkDispatch<{}, {}, AnyAction> = useDispatch();
+
+  const showToast = (type1: string, text1: string, text2: string) => {
+    Toast.show({
+      type: type1,
+      text1: text1,
+      text2: text2
+    });
+  }
 
   const handleLogin = () => {
     if (email && password) {
@@ -26,7 +36,7 @@ export const Login = () => {
       };
       dispatch(login(params));
     } else {
-      alert("Vui lòng điền đầy đủ thông tin");
+      showToast('error', 'Thất bại', 'Vui lòng điền đầy đủ thông tin');
     }
   };
 
@@ -40,18 +50,15 @@ export const Login = () => {
 
   useEffect(() => {
     if (isError) {
-      alert(userData.message);
+      showToast('error', 'Thất bại', userData.message);
     }
   }, [isError]);
+
   const [fontsLoaded] = useFonts({
     "Poppins_Regular": Poppins_Regular,
     "Poppins-SemiBold": Poppins_SemiBold,
   });
-  if (!fontsLoaded) {
-    return (
-      <Text>Loading...</Text>
-    );
-  }
+
   return (
     <View style={styles.container}>
       <View style={styles.wrapper}>
@@ -84,6 +91,7 @@ export const Login = () => {
             </TouchableOpacity>
         </View>
       </View>
+      <Toast />
     </View>
   );
 };
