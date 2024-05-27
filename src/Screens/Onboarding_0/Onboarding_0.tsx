@@ -36,8 +36,10 @@ export const Onboarding_0 = ({ navigation, }: Onboarding_0ScreenNavigatorProps) 
             <ImageBackground source={background} resizeMode='cover' style={styles.background_image}>
                 <SafeAreaView style={styles.upper_background_view}>
                     <Image source={logo} resizeMode='cover' style={styles.logo_image}/>
-                    <Text style={styles.slogan_text}>
+                    <Text style={styles.slogan_text_1}>
                         Cook smart 
+                    </Text>
+                    <Text style={styles.slogan_text_2}>
                         Taste great
                     </Text>
                 </SafeAreaView>
@@ -72,7 +74,13 @@ const styles = StyleSheet.create({
         width: '51%',
         marginTop: 20,
     },
-    slogan_text: {
+    slogan_text_1: {
+        alignContent: 'center',
+        fontFamily: 'Poppins-Black',
+        fontSize: 45,
+        color: "#f58a42",
+    },
+    slogan_text_2: {
         alignContent: 'center',
         fontFamily: 'Poppins-Black',
         fontSize: 45,
