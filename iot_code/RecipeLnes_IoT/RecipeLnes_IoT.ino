@@ -8,6 +8,8 @@
 // Wifi information
 #define WIFI_SSID "Feel Coffee &Tea Express 1"
 #define WIFI_PASSWORD "giaohangmienphi"
+// #define WIFI_SSID "OPPO F11"
+// #define WIFI_PASSWORD "12345612"
 
 // Thingsboard device information
 #define DEVICE_TOKEN "nf3L8m65CPhsSnQ6Erbc"
@@ -15,6 +17,7 @@
 
 // Debug mode
 // #define DEBUG_MODE
+#define DEBUG_MODE
 
 // SHT31 - Temperature & Humidity sensor 
 SHT31 tempHumidMeter;  //  use default address and Wire
@@ -75,6 +78,7 @@ void mqttPublish() {
     mqttClient.publish(TELEMETRY_TOPIC, thingsboard_data);
 
     // LCD display
+<<<<<<< HEAD
     char temp_str[16];
     sprintf(temp_str, "t:%3.1fC", temp);
     lcd.setCursor(0, 0);
@@ -91,6 +95,25 @@ void mqttPublish() {
     lcd.setCursor(0, 1);
     lcd.print(humid_str);
     lcd.print(" %");
+=======
+    lcd.clear();
+    char temp_str[16];
+    sprintf(temp_str, "t=%3.1f", temp);
+    lcd.setCursor(0, 0);
+    lcd.print(temp_str);
+    lcd.print((char)223); // ° symbol
+    lcd.print("C");
+
+    char humid_str[16];
+    sprintf(humid_str, "h=%3.1f%%", humid);
+    lcd.setCursor(9, 0);
+    lcd.print(humid_str);
+    char lux_str[16];
+    sprintf(lux_str, "l=%6.2f lux", lux);
+    lcd.setCursor(0, 1);
+    lcd.print(lux_str);
+
+>>>>>>> 43fe54a72f4dba279f705a860cebd36699fcdb99
   } else {
     tempHumidMeterConnectFails++;
     #ifdef DEBUG_MODE
