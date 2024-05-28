@@ -51,10 +51,9 @@ export const SearchResult = (props: SearchResultProp) => {
       ) : (
         <View style={styles.recommedRecipe}>
           { !isfound ? (
-            <SafeAreaView >
+            <SafeAreaView style= {styles.notFound}>
               <View style={styles.notFoundContainer}>
-                <Image source={require('../../../assets/Notfound.png')} style={styles.notFoundImage} />
-
+                <Image source={require('../../../assets/cooking.gif')} style={styles.notFoundImage} />
               </View>
                 <Text style = {styles.notFoundText}>Oops! Try using different keywords or explore popular recipes! </Text>
             </SafeAreaView>
@@ -98,21 +97,32 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   notFoundContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 50,
-    marginBottom: 30,
+    // flex: 1,
+    // justifyContent: 'center',
+    // alignItems: 'center',
+    // marginTop: 50,
+    // marginBottom: 50,
+    // backgroundColor: '#00f0f0'
+    
   },
   notFoundImage: {
     width: 150,
     height: 150,
-
+    
   },
   notFoundText: {
     marginTop: 20,
     fontSize: 18,
     color: '#555',
-    textAlign: 'center'
+    textAlign: 'center',
+    fontWeight: '500',
   },
+  notFound: {
+    height: '100%',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: -72,
+  }
 });
