@@ -4,7 +4,7 @@ import { View, Text, StyleSheet, Pressable, Image } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading } from "native-base";
 import { User } from "@/Services";
-import { Camera, CameraType, FlashMode } from 'expo-camera'
+import { Camera, CameraType, FlashMode } from 'expo-camera/legacy'
 import * as MediaLibrary from 'expo-media-library'
 import { Button } from "@/Components";
 import { SafeAreaView } from "react-native-safe-area-context";

@@ -151,11 +151,12 @@ const styles = StyleSheet.create({
   },
   NavText: {
     fontSize: 19,
-    fontFamily: "Poppins-SemiBold",
-    margin: 20
+    // fontFamily: "Poppins-SemiBold",
+    margin: 20,
+    
   },
   titleText: {
-    fontFamily: "Poppins-SemiBold",
+    // fontFamily: "Poppins-SemiBold",
     fontSize: 16
   },
   name: {

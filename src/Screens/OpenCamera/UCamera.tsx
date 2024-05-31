@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Text, Dimensions, Platform, Image, Pressable, ImageBackground } from "react-native";
-import { Camera, FlashMode } from "expo-camera";
+import { Camera, FlashMode } from "expo-camera/legacy";
 import * as MediaLibrary from 'expo-media-library';
 //import { User } from "@/Services";
 import { RootScreens } from '@/Screens';
