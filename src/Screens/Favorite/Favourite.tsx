@@ -1,5 +1,5 @@
-import React from "react";
-import { View, Text, StyleSheet, FlatList, Pressable, Image, SafeAreaView } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Text, StyleSheet, FlatList, Pressable, Image, ImageBackground, SafeAreaView } from "react-native";
 import { Recipe, } from "@/Services";
 import { FontAwesome } from '@expo/vector-icons';
 import { RootScreens } from '@/Screens';
@@ -7,8 +7,12 @@ import { useNavigation } from '@react-navigation/native';
 import { checkImageLink, convertTotalTime } from "@/Services"
 import { StatusBar } from "expo-status-bar";
 import { Spinner } from "native-base";
-import { useDispatch } from "react-redux";
 import { setRecipe } from "@/Store/reducers";
+import { IconButton } from "@/Components";
+import { useDispatch, useSelector } from "react-redux";
+import { setUserData } from "@/Store/reducers";
+import { useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
+import Toast from 'react-native-toast-message';
 
 export interface IFavouriteProps {
   data: Recipe[];
@@ -17,8 +21,17 @@ export interface IFavouriteProps {
 
 export const Favourite = (props: IFavouriteProps) => {
   const { data, isLoading } = props;
+  const { userData } = useSelector((state: any) => state.auth);
+  const [removeFavoriteRecipe] = useRemoveFavoriteRecipeMutation();
   const dispatch = useDispatch()
   const navigation = useNavigation();
+  const showToast = (type1: string, text1: string, text2: string) => {
+    Toast.show({
+      type: type1,
+      text1: text1,
+      text2: text2
+    });
+  }
   let imageUri = "https://picsum.photos/700";
 
   return (
@@ -51,7 +64,23 @@ export const Favourite = (props: IFavouriteProps) => {
                 }}
                 style={styles.cardBox}
                 key={item.id}>
-                <Image source={{uri: imageUri !== '' ? imageUri : 'https://picsum.photos/700'}} style={styles.img} />
+                <ImageBackground source={{uri: imageUri !== '' ? imageUri : 'https://picsum.photos/700'}} style={styles.img}>
+                  <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
+                    <IconButton names="heart" onPress={() => {
+                          removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [item?.RecipeId as never] });
+                          const updatedUserData = {
+                              ...userData,
+                              user: {
+                                  ...userData.user,
+                                  favorite: userData.user.favorite.filter((id: number) => id !== item?.RecipeId),
+                              },
+                          };
+  
+                          dispatch(setUserData(updatedUserData));
+                          showToast('error', 'Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
+                      }} color='red'/>
+                  </View>
+                </ImageBackground>
                 <View style={styles.footer}>
                   <Text style={styles.title}>{item.Name}</Text>
                   <Text style={styles.price}>Time to cook - {totaltime}</Text>
@@ -61,6 +90,7 @@ export const Favourite = (props: IFavouriteProps) => {
           }}
         />
       }
+      <Toast/>
     </SafeAreaView>
   )
 };

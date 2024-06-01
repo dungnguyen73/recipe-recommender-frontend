@@ -17,9 +17,10 @@ import { ScrollView } from 'react-native';
 import autoMergeLevel1 from "redux-persist/es/stateReconciler/autoMergeLevel1";
 import { convertTotalTime } from '@/Services/recipe/index'
 import { checkImageLink } from "@/Services/recipe/index"
-import { useAddFavoriteRecipeMutation } from "@/Services/users/index";
+import { useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
+import Toast from 'react-native-toast-message';
 
 export interface IHomeDetails {
   data: Recipe | undefined;
@@ -34,6 +35,14 @@ export const HomeDetails = (props: IHomeDetails) => {
   const { userData } = useSelector((state: any) => state.auth);
   const dispatch = useDispatch();
   const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
+  const [removeFavoriteRecipe] = useRemoveFavoriteRecipeMutation();
+  const showToast = (type1: string, text1: string, text2: string) => {
+    Toast.show({
+      type: type1,
+      text1: text1,
+      text2: text2
+    });
+  }
   const [color, setColor] = useState('white');
   if (userData) {
     useEffect(() => {
@@ -85,12 +94,21 @@ export const HomeDetails = (props: IHomeDetails) => {
               <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
                 {userData ?
                   <IconButton names="heart" onPress={() => {
-                    addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId ?? 0] });
                     if (userData.user.favorite.includes(data?.RecipeId)) {
-                        setColor('red');
-                        Alert.alert("Thông báo", "Món ăn đã có trong danh sách yêu thích");
-                        return;
+                      removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId as never] });
+                      const updatedUserData = {
+                          ...userData,
+                          user: {
+                              ...userData.user,
+                              favorite: userData.user.favorite.filter((id: number) => id !== data?.RecipeId),
+                          },
+                      };
+                      setColor('white');
+                      dispatch(setUserData(updatedUserData));
+                      showToast('error', 'Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
+                      return;
                     }
+                    addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId as never] });
                     const updatedUserData = {
                         ...userData,
                         user: {
@@ -100,7 +118,7 @@ export const HomeDetails = (props: IHomeDetails) => {
                     };
                     setColor('red');
                     dispatch(setUserData(updatedUserData));
-                    Alert.alert("Thông báo", "Món ăn đã được thêm vào danh sách yêu thích");
+                    showToast('success', 'Success', 'Thành công - món ăn thêm vào danh mục yêu thích');
                   }} color={color}/>
                 : null}
               </View>
@@ -150,8 +168,9 @@ export const HomeDetails = (props: IHomeDetails) => {
             </Modal>
           </ScrollView>
           <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
-              <Button title="Xem chi tiết" onPress={() => { navigation.navigate(RootScreens.DETAILALL as never); }} ></Button>
-            </View>
+            <Button title="Xem chi tiết" onPress={() => { navigation.navigate(RootScreens.DETAILALL as never); }} ></Button>
+          </View>
+          <Toast/>
         </>
       }
     </SafeAreaView>

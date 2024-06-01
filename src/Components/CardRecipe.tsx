@@ -97,7 +97,6 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
                             }} color={color}/>
                         </View>
                         <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
-
                             <LinearGradient colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 1)']} style={[styles.gradient]}>
                                 <View style={{ alignItems: 'center', justifyContent: 'center', flex: 1, }}>
                                     <Text style={{ color: 'white', padding: 5, alignItems: 'center', }}>
