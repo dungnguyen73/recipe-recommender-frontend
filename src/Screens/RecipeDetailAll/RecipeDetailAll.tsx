@@ -37,7 +37,7 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
   const [removeFavoriteRecipe] = useRemoveFavoriteRecipeMutation();
   const [color, setColor] = useState('white');
   useEffect(() => {
-    if (userData.user?.favorite.includes(data?.RecipeId)) {
+    if (userData?.user?.favorite.includes(data?.RecipeId)) {
         setColor('red');
     } else {
         setColor('white');
