@@ -17,6 +17,7 @@ import { CameraContainer } from "@/Screens/Camera/CameraContainer";
 import { FavouriteContainer } from "@/Screens/Favorite/FavouriteContainer";
 import { UserProfileContainer } from "@/Screens/UserProfile/UserProfileContainer";
 import { Onboarding_3 } from "@/Screens/Onboarding_1/Onboarding_3";
+
 // @refresh reset
 export const MainNavigator = () => {
   return (
