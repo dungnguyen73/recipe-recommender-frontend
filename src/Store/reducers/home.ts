@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const slice = createSlice({
   name: "home",
-  initialState: { theme: null, darkMode: null },
+  initialState: { theme: null, darkMode: null, recipeId: '', searchKey : '' },
   reducers: {
     actionA: (state, { payload: { theme, darkMode } }) => {
       if (typeof theme !== "undefined") {
@@ -18,9 +18,15 @@ const slice = createSlice({
         state.darkMode = darkMode;
       }
     },
+    setRecipe: (state, { payload: {recipeId} }) => {
+      state.recipeId = recipeId;
+    },
+    setSearchKey: (state,{ payload :{searchKey}}) =>{
+      state.searchKey = searchKey
+    },
   },
 });
 
-export const { actionA, actionB } = slice.actions;
+export const { actionA, actionB, setRecipe ,setSearchKey} = slice.actions;
 
 export const homeReducers = slice.reducer;

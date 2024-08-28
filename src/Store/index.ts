@@ -12,12 +12,14 @@ import {
   PURGE,
   REGISTER,
 } from "redux-persist";
-import { homeReducers, themeReducers } from "./reducers";
+import { homeReducers, themeReducers, authReducers } from "./reducers";
+import { TypedUseSelectorHook, useSelector } from "react-redux";
 
 const reducers = combineReducers({
   api: API.reducer,
   theme: themeReducers,
   home: homeReducers,
+  auth: authReducers,
 });
 
 const persistConfig = {
@@ -37,14 +39,12 @@ const store = configureStore({
       },
     }).concat(API.middleware);
 
-    // if (__DEV__ && !process.env.JEST_WORKER_ID) {
-    //   const createDebugger = require("redux-flipper").default;
-    //   middlewares.push(createDebugger());
-    // }
-
     return middlewares;
   },
 });
+
+type RootState = ReturnType<typeof store.getState>;
+export const useTypedSelector: TypedUseSelectorHook<RootState> = useSelector;
 
 const persistor = persistStore(store);
 

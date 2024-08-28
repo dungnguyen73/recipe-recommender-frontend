@@ -17,4 +17,21 @@ The following packages should be updated for best compatibility with the install
 #install NestJs for backend 
 npm i -g @nestjs/cli
 
+#install indicator lib
+npm install react-native-indicator --save 
+npm install @react-native-community/art --save
+
+
+#install bottom bar package : https://github.com/hoaphantn7604/react-native-curved-bottom-bar?tab=readme-ov-file
+
+npm install react-native-curved-bottom-bar --save
+
+npx expo install react-native-svg
+
+npm install @react-navigation/native
+npx expo install react-native-screens react-native-safe-area-context
+npm install @react-navigation/bottom-tabs
+npx expo install @expo/vector-icons 
+
+
 #Start with :  npx expo start
