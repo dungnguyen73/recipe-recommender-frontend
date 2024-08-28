@@ -10,7 +10,7 @@ import { Recipe } from "@/Services";
 import { RootScreens } from "..";
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { RootStackParamList } from "@/Navigation";
-import { setSearchKey, setUser } from "@/Store/reducers";
+import { setSearchKey } from "@/Store/reducers";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Input, Stack, Icon } from "native-base";
 import { MaterialIcons } from "@expo/vector-icons";
@@ -28,7 +28,6 @@ export const SearchBar = () => {
   const navigation = useNavigation<HomeScreenNavigationProp>();
 
   const handleSearch = () => {
-    console.log('Searching for: ', searchKeyword);
     dispatch(setSearchKey({ searchKey: searchKeyword }));
     navigation.navigate(RootScreens.SEARCHRESULT);
   };

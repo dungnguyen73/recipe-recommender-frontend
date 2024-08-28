@@ -19,16 +19,6 @@ import { RegisterContainer } from "@/Screens/Register";
 import { IoTDashboardContainer } from "@/Screens/IoTDashboard"
 import { useSelector } from "react-redux";
 
-import {
-  Alert,
-  Animated,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import { CurvedBottomBar } from 'react-native-curved-bottom-bar';
-import Ionicons from 'react-native-vector-icons/Ionicons';
-
 
 export type RootStackParamList = {
   [RootScreens.MAIN]: undefined;
@@ -54,7 +44,7 @@ const RootStack = createNativeStackNavigator<RootStackParamList>();
 const ApplicationNavigator = () => {
   const { userData } = useSelector((state: any) => state.auth);
   return (
-    // Component manage navigation tree
+   
     <SafeAreaProvider>
       <NavigationContainer>
         <StatusBar/>

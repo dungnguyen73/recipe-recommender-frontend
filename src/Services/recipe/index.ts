@@ -15,7 +15,7 @@ import { API } from "../base";
   }
   const fetchRecipeById = API.injectEndpoints({
     endpoints: (build) => ({
-      getRecipe: build.query<Recipe, void>({
+      getRecipe: build.query<Recipe, any>({
         query: () => `recipes`,
       }),
       getRecipeId: build.query<Recipe, string>({
@@ -32,17 +32,15 @@ import { API } from "../base";
   });
   
   function convertTotalTime(isoTime : string) {
-    // Check if isoTime is provided and in the correct format
     if (!isoTime || !/^PT(\d+H)?(\d+M)?$/.test(isoTime)) {
       return 'Invalid format';
     }
   
-    // Extract hours and minutes from the ISO format
     const match = isoTime.match(/^PT(?:(\d+)H)?(?:(\d+)M)?$/);
     const hours = match && match[1] ? parseInt(match[1]) : 0;
     const minutes = match && match[2] ? parseInt(match[2]) : 0;
   
-    // Construct the comprehensive format string
+
     let comprehensiveFormat = '';
     if (hours > 0) {
       comprehensiveFormat += `${hours} hour${hours > 1 ? 's' : ''}`;
@@ -73,7 +71,7 @@ import { API } from "../base";
         else{
             let imagesList = link.toString().slice(3,-2).split('", "');
             link = imagesList[0]
-            // console.log(imagesList)
+           
         }
         
     }
@@ -83,3 +81,4 @@ import { API } from "../base";
 
   export const { useLazyGetRecipeQuery, useLazyGetRecipeIdQuery,useLazySearchByCategoryQuery, useLazySearchByKeywordsQuery } = fetchRecipeById;
   export { convertTotalTime , checkImageLink};
+
