@@ -11,7 +11,7 @@ import { SimpleLineIcons } from '@expo/vector-icons';
 import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import { Animated, Easing } from 'react-native';
-import { checkImageLink } from "@/Services/recipe/index";
+import checkImageLink from "@/Utils/checkImageLink";
 import { useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";

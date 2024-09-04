@@ -1,13 +1,13 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Alert, View, StyleSheet, ImageBackground, Text, Dimensions } from "react-native";
 import { Pressable, PressableProps } from "react-native";
-import { checkImageLink } from "@/Services/recipe/index"
 import IconButton from "./IconButton";
 import { useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
 import React, { useState, useEffect } from "react";
 import Toast from 'react-native-toast-message';
+import checkImageLink from "@/Utils/checkImageLink";
 
 interface CardRecipeProps extends PressableProps {
     recipeId?: number,
