@@ -1,4 +1,4 @@
 export const Config = {
-  API_URL: "https://recipelens-backend.vercel.app/",
+  API_URL: "https://recipelens.vercel.app/",
 };
 
