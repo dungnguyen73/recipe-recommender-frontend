@@ -7,7 +7,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
 import React, { useState, useEffect } from "react";
 import Toast from 'react-native-toast-message';
-import checkImageLink from "@/Utils/checkImageLink";
+import { checkImageLink } from "@/Utils";
+
 
 interface CardRecipeProps extends PressableProps {
     recipeId?: number,

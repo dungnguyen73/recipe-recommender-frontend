@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Text, Dimensions, Platform, Image, Pressable, ImageBackground } from "react-native";
 import { Camera, FlashMode } from "expo-camera/legacy";
 import * as MediaLibrary from 'expo-media-library';
-//import { User } from "@/Services";
+
 import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -12,8 +12,9 @@ import * as ImagePicker from 'expo-image-picker';
 import { Card } from 'react-native-paper';
 import {CardRecipe} from "@/Components";
 import { LinearGradient } from "expo-linear-gradient";
+import { User } from "@/Types";
 export interface IOCameraProps {
-    //data: User | undefined;
+    data: User | undefined;
     isLoading: boolean;
 }
 interface realRatios {

@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Alert, View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, TouchableOpacity, } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Icon, Box, } from "native-base";
-import { Recipe, } from "@/Services";
+
 import { SafeAreaView } from "react-native-safe-area-context";
 import { IconButton } from "@/Components";
 import { FontAwesome } from '@expo/vector-icons';
@@ -15,12 +15,13 @@ import Modal from "react-native-modal";
 import { Button } from "@/Components";
 import { ScrollView } from 'react-native';
 import autoMergeLevel1 from "redux-persist/es/stateReconciler/autoMergeLevel1";
-import { convertTotalTime } from '@/Services/recipe/index'
-import { checkImageLink } from "@/Services/recipe/index"
 import { useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
 import Toast from 'react-native-toast-message';
+import { Recipe } from "@/Types";
+import {checkImageLink, convertTotalTime} from "@/Utils";
+
 
 export interface IHomeDetails {
   data: Recipe | undefined;

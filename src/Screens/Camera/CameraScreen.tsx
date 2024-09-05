@@ -3,12 +3,13 @@ import React, { useEffect, useRef, useState } from "react";
 import { View, Text, StyleSheet, Pressable, Image } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading } from "native-base";
-import { User } from "@/Services";
+
 import { Camera, CameraType, FlashMode } from 'expo-camera/legacy'
 import * as MediaLibrary from 'expo-media-library'
 import { Button } from "@/Components";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { RouteProp,useRoute } from "@react-navigation/native";
+import { User } from "@/types";
 
 export interface ICameraProps {
   data: User | undefined;
@@ -53,6 +54,7 @@ export const CameraScreen = (props: ICameraProps) => {
       }
     }
   }
+
   const saveImage = async () =>{
     if(image) {
       try{
@@ -67,8 +69,10 @@ export const CameraScreen = (props: ICameraProps) => {
   if (hasCameraPermission === false) {
     return <Text> No access to camera</Text>
   }
+
   const route = useRoute<RouteProp<CameraScreenRouteProps, 'CAMERA'>>();
   const authorId = route.params?.authorId;
+  
   return (
     <View style={styles.container}>
       {!image ?

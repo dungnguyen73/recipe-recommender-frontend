@@ -15,6 +15,8 @@ web-build/
 .vscode/launch.json
 .vscode/settings.json
 
-# Ignoring specific example files
-iot_code/libraries/ThingsBoard/examples/0006-esp8266_esp32_process_shared_attribute_update/0006-esp8266_esp32_process_shared_attribute_update.ino
-iot_code/libraries/ThingsBoard/examples/0012-esp8266_esp32_request_shared_attribute/0012-esp8266_esp32_request_shared_attribute.ino
+src/Config
+
+%ProgramData%
+iot_code
+.vscode
