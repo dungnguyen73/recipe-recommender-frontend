@@ -10,10 +10,10 @@ import { IconButton } from "@/Components";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
 import { useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
-import convertTotalTime from "@/Utils/convertTotalTime";
-import checkImageLink from "@/Utils/checkImageLink";
+
 import { Recipe } from "@/types";
 import Toast from 'react-native-toast-message';
+import { checkImageLink, convertTotalTime } from "@/Utils";
 
 export interface IFavouriteProps {
   data: Recipe[];

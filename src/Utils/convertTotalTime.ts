@@ -1,4 +1,4 @@
-const convertTotalTime = (isoTime : string) =>  {
+export const convertTotalTime = (isoTime : string) =>  {
     if (!isoTime || !/^PT(\d+H)?(\d+M)?$/.test(isoTime)) {
       return 'Invalid format';
     }
@@ -22,5 +22,3 @@ const convertTotalTime = (isoTime : string) =>  {
     return comprehensiveFormat;
   }
 
-
-export default convertTotalTime;

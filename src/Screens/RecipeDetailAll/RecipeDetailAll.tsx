@@ -3,7 +3,7 @@ import React, { useState , useEffect } from "react";
 import { Alert, View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, FlatList } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Icon, Box,Button } from "native-base";
-import { Recipe, } from "@/Services";
+
 import { SafeAreaView } from "react-native-safe-area-context";
 import { IconButton } from "@/Components";
 import { FontAwesome } from '@expo/vector-icons';
@@ -11,11 +11,13 @@ import { SimpleLineIcons } from '@expo/vector-icons';
 import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 import { Animated, Easing } from 'react-native';
-import checkImageLink from "@/Utils/checkImageLink";
+
 import { useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
 import Toast from 'react-native-toast-message';
+import { Recipe } from "@/Types";
+import { checkImageLink } from "@/Utils";
 
 export interface IRecipeDetailAll {
   data: Recipe | undefined;
