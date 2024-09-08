@@ -21,7 +21,7 @@ const reducers = combineReducers({
   theme: themeReducers,
   home: homeReducers,
   auth: authReducers,
-  apiwithAuth: APIwithAuth.reducer,
+  [APIwithAuth.reducerPath]: APIwithAuth.reducer,
   [spoonacularApi.reducerPath]: spoonacularApi.reducer,
 });
 

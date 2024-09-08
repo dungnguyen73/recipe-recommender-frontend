@@ -53,7 +53,7 @@ export const Home = (props: IHomeProps) => {
   const { data: randomRecipes, isLoading: isLoadingRecipes } =
     useGetRandomRecipesQuery({});
 
-    console.log(randomRecipes)
+    
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="auto" />
@@ -63,31 +63,9 @@ export const Home = (props: IHomeProps) => {
           <Text style={styles.headerTitle}>
             Hôm nay bạn muốn {"\n"}nấu món gì? 🤔{" "}
           </Text>
-          {/* BELOW ARE THE LEGACY SEARCH BAR- DO NOT DELETE */}
-          {/* Search bar component  */}
-          {/* <View style={{ marginLeft: '5%', marginVertical: 0 }}>
-            <Box alignItems="center" style={styles.inputContainer}>
-              <Input
-                w={{ base: "75%", md: "100%" }}
-                size="2xl"
-                InputLeftElement={<Icon as={<MaterialIcons name="search" />} size={5} ml="2" color="muted.400" />}
-                placeholder="Search..."
-                value={searchKeyword}
-                onChangeText={setSearchKeyword}
-                onSubmitEditing={() => Keyboard.dismiss()}
-              />
-
-              <Button
-                style={{ marginLeft: 20 }}
-                colorScheme='success'
-                onPress={handleSearch}
-              >
-                <MaterialCommunityIcons name="tune-variant" size={24} color="white" />
-              </Button>
-            </Box>
-          </View> */}
+          
           <SearchBar />
-          {/* End search bar component */}
+          
         </View>
       </TouchableWithoutFeedback>
 
@@ -135,7 +113,7 @@ export const Home = (props: IHomeProps) => {
           </Pressable>
         </Box>
         {isLoading ? (
-          // <Spinner style={{flex: 1, justifyContent: 'center', alignItems: 'center'}} />
+   
 
           <SafeAreaView style={styles.loadingindicator}>
             <ActivityIndicator size="large" color="#e00f0f" />

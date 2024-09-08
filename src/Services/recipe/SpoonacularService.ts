@@ -19,7 +19,7 @@ export const spoonacularApi = createApi({
     },
   }),
   endpoints: (builder) => ({
-    // defaultApi: analyzeRecipe
+  
     analyzeRecipe: builder.mutation<any, { recipe: AnalyzeRecipeRequest; opts?: AnalyzeRecipeOptions }>({
       query: ({ recipe, opts }) => ({
         url: `/recipes/analyze`,
@@ -29,7 +29,7 @@ export const spoonacularApi = createApi({
       }),
     }),
     
-    // ingredientsApi: autocompleteIngredientSearch
+    
     autocompleteIngredientSearch: builder.query<any, { query: string; opts?: any }>({
       query: ({ query, opts }) => ({
         url: `/food/ingredients/autocomplete`,
@@ -38,7 +38,7 @@ export const spoonacularApi = createApi({
       }),
     }),
     
-    // miscApi: detectFoodInText
+    
     detectFoodInText: builder.query<any, { text: string }>({
       query: ({ text }) => ({
         url: `/food/detect`,
@@ -47,7 +47,7 @@ export const spoonacularApi = createApi({
       }),
     }),
     
-    // miscApi: getARandomFoodJoke
+    
     getARandomFoodJoke: builder.query<any, void>({
       query: () => ({
         url: `/food/jokes/random`,
@@ -55,7 +55,7 @@ export const spoonacularApi = createApi({
       }),
     }),
     
-    // recipesApi: searchRecipesByIngredients
+   
     searchRecipesByIngredients: builder.query<any, { ingredients: string; opts?: RecipeSearchOptions }>({
       query: ({ ingredients, opts }) => ({
         url: `/recipes/findByIngredients`,
@@ -64,7 +64,7 @@ export const spoonacularApi = createApi({
       }),
     }),
 
-    // recipesApi: getRandomRecipes
+    
     getRandomRecipes: builder.query<any, { opts?: getRandomRecipesOptions }>({
       query: ({ opts }) => ({
         url: `/recipes/random?limitLicense=true&number=10`,

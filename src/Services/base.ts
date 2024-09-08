@@ -60,5 +60,6 @@ export const API = createApi({
 
 export const APIwithAuth = createApi({
   baseQuery: baseQueryWithAuth,
+  reducerPath: 'queryWithAuth',
   endpoints: () => ({}),
 })
