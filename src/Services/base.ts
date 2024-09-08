@@ -58,7 +58,7 @@ export const API = createApi({
   endpoints: () => ({}),
 });
 
-export const createAPIwithAuth = createApi({
+export const APIwithAuth = createApi({
   baseQuery: baseQueryWithAuth,
   endpoints: () => ({}),
 })

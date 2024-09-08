@@ -14,7 +14,7 @@ import {CardRecipe} from "@/Components";
 import { LinearGradient } from "expo-linear-gradient";
 import { User } from "@/Types";
 export interface IOCameraProps {
-    data: User | undefined;
+    data?: User ;
     isLoading: boolean;
 }
 interface realRatios {

@@ -5,6 +5,10 @@ export const Config = {
   
 // For ingredient detection
   OD_URL: "https://detect.roboflow.com/food-ingredient-ylnqj/2" ,
-  API_KEY: "H55WVAt0fwIRbY1xqAiN"
+  API_KEY: "H55WVAt0fwIRbY1xqAiN",
+
+  // Spoonacular
+  SPOONACULAR_URL: "https://api.spoonacular.com",
+  SPOONACULAR_APIKEY: "d49f26f5314b41c59bab82b48bd54645"
 };
 

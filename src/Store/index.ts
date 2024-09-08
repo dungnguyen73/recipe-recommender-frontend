@@ -1,4 +1,4 @@
-import { API } from "@/Services/base";
+import { API, APIwithAuth } from "@/Services/base";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
@@ -14,12 +14,15 @@ import {
 } from "redux-persist";
 import { homeReducers, themeReducers, authReducers } from "./reducers";
 import { TypedUseSelectorHook, useSelector } from "react-redux";
+import { spoonacularApi } from "@/Services";
 
 const reducers = combineReducers({
   api: API.reducer,
   theme: themeReducers,
   home: homeReducers,
   auth: authReducers,
+  apiwithAuth: APIwithAuth.reducer,
+  [spoonacularApi.reducerPath]: spoonacularApi.reducer,
 });
 
 const persistConfig = {
@@ -37,7 +40,11 @@ const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }).concat(API.middleware);
+    })
+    .concat(API.middleware)
+    .concat(APIwithAuth.middleware)
+    .concat(spoonacularApi.middleware)
+    ;
 
     return middlewares;
   },
