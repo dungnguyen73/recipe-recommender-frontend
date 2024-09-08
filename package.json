@@ -50,6 +50,7 @@
     "react-native-web": "~0.19.6",
     "react-redux": "^8.0.2",
     "redux-persist": "^6.0.0",
+    "spoonacular": "^2.0.1",
     "styled-components": "^6.1.12"
   },
   "devDependencies": {
