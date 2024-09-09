@@ -12,7 +12,8 @@ export interface AnalyzeRecipeRequest {
     includeTaste?: boolean;
   }
   
-  export interface RecipeSearchOptions {
+  export interface RecipeSearchByIngredientsOptions {
+    ingredients: string;
     number?: number;
     ranking?: number;
     ignorePantry?: boolean;

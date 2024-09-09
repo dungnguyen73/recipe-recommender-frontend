@@ -4,7 +4,8 @@ import {
   AnalyzeRecipeOptions,
   AnalyzeRecipeRequest,
   getRandomRecipesOptions,
-  RecipeSearchOptions,
+  RecipeByIngredientResponse,
+  RecipeSearchByIngredientsOptions,
 } from "@/types";
 
 
@@ -13,8 +14,8 @@ export const spoonacularApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: Config.SPOONACULAR_URL,
     prepareHeaders: (headers) => {
-      // Set the API key for every request
       headers.set('x-api-key', Config.SPOONACULAR_APIKEY);
+      headers.set("Content-Type", "application/json"); 
       return headers;
     },
   }),
@@ -56,11 +57,11 @@ export const spoonacularApi = createApi({
     }),
     
    
-    searchRecipesByIngredients: builder.query<any, { ingredients: string; opts?: RecipeSearchOptions }>({
-      query: ({ ingredients, opts }) => ({
+    searchRecipesByIngredients: builder.query<RecipeByIngredientResponse[], RecipeSearchByIngredientsOptions>({
+      query: (params) => ({
         url: `/recipes/findByIngredients`,
         method: 'GET',
-        params: { ingredients, ...opts },
+        params,
       }),
     }),
 
@@ -82,5 +83,6 @@ export const {
   useDetectFoodInTextQuery,
   useGetARandomFoodJokeQuery,
   useSearchRecipesByIngredientsQuery,
+  useLazySearchRecipesByIngredientsQuery,
   useGetRandomRecipesQuery,
 } = spoonacularApi;

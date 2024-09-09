@@ -29,7 +29,6 @@ import { CategoryCard } from "@/Components";
 import { SearchBar } from "./SearchBar";
 import Toast from "react-native-toast-message";
 import { Recipe } from "@/types";
-import { useGetRandomRecipesQuery } from "@/Services";
 
 export interface IHomeProps {
   data: Recipe | any;
@@ -49,9 +48,6 @@ export const Home = (props: IHomeProps) => {
   const dispatch = useDispatch();
 
   const [dataSrc, setDataSrc] = useState<any[]>([]);
-
-  const { data: randomRecipes, isLoading: isLoadingRecipes } =
-    useGetRandomRecipesQuery({});
 
     
   return (

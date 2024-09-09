@@ -14,7 +14,7 @@ import {
 } from "redux-persist";
 import { homeReducers, themeReducers, authReducers } from "./reducers";
 import { TypedUseSelectorHook, useSelector } from "react-redux";
-import { spoonacularApi } from "@/Services";
+import { spoonacularApi, ingredientdetectionAPI } from "@/Services";
 
 const reducers = combineReducers({
   api: API.reducer,
@@ -23,6 +23,7 @@ const reducers = combineReducers({
   auth: authReducers,
   [APIwithAuth.reducerPath]: APIwithAuth.reducer,
   [spoonacularApi.reducerPath]: spoonacularApi.reducer,
+  [ingredientdetectionAPI.reducerPath]: ingredientdetectionAPI.reducer
 });
 
 const persistConfig = {
@@ -44,6 +45,7 @@ const store = configureStore({
     .concat(API.middleware)
     .concat(APIwithAuth.middleware)
     .concat(spoonacularApi.middleware)
+    .concat(ingredientdetectionAPI.middleware)
     ;
 
     return middlewares;
