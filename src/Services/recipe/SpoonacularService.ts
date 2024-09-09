@@ -14,7 +14,7 @@ export const spoonacularApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: Config.SPOONACULAR_URL,
     prepareHeaders: (headers) => {
-      headers.set('x-api-key', Config.SPOONACULAR_APIKEY);
+      headers.set('x-api-key', Config?.SPOONACULAR_APIKEY ?? '');
       headers.set("Content-Type", "application/json"); 
       return headers;
     },
