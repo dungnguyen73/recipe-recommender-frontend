@@ -15,7 +15,7 @@ web-build/
 .vscode/launch.json
 .vscode/settings.json
 
-src/Config
+src/Config/index.ts
 
 %ProgramData%
 iot_code
