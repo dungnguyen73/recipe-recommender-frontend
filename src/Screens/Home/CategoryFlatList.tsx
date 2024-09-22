@@ -3,7 +3,7 @@ import { FlatList } from 'react-native';
 import { useDispatch } from 'react-redux';
 import { setSearchKey } from '@/Store/reducers';
 import { RootScreens } from '..';
-import { Recipe } from '@/Services';
+import { Recipe } from '@/Types';
 import { CategoryCard } from '@/Components';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { RootStackParamList } from '@/Navigation';

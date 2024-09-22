@@ -7,14 +7,13 @@ export const ingredientdetectionAPI = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: Config.OD_URL,
     prepareHeaders: (headers) => {
-      headers.set("Accept", "application/json");
-      headers.set("Content-Type", "application/json"); 
+      headers.set("Content-Type", "application/x-www-form-urlencoded"); 
       return headers;
     },
   }),
 
   endpoints: (builder) => ({
-    detectIngredients: builder.mutation<IngredientDetectionRes, string>({
+    detectIngredients: builder.mutation<any, any>({
       query: (base64Image: string) => ({
         url: ``,
         method: "POST",

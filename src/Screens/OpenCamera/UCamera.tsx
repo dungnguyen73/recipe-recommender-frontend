@@ -26,10 +26,13 @@ import {
   RecipeByIngredientResponse,
   User,
 } from "@/Types";
+
 import {
   useDetectIngredientsMutation,
+  useLazyGetRecipeInformationQuery,
   useLazySearchRecipesByIngredientsQuery,
 } from "@/Services";
+import { Config } from "@/Config";
 
 export interface IOCameraProps {
   data?: User;
@@ -48,6 +51,11 @@ export const UCamera = (props: IOCameraProps) => {
   const navigation = useNavigation();
   const handlePress = () => {
     navigation.navigate(RootScreens.HOME as never);
+  };
+
+  const [getRecipeInforById] = useLazyGetRecipeInformationQuery();
+  const handleNavigateToRecipeDetail = (recipeId: number) => {
+    navigation.navigate(RootScreens.DETAILv2 as never, { recipeId: recipeId } as never)
   };
 
   const [hasCameraPermission, setHasCameraPermission] =
@@ -113,17 +121,21 @@ export const UCamera = (props: IOCameraProps) => {
   };
 
   const handleSubmittedImageUri = async (data: string) => {
-    const base64Image = await FileSystem.readAsStringAsync(data, {
-      encoding: FileSystem.EncodingType.Base64,
-    });
+    try {
+      const base64Image = await FileSystem.readAsStringAsync(data, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
 
-    detecIngredient(base64Image)
-      .unwrap()
-      .then((res) => {
-        console.log(res)
-        handleIngredientDetectionRes(res);
-      })
-      .catch((e) => console.log(e));
+      detecIngredient(base64Image)
+        .unwrap()
+        .then((res) => {
+          console.log("Ingredient detection successful", res);
+          handleIngredientDetectionRes(res);
+        })
+        .catch((e) => console.error("Ingredient detection error:", e));
+    } catch (error) {
+      console.error("Error processing image URI:", error);
+    }
   };
 
   const handleIngredientDetectionRes = (data: IngredientDetectionRes) => {
@@ -132,7 +144,7 @@ export const UCamera = (props: IOCameraProps) => {
     ].join(",");
 
     getRecipesByIngredient({
-      ingredients: ingredients,
+      ingredients: ingredients || "chicken,butter,bread",
       number: 6,
     })
       .unwrap()
@@ -142,19 +154,18 @@ export const UCamera = (props: IOCameraProps) => {
 
   const takePicture = async () => {
     if (camera) {
-      const photo = await camera.takePictureAsync();
-      setCapturedImage(photo.uri);
-      saveImage(photo.uri);
-
-      handleSubmittedImageUri(photo.uri);
-    }
-
-    if (capturedImage) {
       try {
-        await MediaLibrary.saveToLibraryAsync(capturedImage);
+        const photo = await camera.takePictureAsync();
+        setCapturedImage(photo.uri);
+
+        // Handle image submission
+        handleSubmittedImageUri(photo.uri);
+
+        // Save to library
+        await MediaLibrary.saveToLibraryAsync(photo.uri);
         alert("Picture saved!");
       } catch (error) {
-        console.error("Failed to saved the picture:", error);
+        console.error("Failed to take or save the picture:", error);
       }
     }
   };
@@ -179,7 +190,6 @@ export const UCamera = (props: IOCameraProps) => {
       quality: 1,
     });
 
-    console.log(result);
 
     if (!result.canceled) {
       setCapturedImage(result.assets[0].uri);
@@ -269,32 +279,13 @@ export const UCamera = (props: IOCameraProps) => {
                   <CardRecipe
                     key={recipe.id}
                     link={recipe.image}
-                    onPress={() =>
-                      console.log(recipe.id + " - " + recipe.title)
-                    }
+                    onPress={() => {
+                      console.log(recipe.id + " - " + recipe.title);
+                      handleNavigateToRecipeDetail(recipe.id);
+                    }}
                     name={recipe.title}
                   />
                 ))}
-                {/* <CardRecipe
-                  link="https://picsum.photos/700"
-                  onPress={() => navigation.navigate(RootScreens.MAIN as never)}
-                  name="Food Processor Ice Cream (Without Ice Cream Maker)"
-                />
-                <CardRecipe
-                  link="https://picsum.photos/700"
-                  onPress={() => navigation.navigate(RootScreens.MAIN as never)}
-                  name="Food Processor Ice Cream (Without Ice Cream Maker)"
-                />
-                <CardRecipe
-                  link="https://picsum.photos/700"
-                  onPress={() => navigation.navigate(RootScreens.MAIN as never)}
-                  name="Food Processor Ice Cream (Without Ice Cream Maker)"
-                />
-                <CardRecipe
-                  link="https://picsum.photos/700"
-                  onPress={() => navigation.navigate(RootScreens.MAIN as never)}
-                  name="Food Processor Ice Cream (Without Ice Cream Maker)"
-                /> */}
               </ScrollView>
             </View>
           </SafeAreaView>

@@ -20,7 +20,12 @@ export const spoonacularApi = createApi({
     },
   }),
   endpoints: (builder) => ({
-  
+    getRecipeInformation: builder.query<any, { id: number, includeNutrition?: boolean }>({
+      query: ({ id, includeNutrition = false }) => ({
+        url: `/recipes/${id}/information`,
+        params: { includeNutrition: includeNutrition.toString() },
+      }),
+    }),
     analyzeRecipe: builder.mutation<any, { recipe: AnalyzeRecipeRequest; opts?: AnalyzeRecipeOptions }>({
       query: ({ recipe, opts }) => ({
         url: `/recipes/analyze`,
@@ -78,6 +83,8 @@ export const spoonacularApi = createApi({
 
 
 export const {
+  useGetRecipeInformationQuery,
+  useLazyGetRecipeInformationQuery,
   useAnalyzeRecipeMutation,
   useAutocompleteIngredientSearchQuery,
   useDetectFoodInTextQuery,
