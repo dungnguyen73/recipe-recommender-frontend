@@ -20,4 +20,5 @@ export enum RootScreens {
   SEARCHRESULT = 'SearchResult',
   SEARCHINPUT ='SearcgInput',
   IOTDASHBOARD = "IoTDashboard",
+  DETAILv2 = 'Detailv2',
 }
