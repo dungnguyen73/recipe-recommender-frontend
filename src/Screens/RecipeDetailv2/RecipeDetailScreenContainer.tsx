@@ -30,9 +30,6 @@ export const RecipeDetailScreenContainer: React.FC<Props> = ({ route }) => {
       { id: recipeId },
       { refetchOnMountOrArgChange: true }
     );
-      console.log(recipeData);
-    
-    // Show loading spinner while data is being fetched
     if (isLoading) {
       return (
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -40,12 +37,10 @@ export const RecipeDetailScreenContainer: React.FC<Props> = ({ route }) => {
         </View>
       );
     }
-  
-    // Show error message if something goes wrong
+
     if (error) {
       return <Text>Something went wrong! Please try again.</Text>;
     }
-    // console.log
-    // Render recipe detail screen if data is fetched successfully
+ 
     return  <RecipeDetailScreen recipe={recipeData} />;
   }
