@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, FlatList, ActivityIndicator, Image } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Icon, Box, Button } from "native-base";
-import { Recipe } from "@/Services";
+import { Recipe } from "@/Types";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { IconButton } from "@/Components";
 import { FontAwesome } from '@expo/vector-icons';

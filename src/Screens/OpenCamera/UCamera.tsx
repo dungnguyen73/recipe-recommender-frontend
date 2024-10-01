@@ -33,6 +33,7 @@ import {
   useLazySearchRecipesByIngredientsQuery,
 } from "@/Services";
 import { Config } from "@/Config";
+import { ActivityIndicator } from "react-native-paper";
 
 export interface IOCameraProps {
   data?: User;
@@ -55,7 +56,10 @@ export const UCamera = (props: IOCameraProps) => {
 
   const [getRecipeInforById] = useLazyGetRecipeInformationQuery();
   const handleNavigateToRecipeDetail = (recipeId: number) => {
-    navigation.navigate(RootScreens.DETAILv2 as never, { recipeId: recipeId } as never)
+    navigation.navigate(
+      RootScreens.DETAILv2 as never,
+      { recipeId: recipeId } as never
+    );
   };
 
   const [hasCameraPermission, setHasCameraPermission] =
@@ -190,7 +194,6 @@ export const UCamera = (props: IOCameraProps) => {
       quality: 1,
     });
 
-
     if (!result.canceled) {
       setCapturedImage(result.assets[0].uri);
       handleSubmittedImageUri(result.assets[0].uri);
@@ -275,17 +278,28 @@ export const UCamera = (props: IOCameraProps) => {
             >
               <Text style={{ margin: 20 }}>Top result</Text>
               <ScrollView horizontal={true}>
-                {recipesData?.map((recipe: RecipeByIngredientResponse) => (
-                  <CardRecipe
-                    key={recipe.id}
-                    link={recipe.image}
-                    onPress={() => {
-                      console.log(recipe.id + " - " + recipe.title);
-                      handleNavigateToRecipeDetail(recipe.id);
+                {recipesData ? (
+                  recipesData?.map((recipe: RecipeByIngredientResponse) => (
+                    <CardRecipe
+                      key={recipe.id}
+                      link={recipe.image}
+                      onPress={() => {
+                        handleNavigateToRecipeDetail(recipe.id);
+                      }}
+                      name={recipe.title}
+                    />
+                  ))
+                ) : (
+                  <View
+                    style={{
+                      flex: 1,
+                      justifyContent: "center",
+                      alignItems: "center",
                     }}
-                    name={recipe.title}
-                  />
-                ))}
+                  >
+                    <ActivityIndicator size="large" color="#0000ff" />
+                  </View>
+                )}
               </ScrollView>
             </View>
           </SafeAreaView>

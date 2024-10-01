@@ -1,3 +1,6 @@
+import { IconButton } from "@/Components";
+import { FontAwesome } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
 import React from "react";
 import {
   View,
@@ -6,9 +9,10 @@ import {
   ScrollView,
   StyleSheet,
   TouchableOpacity,
-  useWindowDimensions 
+  useWindowDimensions,
 } from "react-native";
-import RenderHTML from 'react-native-render-html';
+import RenderHTML from "react-native-render-html";
+import { RootScreens } from "..";
 
 interface Ingredient {
   id: number;
@@ -109,6 +113,17 @@ interface RecipeDetailScreenProps {
 const RecipeDetailScreen = ({ recipe }: RecipeDetailScreenProps) => {
   if (!recipe) return <Text>Something is wrong</Text>;
   const { width } = useWindowDimensions();
+
+  const navigation = useNavigation();
+
+  const handleGoBack = () => {
+    navigation.goBack();
+  };
+
+  const handleGoToHomePage = () => {
+    navigation.navigate(RootScreens.HOME as never);
+  }
+
   const renderIngredient = (ingredient: Ingredient, index: number) => (
     <Text key={index} style={styles.ingredient}>
       {ingredient.amount} {ingredient.unit} {ingredient.name}
@@ -139,17 +154,28 @@ const RecipeDetailScreen = ({ recipe }: RecipeDetailScreenProps) => {
     <ScrollView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity>
-          <Text>{"<-"}</Text>
+          <Text onPress={handleGoBack}>
+            <FontAwesome name="arrow-left" size={32} />
+          </Text>
         </TouchableOpacity>
+
         <TouchableOpacity>
-          <Text>Bookmark for fav</Text>
+          <FontAwesome name="heart" size={32} />
         </TouchableOpacity>
+
         <TouchableOpacity>
-          <Text>Share</Text>
+        <Text onPress={handleGoToHomePage}>
+          <FontAwesome name="home" size={32} />
+        </Text>
         </TouchableOpacity>
       </View>
 
-      <Image source={{ uri: recipe?.image ?? `` }} style={styles.recipeImage} />
+      <View style={styles.recipeImageContainer}>
+        <Image
+          source={{ uri: recipe?.image ?? `` }}
+          style={styles.recipeImage}
+        />
+      </View>
 
       <View style={styles.contentContainer}>
         <Text style={styles.title}>{recipe?.title}</Text>
@@ -171,7 +197,8 @@ const RecipeDetailScreen = ({ recipe }: RecipeDetailScreenProps) => {
 
         <Text style={styles.sectionTitle}>Instructions</Text>
         {recipe.analyzedInstructions.length > 0 ? (
-          recipe.analyzedInstructions[0].steps.map(renderInstruction)
+          recipe.analyzedInstructions.map(instruction => instruction.steps.map(renderInstruction))
+          
         ) : (
           <Text>No instructions available.</Text>
         )}
@@ -199,6 +226,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
+    marginTop: 10,
   },
   header: {
     flexDirection: "row",
@@ -210,18 +238,27 @@ const styles = StyleSheet.create({
     right: 0,
     zIndex: 1,
   },
+  recipeImageContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 4,
+    marginTop: 64,
+    margin: 20,
+  },
   recipeImage: {
     width: "100%",
     height: 250,
     resizeMode: "cover",
+    borderRadius: 15,
   },
   contentContainer: {
-    padding: 16,
+    padding: 20,
   },
   title: {
     fontSize: 24,
     fontWeight: "bold",
-    marginBottom: 8,
+    marginBottom: 12,
   },
   description: {
     fontSize: 16,
@@ -232,6 +269,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: 16,
+    marginTop: 24
   },
   infoItem: {
     alignItems: "center",
@@ -260,8 +298,8 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   instructionImage: {
-    width: 60,
-    height: 60,
+    width: 80,
+    height: 80,
     marginRight: 16,
     borderRadius: 8,
   },
