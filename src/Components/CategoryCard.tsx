@@ -23,8 +23,8 @@ const styles = StyleSheet.create({
         marginHorizontal: 10,
     },
     image:{
-        width: 100,
-         height: 100,
+        width: 80,
+         height: 80,
          borderRadius: 10
     },
     title:{

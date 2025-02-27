@@ -2,7 +2,7 @@ import { Favourite } from "./Favourite";
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useLazyGetRecipeIdQuery } from "@/Services";
-import UFavourite from "./UFavourite";
+import NotRegister from "../Register/NotRegister";
 
 export const FavouriteContainer = () => {
   const { userData } = useSelector((state: any) => state.auth);
@@ -27,7 +27,7 @@ export const FavouriteContainer = () => {
   }, [fetchOne, favorites]);
 
   if (!userData) {
-    return <UFavourite />;
+    return <NotRegister />;
   }
 
   return <Favourite data={favoriteRecipes} isLoading={isLoading}/>;

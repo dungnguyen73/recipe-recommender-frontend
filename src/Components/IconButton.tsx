@@ -4,14 +4,17 @@ import { LinearGradient } from "expo-linear-gradient";
 interface IconButtonProps extends PressableProps {
     color?: string;
     names?: string;
+    widthButton?: number;
+    widthIcon?: number;
+    colorRadient?: string[];
 }
 
-const IconButton: React.FC<IconButtonProps> = ({names, color, onPress}) => {
+const IconButton: React.FC<IconButtonProps> = ({names, color,widthButton=50,widthIcon=24,colorRadient=['#263238', '#263238'], onPress}) => {
     return (
         <Pressable onPress={onPress}>
-            <LinearGradient colors={['#263238', '#263238']} style={styles.gradient}>
+            <LinearGradient colors={colorRadient} style={[styles.gradient,{width: widthButton,height: widthButton,borderRadius: widthButton/2,}]}>
                 <View style={styles.container}>
-                    {names ? <FontAwesome name={names as any} size={24} color={color as any} /> : null}
+                    {names ? <FontAwesome name={names as any} size={widthIcon} color={color as any} /> : null}
                 </View>
             </LinearGradient>
         </Pressable>
@@ -19,11 +22,8 @@ const IconButton: React.FC<IconButtonProps> = ({names, color, onPress}) => {
 };
 const styles = StyleSheet.create({
     gradient: {
-        borderRadius: 25,
         justifyContent: 'center',
         alignItems: 'center',
-        width: 50,
-        height: 50,
     },
     container: {
         width: '100%',

@@ -3,18 +3,18 @@ import { View, Text, StyleSheet, FlatList, Pressable, Image, SafeAreaView } from
 import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 
-export default function UFavourite() {
+export default function NotRegister() {
     const navigation = useNavigation();
   return (
     <SafeAreaView style={styles.container}>
-    <Text style={{fontSize:20, fontWeight:'600', marginVertical: 10}}>Đăng nhập hoặc đăng ký</Text>
-   <Text>để có thể thêm món ăn yêu thích vào danh sách</Text>
+    <Text style={{fontSize:20, fontWeight:'600', marginVertical: 10}}>SIGN IN OR SIGN UP</Text>
+   <Text>To add your favorite dishes to the list.</Text>
    <View style={{flexDirection:'row', paddingHorizontal:20}}>
      <Pressable style={styles.button} onPress={()=>{navigation.navigate(RootScreens.LOGIN as never)}}>
-       <Text style={{color: '#fff',fontWeight:'600',}}>Đăng nhập</Text>
+       <Text style={styles.textButton}>Sign in</Text>
      </Pressable>
      <Pressable style={styles.button} onPress={()=>{navigation.navigate(RootScreens.REGISTER as never)}}>
-       <Text style={{color: '#fff',fontWeight:'600',}}>Đăng ký</Text>
+       <Text style={styles.textButton}>Sign up</Text>
      </Pressable>
    </View>
  </SafeAreaView>
@@ -34,5 +34,9 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginVertical: 30,
         marginHorizontal:10
-      }
+      },
+      textButton:{
+        color: '#fff',
+        fontWeight:'600',
+      },
 })

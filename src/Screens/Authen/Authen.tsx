@@ -5,6 +5,8 @@ import authenImage from "assets/Background/Authen.png";
 import { Button } from "@/Components";
 import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
+import { i18n, LocalizationKey } from "@/Localization";
+
 
 const widthscreen = Dimensions.get('screen').width;
 
@@ -16,11 +18,11 @@ export const Authen = () => {
       <Image source={authenImage} style={styles.image} />
       <View style={styles.body}>
         <View style={styles.header}>
-          <Text style={{ marginVertical: 10, fontSize: 32, fontWeight: '600' }}>Khám phá RecipeLens</Text>
-          <Text style={{ marginVertical: 10 }}>Có ngay món ăn ngay tầm tay</Text>
+          <Text style={{ marginVertical: 10, fontSize: 32, fontWeight: '600' }}>{i18n.t(LocalizationKey.LANDING_TITLE)} </Text>
+          <Text style={{ marginVertical: 10 }}>{i18n.t(LocalizationKey.LANDING_CONTENT)}</Text>
         </View>
         <View style={styles.buttonContainer}>
-          <Button title="Đăng nhập" onPress={() => {
+          <Button title={i18n.t(LocalizationKey.SIGN_IN)} onPress={() => {
             navigation.navigate(RootScreens.LOGIN as never)
           }}/>
         </View>
@@ -28,7 +30,7 @@ export const Authen = () => {
           <Pressable style={styles.button} onPress={() => {
             navigation.navigate(RootScreens.REGISTER as never)
           }}>
-            <Text style={styles.buttonText}>Đăng ký</Text>
+            <Text style={styles.buttonText}>{i18n.t(LocalizationKey.SIGN_UP)}</Text>
           </Pressable>
         </View>
 
@@ -36,7 +38,7 @@ export const Authen = () => {
           <Pressable style={{ marginVertical: 10 }} onPress={() => {
             navigation.navigate(RootScreens.MAIN as never)
           }}>
-            <Text style={{ color: '#8E98A8' }}>Tiếp tục và đăng ký sau</Text>
+            <Text style={{ color: '#8E98A8' }}>{i18n.t(LocalizationKey.SIGN_UP_LATER)}</Text>
           </Pressable>
         </View>
       </View>

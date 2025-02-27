@@ -15,6 +15,7 @@ import { Recipe } from "@/types";
 import Toast from 'react-native-toast-message';
 import { checkImageLink, convertTotalTime } from "@/Utils";
 
+const dataCategory = ["All", "Breakfast", "Lunch", "Dinner", "Desserts", "Drink", "Others"]
 export interface IFavouriteProps {
   data: Recipe[];
   isLoading: boolean;
@@ -31,9 +32,9 @@ export const Favourite = (props: IFavouriteProps) => {
     Toast.show({
       text1: text1,
       text2: text2,
-      position: 'top', 
-      visibilityTime: 3000, 
-      autoHide: true, 
+      position: 'top',
+      visibilityTime: 3000,
+      autoHide: true,
     });
   };
 
@@ -46,30 +47,46 @@ export const Favourite = (props: IFavouriteProps) => {
         <Pressable onPress={() => { navigation.navigate(RootScreens.HOME as never); }} >
           <FontAwesome name="arrow-left" size={24} />
         </Pressable>
-        <Text style={{ fontSize: 18, fontWeight: '600', }}>Danh mục yêu thích</Text>
-        <Pressable onPress={() => {}} />
+        <Text style={{ fontSize: 18, fontWeight: '600', }}> Favorites</Text>
+        <Pressable onPress={() => { }} />
+      </View>
+      <View>
+        <FlatList
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          data={dataCategory}
+          keyExtractor={(index) => index.toString()}
+          renderItem={({ item }) => (
+            <View style={styles.categoryContainer}>
+              <Text style={styles.textCategory}>{item}</Text>
+            </View>
+
+          )
+          }
+        />
       </View>
       {isLoading ?
-        <Spinner style={{flex: 1, justifyContent: 'center', alignItems: 'center'}} />
+        <Spinner style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }} />
         :
         <FlatList
+
           data={data}
           renderItem={({ item }) => {
             const totaltime = convertTotalTime(item.TotalTime);
             defaultImg = checkImageLink(item.Images) || "https://picsum.photos/700";
             return (
-              <Pressable
-                onPress={() => {
-                  dispatch(setRecipe({ recipeId: item?.RecipeId }));
-                  navigation.navigate(RootScreens.DETAIL as never);
-                }}
-                style={styles.cardBox}
-                key={item.id}
-              >
-                <ImageBackground source={{ uri: defaultImg }} style={styles.img}>
-                  <View style={{ justifyContent: 'flex-end', flexDirection: 'row', margin: 5 }}>
+
+              <View style={styles.card}>
+                <ImageBackground source={{ uri: defaultImg }} style={styles.img} />
+
+                <View style={styles.leftCard}>
+                  <View style={styles.titleContainer} >
+                    <Text style={[styles.title, { flexShrink: 1 }]} numberOfLines={1} ellipsizeMode="tail">{item.Name}</Text>
                     <IconButton
                       names="heart"
+                      widthIcon={20}
+                      colorRadient={["transparent", "transparent"]}
+                      widthButton={35}
                       onPress={() => {
                         removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [item?.RecipeId as never] });
                         const updatedUserData = {
@@ -82,15 +99,13 @@ export const Favourite = (props: IFavouriteProps) => {
                         dispatch(setUserData(updatedUserData));
                         showToast('Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
                       }}
-                      color="red"
+                      color="#FF3B30"
                     />
                   </View>
-                </ImageBackground>
-                <View style={styles.footer}>
-                  <Text style={styles.title}>{item.Name}</Text>
-                  <Text style={styles.price}>Time to cook - {totaltime}</Text>
+                  <Text style={[styles.content, { width: "85%" }]} numberOfLines={2} ellipsizeMode="tail"> {item.Description}</Text>
+                  <Text style={styles.content}>Time to cook - {totaltime || "N/A"}</Text>
                 </View>
-              </Pressable>
+              </View>
             );
           }}
         />
@@ -105,40 +120,64 @@ const styles = StyleSheet.create({
     paddingHorizontal: '5%',
     marginTop: 35,
   },
+  card: {
+    flexDirection: 'row',
+    justifyContent: "space-between",
+    margin: 15,
+    alignItems: 'center',
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 5,
+  },
   img: {
-    width: '100%',
-    height: 200,
-    resizeMode: 'cover',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    width: 150,
+    height: 130,
+    borderTopStartRadius: 15,
+    borderBottomStartRadius: 15,
+    overflow: 'hidden'
+  },
+  leftCard: {
+    flex: 1,
+    height: 130,
+    backgroundColor: "#DADFE7",
+    padding: 5,
+    borderBottomEndRadius: 15,
+    borderStartEndRadius: 15
+  },
+  titleContainer: {
+    flexDirection: 'row',
+    justifyContent: "space-between",
+    alignItems: 'center',
+    marginLeft: 10
   },
   title: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: 'bold',
     marginTop: 10,
   },
-  price: {
-    fontSize: 14,
+  content: {
+    fontSize: 12,
     marginTop: 10,
+    color: "#676767",
+    marginLeft: 10
   },
-  cardBox: {
-    marginHorizontal: '5%',
-    marginBottom: 30,
-    paddingBottom: 20,
-    borderRadius: 20,
-    backgroundColor: 'white',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
+
+  categoryContainer: {
+    marginLeft: 10,
+    marginVertical: 10,
   },
-  footer: {
-    flexDirection: 'column',
+  textCategory: {
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
+    alignItems: 'center',
+    paddingVertical: 5,
+    paddingHorizontal: 18,
+    borderRadius: 15,
+    borderWidth: 1,
+    margin: 5,
+    color: '#FF3B30',
+    borderColor: '#FF3B30'
+
   },
 });

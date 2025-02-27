@@ -12,6 +12,7 @@ import Poppins_Bold from "assets/Fonts/Poppins/Poppins-Bold.ttf";
 import { Paginator } from './Paginator';
 import { Button } from '@/Components';
 import { Spinner } from 'native-base';
+import { i18n,LocalizationKey } from '@/Localization';
 
 
 export const Onboarding_3 = ({buttonClick, navigation}: Item_props) => {
@@ -33,10 +34,10 @@ export const Onboarding_3 = ({buttonClick, navigation}: Item_props) => {
         <LinearGradient colors={['rgba(0, 0, 0, 0.2)', 'rgba(0, 0, 0, 0.8)']} style={[styles.gradient]}>
             <SafeAreaView style={styles.background_view}>
                 <Image source={logo} resizeMode="cover" style={styles.logo_image}></Image>
-                <Text style={styles.title_text}>Cùng RecipeLens nấu thôi!</Text>
-                <Text style={styles.body_text}>Chọn công thức bạn yêu thích nhất</Text>
-                <Text style={[styles.body_text,{marginBottom:40}]}>RecipeLens đã sẵn sàng!</Text>
-                <Button title="Bắt đầu với Recipelens" onPress={() => {navigation()}}></Button>
+                <Text style={styles.title_text}>{i18n.t(LocalizationKey.ON3_TEXT1)}</Text>
+                <Text style={styles.body_text}>{i18n.t(LocalizationKey.ON3_TEXT2)}</Text>
+                {/* <Text style={[styles.body_text,{marginBottom:40}]}>RecipeLens đã sẵn sàng!</Text> */}
+                <Button title={i18n.t(LocalizationKey.STARTAPP)} onPress={() => {navigation()}}></Button>
                 <Paginator PageOrder={PageOrder}></Paginator>
             </SafeAreaView>
             </LinearGradient>
@@ -78,10 +79,12 @@ const styles = StyleSheet.create({
         color: "#FFF",
     },
     body_text: {
+        textAlign:'center',
         alignContent: "center",
         fontFamily: "Raleway-Regular",
         fontSize: 16,
         lineHeight: 22,
         color: "#FFFEFE",
+        marginBottom:40
     },
 })

@@ -8,6 +8,8 @@ import { useSelector } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
 import { RootScreens } from "..";
 import Toast from 'react-native-toast-message';
+import { i18n, LocalizationKey } from "@/Localization";
+
 
 export const Register = () => {
   const [name, setName] = useState<string | null>(null);
@@ -52,7 +54,7 @@ export const Register = () => {
   return (
     <View style={styles.container}>
       <View style={styles.wrapper}>
-        <Text style={styles.title}>Đăng ký</Text>
+        <Text style={styles.title}>{i18n.t(LocalizationKey.SIGN_UP)}</Text>
         <TextInput 
           style={styles.input}
           value={name || ""}
@@ -76,13 +78,13 @@ export const Register = () => {
           {isLoading ? (
             <ActivityIndicator color="#fff" />
           ) : (
-            <Text style={{ color: '#fff' }}>Đăng ký</Text>
+            <Text style={{ color: '#fff' }}>{i18n.t(LocalizationKey.SIGN_UP)}</Text>
           )}
         </TouchableOpacity>
         <View style={{flexDirection: 'row', marginTop: 20}}>
-            <Text>Đã có tài khoản? </Text>
+            <Text>{i18n.t(LocalizationKey.ACCOUNT)} </Text>
             <TouchableOpacity onPress={() => {navigation.navigate(RootScreens.LOGIN as never)}}>
-                <Text style={styles.link}>Đăng nhập</Text>
+                <Text style={styles.link}>{i18n.t(LocalizationKey.SIGN_IN)}</Text>
             </TouchableOpacity>
         </View>
       </View>

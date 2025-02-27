@@ -11,6 +11,7 @@ import Poppins_SemiBold from "assets/Fonts/Poppins/Poppins-SemiBold.ttf";
 import Poppins_Regular from "assets/Fonts/Poppins/Poppins-Regular.ttf";
 import { useFonts } from "expo-font";
 import Toast from 'react-native-toast-message';
+import { i18n, LocalizationKey } from "@/Localization";
 
 export const Login = () => {
   const [email, setEmail] = useState<string | null>(null);
@@ -36,7 +37,7 @@ export const Login = () => {
       };
       dispatch(login(params));
     } else {
-      showToast('error', 'Thất bại', 'Vui lòng điền đầy đủ thông tin');
+      showToast('error', 'Failed', 'Vui lòng điền đầy đủ thông tin');
     }
   };
 
@@ -50,7 +51,7 @@ export const Login = () => {
 
   useEffect(() => {
     if (isError) {
-      showToast('error', 'Thất bại', userData.message);
+      showToast('error', 'Failed', userData.message);
     }
   }, [isError]);
 
@@ -62,7 +63,7 @@ export const Login = () => {
   return (
     <View style={styles.container}>
       <View style={styles.wrapper}>
-        <Text style={styles.title}>Đăng nhập</Text>
+        <Text style={styles.title}>{i18n.t(LocalizationKey.SIGN_IN)}</Text>
         <TextInput 
           style={styles.input}
           value={email || ""}
@@ -72,22 +73,22 @@ export const Login = () => {
         <TextInput 
           style={styles.input} 
           value={password || ""}
-          placeholder="Mật khẩu"
+          placeholder="Password"
           onChangeText={text => setPassword(text)}
           secureTextEntry 
         />
-        <Text style={{marginBottom: 30, textAlign: "right"}} >Quên mật khẩu ?</Text>
+        <Text style={{marginBottom: 30, textAlign: "right"}} >{i18n.t(LocalizationKey.FORGOT_PASS)}</Text>
         <TouchableOpacity onPress={handleLogin} style={{ backgroundColor: 'black', alignItems: 'center', justifyContent: 'center', height: 50 }}>
           {isLoading ? (
             <ActivityIndicator color="#fff" />
           ) : (
-            <Text style={{ color: '#fff' }}>Đăng nhập</Text>
+            <Text style={{ color: '#fff' }}>{i18n.t(LocalizationKey.SIGN_IN)}</Text>
           )}
         </TouchableOpacity>
         <View style={{flexDirection: 'row', marginTop: 20}}>
-            <Text>Chưa có tài khoản? </Text>
+            <Text>{i18n.t(LocalizationKey.NO_ACCOUNT)} </Text>
             <TouchableOpacity onPress={() => {navigation.navigate(RootScreens.REGISTER as never)}}>
-                <Text style={styles.link}>Đăng ký</Text>
+                <Text style={styles.link}>{i18n.t(LocalizationKey.SIGN_UP)}</Text>
             </TouchableOpacity>
         </View>
       </View>

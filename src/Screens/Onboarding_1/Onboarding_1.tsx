@@ -10,6 +10,7 @@ import Poppins_SemiBold from "assets/Fonts/Poppins/Poppins-SemiBold.ttf";
 import Poppins_Regular from "assets/Fonts/Poppins/Poppins-Regular.ttf";
 import Poppins_Bold from "assets/Fonts/Poppins/Poppins-Bold.ttf";
 import { Spinner } from 'native-base';
+import { i18n,LocalizationKey } from '@/Localization';
 
 export const Onboarding_1 = ({ buttonClick, navigation }: Item_props) => {
     const [fontsLoaded] = useFonts({
@@ -27,12 +28,11 @@ export const Onboarding_1 = ({ buttonClick, navigation }: Item_props) => {
         <View style={styles.container_view}>
             <ImageBackground source={background} resizeMode='cover' style={styles.background_image}>
                 <SafeAreaView style={styles.upper_background_view}>
-                    <Text style={styles.title_text}>Nhận diện dễ dàng</Text>
-                    <Text style={styles.body_text}>Nhập nhanh tất cả nguyên liệu</Text>
-                    <Text style={styles.body_text}>chỉ trong vài giây</Text>
+                    <Text style={styles.title_text}>{i18n.t(LocalizationKey.ON1_TEXT1)}</Text>
+                    <Text style={styles.body_text}>{i18n.t(LocalizationKey.ON1_TEXT2)}</Text>
                 </SafeAreaView>
                 <SafeAreaView style={styles.lower_background_view}>
-                    <LinearGradient colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 1)']} style={[styles.gradient]}>
+                    <LinearGradient colors={['rgba(3, 2, 2, 0)', 'rgba(0, 0, 0, 1)']} style={[styles.gradient]}>
                         {/* <View style={styles.text_view}>
                             <Text onPress={() => {navigation()}} style={styles.skip_text}>Bỏ qua</Text>
                             <Text onPress={() => {buttonClick()}} style={styles.next_text}>Tiếp theo</Text>
@@ -43,9 +43,9 @@ export const Onboarding_1 = ({ buttonClick, navigation }: Item_props) => {
                         </View> */}
                         <View style={{ flexDirection: 'row', marginTop:'5%' }}>
                             <View style={[styles.item, { alignItems: 'flex-start', }]}>
-                                <Text onPress={() => { navigation() }} style={styles.skip_text}>Bỏ qua</Text>
+                                <Text onPress={() => { navigation() }} style={styles.skip_text}>{i18n.t(LocalizationKey.SKIP)}</Text>
                             </View >
-                            <View style={[styles.item, { alignItems: 'flex-end', }]}><Text onPress={() => { buttonClick() }} style={styles.next_text}>Tiếp theo</Text></View>
+                            <View style={[styles.item, { alignItems: 'flex-end', }]}><Text onPress={() => { buttonClick() }} style={styles.next_text}>{i18n.t(LocalizationKey.CONTINUE)}</Text></View>
 
                         </View>
                         <View style={{marginTop:'3%'}}><Paginator PageOrder={PageOrder}></Paginator></View>
@@ -79,6 +79,7 @@ const styles = StyleSheet.create({
         color: "#FFF",
     },
     body_text: {
+        textAlign:'center',
         alignContent: "center",
         fontFamily: "Poppins-Regular",
         fontSize: 16,
