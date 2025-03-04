@@ -21,4 +21,5 @@ export enum RootScreens {
   SEARCHINPUT ='SearcgInput',
   IOTDASHBOARD = "IoTDashboard",
   DETAILv2 = 'Detailv2',
+  INSERT_INGREDIENTS = 'InsertIngredients',
 }
