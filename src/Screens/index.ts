@@ -11,7 +11,7 @@ export enum RootScreens {
   NOTIFY = "Notify",
   FAVOURITE ='Favourite',
   CAMERA ='Camera',
-  USERPROFILE = 'UserProfile',
+  USERPROFILE = 'Profile',
   HOME = 'Home',
   OCAMERA ='OCamera',
   DETAIL ='Detail',

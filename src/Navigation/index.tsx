@@ -19,6 +19,7 @@ import { RegisterContainer } from "@/Screens/Register";
 import { IoTDashboardContainer } from "@/Screens/IoTDashboard"
 import { useSelector } from "react-redux";
 import { RecipeDetailScreenContainer } from "@/Screens/RecipeDetailv2";
+import { FavouriteContainer } from "@/Screens/Favorite/FavouriteContainer";
 
 
 export type RootStackParamList = {
@@ -38,6 +39,7 @@ export type RootStackParamList = {
   [RootScreens.LOGIN]: undefined;
   [RootScreens.REGISTER]: undefined;
   [RootScreens.IOTDASHBOARD]: undefined;
+  [RootScreens.FAVOURITE]: undefined;
   [RootScreens.DETAILv2]: { recipeId: number };
 };
 
@@ -111,6 +113,11 @@ const ApplicationNavigator = () => {
           <RootStack.Screen
               name={RootScreens.IOTDASHBOARD}
               component={IoTDashboardContainer}
+              options={{}}
+          />
+          <RootStack.Screen
+              name={RootScreens.FAVOURITE}
+              component={FavouriteContainer}
               options={{}}
           />
           <RootStack.Screen 

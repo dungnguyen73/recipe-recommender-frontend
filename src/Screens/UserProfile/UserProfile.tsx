@@ -15,6 +15,7 @@ import { RootScreens } from '@/Screens';
 import { logout } from "@/Store/reducers";
 import { useDispatch } from 'react-redux';
 import { useSelector } from "react-redux";
+import NotRegister from "../Register/NotRegister";
 
 
 export const UserProfile = () => {
@@ -108,18 +109,7 @@ if( userData !== null)
   )
   else{
     return(
-      <SafeAreaView style={styles.container}>
-        <Text style={{fontSize:20, fontWeight:'600', marginVertical: 10}}>Đăng nhập hoặc đăng ký</Text>
-        <Text>để có thể cập nhật nhiều tính năng hơn</Text>
-        <View style={{flexDirection:'row', paddingHorizontal:20}}>
-          <Pressable style={styles.button} onPress={()=>{navigation.navigate(RootScreens.LOGIN as never)}}>
-            <Text style={{color: '#fff',fontWeight:'600',}}>Đăng nhập</Text>
-          </Pressable>
-          <Pressable style={styles.button} onPress={()=>{navigation.navigate(RootScreens.REGISTER as never)}}>
-            <Text style={{color: '#fff',fontWeight:'600',}}>Đăng ký</Text>
-          </Pressable>
-        </View>
-      </SafeAreaView>
+      <NotRegister />
     )
   }
 };

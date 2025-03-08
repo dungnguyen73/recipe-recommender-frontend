@@ -9,6 +9,7 @@ import Poppins_SemiBold from "assets/Fonts/Poppins/Poppins-SemiBold.ttf";
 import Poppins_Regular from "assets/Fonts/Poppins/Poppins-Regular.ttf";
 import Poppins_Bold from "assets/Fonts/Poppins/Poppins-Bold.ttf";
 import { Spinner } from 'native-base';
+import { i18n,LocalizationKey } from '@/Localization';
 
 export const Onboarding_2 = ({buttonClick, navigation}: Item_props) => {
     const [fontsLoaded] = useFonts({
@@ -26,14 +27,13 @@ export const Onboarding_2 = ({buttonClick, navigation}: Item_props) => {
       <View style={styles.container_view}>
         <ImageBackground source={background} resizeMode='cover' style={styles.background_image}>
             <SafeAreaView style={styles.upper_background_view}>
-                <Text style={styles.title_text}>Đề xuất đa dạng</Text>
-                <Text style={styles.body_text}>Nhanh chóng - dinh dưỡng - tiện lợi</Text>
-                <Text style={styles.body_text}>Bạn cần gì, RecipeLens đều có hết</Text>
+                <Text style={styles.title_text}>{i18n.t(LocalizationKey.ON2_TEXT1)}</Text>
+                <Text style={styles.body_text}>{i18n.t(LocalizationKey.ON2_TEXT2)}</Text>
             </SafeAreaView>
             <SafeAreaView style={styles.lower_background_view}>
                 <View style={styles.text_view}>
-                    <Text onPress={() => {navigation()}} style={styles.skip_text}>Skip</Text>
-                    <Text onPress={() => {buttonClick()}} style={styles.next_text}>Tiếp theo</Text>
+                    <Text onPress={() => {navigation()}} style={styles.skip_text}>{i18n.t(LocalizationKey.SKIP)}</Text>
+                    <Text onPress={() => {buttonClick()}} style={styles.next_text}>{i18n.t(LocalizationKey.CONTINUE)}</Text>
                 </View>
                 <View style={styles.paginator_view}>
                     <Paginator PageOrder={PageOrder}></Paginator>
@@ -67,6 +67,7 @@ const styles = StyleSheet.create({
         color: "#FFF",
     },
     body_text: {
+        textAlign:'center',
         alignContent: "center",
         fontFamily: "Poppins-Regular",
         fontSize: 16,

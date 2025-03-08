@@ -19,6 +19,7 @@ import { useDispatch } from "react-redux";
 import { CategoryCard } from "@/Components";
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
+
 type HomeScreenNavigationProp = NavigationProp<RootStackParamList>;
 
 export const SearchBar = () => {

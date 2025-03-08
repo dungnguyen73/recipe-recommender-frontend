@@ -21,7 +21,7 @@ const widthCard = Dimensions.get('screen').width / 2 - Dimensions.get('screen').
 const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }) => {
     const { userData } = useSelector((state: any) => state.auth);
     link = link ? checkImageLink(link) : 'default_link';
-    const [color, setColor] = useState('white');
+    const [color, setColor] = useState('#D6D9DD');
     const dispatch = useDispatch();
     const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
     const [removeFavoriteRecipe] = useRemoveFavoriteRecipeMutation();
@@ -34,9 +34,9 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
     }
     useEffect(() => {
         if (userData?.user?.favorite.includes(recipeId)) {
-            setColor('red');
+            setColor('#FF3B30');
         } else {
-            setColor('white');
+            setColor('#D6D9DD');
         }
     }, [userData, recipeId]);
     return (
@@ -69,7 +69,7 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
                         style={styles.cardImage}
                     >
                         <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
-                            <IconButton names="heart" onPress={() => {
+                            <IconButton names="heart" widthButton={35} widthIcon={18} colorRadient={['#fff','#fff']} onPress={() => {
                                 if (userData.user.favorite.includes(recipeId)) {
                                     removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [recipeId as never] });
                                     const updatedUserData = {
@@ -79,9 +79,9 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
                                             favorite: userData.user.favorite.filter((id: number) => id !== recipeId),
                                         },
                                     };
-                                    setColor('white');
+                                    setColor('#D6D9DD');
                                     dispatch(setUserData(updatedUserData));
-                                    showToast('error', 'Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
+                                    showToast('error', 'Success', 'Recipe removed from your favorites');
                                     return;
                                 }
                                 addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [recipeId as never] });
@@ -92,9 +92,9 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
                                         favorite: [...userData.user.favorite, recipeId],
                                     },
                                 };
-                                setColor('red');
+                                setColor('#FF3B30');
                                 dispatch(setUserData(updatedUserData));
-                                showToast('success', 'Success', 'Thành công - món ăn thêm vào danh mục yêu thích');
+                                showToast('success', 'Success', 'Recipe added to the favorites list');
                             }} color={color}/>
                         </View>
                         <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
@@ -114,7 +114,7 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
 
 const styles = StyleSheet.create({
     container: {
-        margin: 2
+        margin: 5
     },
     cardImage: {
         height: 200,

@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
         width: 60,
         height: 60,
         backgroundColor: 'transparent',
-        borderRadius: 30,
+        borderRadius: 32,
         borderColor: '#fff',
         borderWidth: 1,
         justifyContent: 'center',

@@ -9,6 +9,7 @@ import { FontAwesome } from '@expo/vector-icons';
 import { useSelector } from "react-redux";
 import { useNavigation } from '@react-navigation/native';
 import { RootScreens } from '@/Screens';
+import NotRegister from "../Register/NotRegister";
 
 export interface INotifyProps {
   data: Recipe | void;
@@ -101,18 +102,7 @@ export const Notify = (props: INotifyProps) => {
     );
   } else {
     return(
-      <SafeAreaView style={styles.UContainer}>
-        <Text style={{fontSize:20, fontWeight:'600', marginVertical: 10}}>Đăng nhập hoặc đăng ký</Text>
-        <Text>để có thể sử dụng tính năng xem thông báo</Text>
-        <View style={{flexDirection:'row', paddingHorizontal:20}}>
-          <Pressable style={styles.button} onPress={()=>{navigation.navigate(RootScreens.LOGIN as never)}}>
-            <Text style={{color: '#fff',fontWeight:'600',}}>Đăng nhập</Text>
-          </Pressable>
-          <Pressable style={styles.button} onPress={()=>{navigation.navigate(RootScreens.REGISTER as never)}}>
-            <Text style={{color: '#fff',fontWeight:'600',}}>Đăng ký</Text>
-          </Pressable>
-        </View>
-      </SafeAreaView>
+      <NotRegister />
     )
   }
 };
