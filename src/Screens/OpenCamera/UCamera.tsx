@@ -6,8 +6,7 @@ import {
   Dimensions,
   Platform,
   Image,
-  Pressable,
-  ImageBackground,
+  FlatList,
 } from "react-native";
 import { Camera, FlashMode } from "expo-camera/legacy";
 import * as MediaLibrary from "expo-media-library";
@@ -16,7 +15,7 @@ import { RootScreens } from "@/Screens";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CameraIcon, IconButton } from "@/Components";
-import { Button, ScrollView } from "native-base";
+import { ScrollView } from "native-base";
 import * as ImagePicker from "expo-image-picker";
 import { CardRecipe } from "@/Components";
 import * as FileSystem from "expo-file-system";
@@ -34,6 +33,8 @@ import {
 } from "@/Services";
 import { Config } from "@/Config";
 import { ActivityIndicator } from "react-native-paper";
+import { useTypedSelector } from "@/Store";
+import { MaterialIcons } from "@expo/vector-icons";
 
 export interface IOCameraProps {
   data?: User;
@@ -53,6 +54,9 @@ export const UCamera = (props: IOCameraProps) => {
   const handlePress = () => {
     navigation.navigate(RootScreens.HOME as never);
   };
+
+  const ingredientList = useTypedSelector(state => state.home.ingredientId);
+  // console.log('Selected ingredients:', ingredientList);
 
   const [getRecipeInforById] = useLazyGetRecipeInformationQuery();
   const handleNavigateToRecipeDetail = (recipeId: number) => {
@@ -255,22 +259,67 @@ export const UCamera = (props: IOCameraProps) => {
               >
                 <IconButton names="photo" onPress={pickImage} />
                 <CameraIcon onPress={takePicture} />
-                <IconButton names="edit" onPress={() => {}} />
+                <IconButton names="edit" onPress={() => { }} />
               </View>
             </View>
           </React.Fragment>
         ) : (
           <SafeAreaView style={{ flex: 1 }}>
-            <Image
-              source={{ uri: capturedImage }}
-              style={styles.capturedImage}
-            />
-            <Button onPress={() => setCapturedImage(null)} variant="ghost">
-              Chụp lại
-            </Button>
+            <View style={{ flex: 4 }}>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  padding: 5,
+                  paddingHorizontal: 20,
+                }}
+              >
+                <IconButton names="times" colorRadient={["transparent", "transparent"]}
+                  color={"white"} onPress={() => setCapturedImage(null)} ></IconButton>
+
+                <IconButton
+                  names="home"
+                  colorRadient={["transparent", "transparent"]}
+
+                  color={"white"}
+                  onPress={handlePress}
+                ></IconButton>
+              </View>
+              <Image
+                source={{ uri: capturedImage }}
+                style={styles.capturedImage}
+              />
+              <View style={{ padding: 10, height: 200, justifyContent: "space-between" }}>
+                <Text style={{ color: '#fff', padding: 10, }}>Ingredients</Text>
+                <FlatList
+                  data={ingredientList}
+                  numColumns={3}
+                  keyExtractor={(item, index) => index.toString()}
+                  renderItem={({ item }) => (
+                    <View style={{ padding: 10,borderRadius:20, borderWidth:1,backgroundColor:"#fff", margin: 5, display:'flex', flexDirection:'row', justifyContent: "space-between",
+                      alignItems: 'center',}}>
+                      <Text style={{ color: '#000', }}>{item}</Text>
+                      <MaterialIcons name="check-circle" size={20} color="green" />
+                    </View>
+
+                  )}
+                />
+                <View style={{ flex: 1, justifyContent: "flex-end", alignItems: "center" }}>
+                  <View style={{
+                    flexDirection: 'row',
+                    justifyContent: 'center',
+                    gap: 20,
+                  }}>
+                    <IconButton names="edit" color={"white"} onPress={() => { navigation.navigate(RootScreens.INSERT_INGREDIENTS as never) }} />
+                    <IconButton names="search" color={"white"} />
+                  </View>
+                </View>
+              </View>
+
+            </View>
             <View
               style={{
-                flex: 1,
+                flex: 2,
                 backgroundColor: "#fff",
                 borderTopLeftRadius: 20,
                 borderTopRightRadius: 20,
