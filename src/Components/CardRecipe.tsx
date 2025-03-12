@@ -20,7 +20,6 @@ const widthCard = Dimensions.get('screen').width / 2 - Dimensions.get('screen').
 
 const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }) => {
     const { userData } = useSelector((state: any) => state.auth);
-    link = link ? checkImageLink(link) : 'default_link';
     const [color, setColor] = useState('#D6D9DD');
     const dispatch = useDispatch();
     const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();

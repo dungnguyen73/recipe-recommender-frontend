@@ -1,7 +1,7 @@
 
 import { i18n, LocalizationKey } from "@/Localization";
-import React, { useState, useEffect } from "react";
-import { Alert, View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, TouchableOpacity, } from "react-native";
+import React, { useState, useEffect, } from "react";
+import { Alert, View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, TouchableOpacity, useWindowDimensions, } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Icon, Box, } from "native-base";
 
@@ -19,20 +19,24 @@ import { useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation } from "@
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
 import Toast from 'react-native-toast-message';
-import { Recipe } from "@/Types";
-import {checkImageLink, convertTotalTime} from "@/Utils";
-
+import { RecommendRecipe } from "@/types";
+import { checkImageLink, convertTotalTime } from "@/Utils";
+import { TabView, SceneMap } from 'react-native-tab-view';
+import { OverViewRoute, IngredientsRoute, InstructionsRoute } from "./TabViewRecipe";
+import { TabBar } from 'react-native-tab-view';
 
 export interface IHomeDetails {
-  data: Recipe | undefined;
+  data: RecommendRecipe | undefined;
   isLoading: boolean;
   route: any
 }
+
 const widthImage = Dimensions.get('screen').width - 1;
 
 
 export const HomeDetails = (props: IHomeDetails) => {
   const { data, isLoading, route } = props;
+  console.log('res',data);
   const { userData } = useSelector((state: any) => state.auth);
   const dispatch = useDispatch();
   const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
@@ -47,12 +51,12 @@ export const HomeDetails = (props: IHomeDetails) => {
   const [color, setColor] = useState('white');
   if (userData) {
     useEffect(() => {
-      if (userData.user.favorite.includes(data?.RecipeId)) {
-          setColor('red');
+      if (userData.user.favorite.includes(data?.id)) {
+        setColor('red');
       } else {
-          setColor('white');
+        setColor('white');
       }
-    }, [userData, data?.RecipeId]);
+    }, [userData, data?.id]);
   }
   const navigation = useNavigation();
   const [modalVisible, setModalVisible] = useState(false);
@@ -62,116 +66,108 @@ export const HomeDetails = (props: IHomeDetails) => {
   const handlePress = () => {
     navigation.navigate(RootScreens.HOME as never);
   }
-  let imglink = "https://picsum.photos/700";
-  if (data !== undefined) {
-    imglink = data.Images
-    imglink = checkImageLink(imglink)
-  }
-  const ingredientQuantitiesList = (data !== undefined) ? data?.RecipeIngredientQuantities.toString().slice(3, -2).split('", "') : [];
-  const ingredientPartsList = (data !== undefined) ? data?.RecipeIngredientParts.toString().slice(3, -2).split('", "') : [];
-  const totaltime = (data !== undefined) ? convertTotalTime(data.TotalTime) : "Figure out yourself!";
-  
+  // render ScreenView
+  const [index, setIndex] = React.useState(0);
+  const layout = useWindowDimensions();
+  const renderScene = ({ route }: { route: { key: string } }) => {
+    switch (route.key) {
+      case "overview":
+        return <OverViewRoute data={data} isLoading={isLoading} route={route} />;
+      case "ingredients":
+        return <IngredientsRoute data={data} isLoading={isLoading} route={route} />;
+      case "instructions":
+        return <InstructionsRoute data={data} isLoading={isLoading} route={route} />;
+      default:
+        return null;
+    }
+  };
+  const renderTabBar = (props: any) => (
+    <TabBar
+      {...props}
+      activeColor="#2CB753"
+      inactiveColor="#000"
+      indicatorStyle={{ backgroundColor: '#2CB753' }}
+      style={{ backgroundColor: 'transparent' }}
+    />
+  );
+
+  const routes = [
+    { key: 'overview', title: 'Overview' },
+    { key: 'ingredients', title: 'Ingredients' },
+    { key: 'instructions', title: 'Instructions' },
+  ];
   return (
     <SafeAreaView style={styles.container}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginVertical: 10 }}>
         <Pressable onPress={handlePress} >
           <FontAwesome name="arrow-left" size={24} />
         </Pressable>
-        <Text style={{ fontSize: 18, fontWeight: '600', }}>Món ăn chi tiết</Text>
+        <Text style={{ fontSize: 18, fontWeight: '600', }}>Details</Text>
         <Pressable onPress={() => setModalVisible(true)} >
           <SimpleLineIcons name="options-vertical" size={24} />
         </Pressable>
       </View>
-      { isLoading ?
+      {isLoading ?
         <Spinner style={{ flex: 1 }} />
-      : 
+        :
         <>
-          <ScrollView  style={styles.scrollview}>
+          <ScrollView style={styles.scrollview}>
             <ImageBackground
-              source={{ uri: imglink }}
+              source={{ uri: data?.image_url }}
               resizeMode="cover"
               style={styles.cardImage}
             >
-              <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
+              <View style={{ justifyContent: 'flex-end', flexDirection: 'row', margin: 5 }}>
                 {userData ?
                   <IconButton names="heart" onPress={() => {
-                    if (userData.user.favorite.includes(data?.RecipeId)) {
-                      removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId as never] });
+                    if (userData.user.favorite.includes(data?.id)) {
+                      removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.id as never] });
                       const updatedUserData = {
-                          ...userData,
-                          user: {
-                              ...userData.user,
-                              favorite: userData.user.favorite.filter((id: number) => id !== data?.RecipeId),
-                          },
+                        ...userData,
+                        user: {
+                          ...userData.user,
+                          favorite: userData.user.favorite.filter((id: number) => id !== data?.id),
+                        },
                       };
                       setColor('white');
                       dispatch(setUserData(updatedUserData));
                       showToast('error', 'Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
                       return;
                     }
-                    addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId as never] });
+                    addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.id as never] });
                     const updatedUserData = {
-                        ...userData,
-                        user: {
-                            ...userData.user,
-                            favorite: [...userData.user.favorite, data?.RecipeId],
-                        },
+                      ...userData,
+                      user: {
+                        ...userData.user,
+                        favorite: [...userData.user.favorite, data?.id],
+                      },
                     };
                     setColor('red');
                     dispatch(setUserData(updatedUserData));
                     showToast('success', 'Success', 'Thành công - món ăn thêm vào danh mục yêu thích');
-                  }} color={color}/>
-                : null}
+                  }} color={color} />
+                  : null}
               </View>
             </ImageBackground>
-            <Text style={{ fontSize: 24, marginHorizontal: 10, }}>{data?.Name}</Text>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10, marginVertical: 10 }}>
-              <Text>Author: {data?.AuthorName}</Text>
-              <Text>{"TotalTime: " + totaltime}</Text>
+            <Text style={{ fontSize: 24, margin: 10, }}>{data?.title}</Text>
+            <Text style={{ textAlign: 'center', marginVertical: 15 }}>{data?.categories}</Text>
+            <View style={{ width: widthImage + 1, height: 1000 }}>
+              <TabView
+                navigationState={{ index, routes }}
+                renderScene={renderScene}
+                onIndexChange={setIndex}
+                initialLayout={{ width: Dimensions.get('window').width }}
+                renderTabBar={renderTabBar}
+              />
             </View>
 
-            <Text style={{ marginHorizontal: 10, marginVertical: 10 }}>Description: {data?.Description}</Text>
-            <Text style={styles.ingredientsTitle}>Ingredients:</Text>
-            <View style={styles.ingredientsList}>
-              {ingredientPartsList.map((ingredient, index) => (
-                <View key={index} style={styles.ingredientItem}>
-                  <Text>
-                    {"- " + ingredient + (ingredientQuantitiesList[index] !== undefined ? (': ' + ingredientQuantitiesList[index]) : " ")}
-                    {index !== ingredientPartsList.length - 1 && '\n '}
-                  </Text>
-                </View>
-              ))}
-            </View>
             {/* <Text style={{ marginHorizontal: 10 }}>
               {ingredientPartsList}
               </Text> */}
-            
-            <Modal
-              isVisible={modalVisible}
-              // onModalHide={() => setModalVisible(false)}
-              onBackdropPress={toggleModal} // Close modal when clicking outside
-              backdropOpacity={0.5}
 
-            >
-              <View style={{
-                flex: 1,
-                justifyContent: "center",
-                alignItems: "center",
-                marginTop: 22
-              }}>
-                <View style={styles.modalContainer}>
-                  <Text>Home</Text>
-                  <Text>Camera</Text>
-                  <Text>Favourite</Text>
 
-                </View>
-              </View>
-            </Modal>
           </ScrollView>
-          <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
-            <Button title="Xem chi tiết" onPress={() => { navigation.navigate(RootScreens.DETAILALL as never); }} ></Button>
-          </View>
-          <Toast/>
+          <Toast />
         </>
       }
     </SafeAreaView>
@@ -227,7 +223,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2, // Adjust padding as needed
 
   },
-  scrollview:{
-    marginBottom: '15%'
+  scrollview: {
+
   }
 });

@@ -1,17 +1,18 @@
 export interface Recipe {
-  id: string,
-  AuthorName: string,
-  RecipeId: number,
-  RecipeCategory: string,
-  Images: string,
-  Name: string,
-  TotalTime: string,
-  Description: string,
-  RecipeIngredientQuantities: string,
-  RecipeInstructions: string,
-  RecipeIngredientParts: string
+  id: string;
+  RecipeId:number,
+  title: string;
+  image_url: string;
+  cook_times: string;
+  ingredients: string;
+  instruction: string;
+  yield: number;
+  serving_size: number;
+  recipe_key: string;
+  categories: string;
+  nutrition: string;
+  final_score: number;
 }
-
 
 interface ImageInfo {
   height: number;
@@ -84,3 +85,27 @@ export interface IngredientsList {
   name: string;
 }
 
+export interface RecommendRecipe {
+  id: string;
+  RecipeId:number,
+  title: string;
+  image_url: string;
+  cook_times: string;
+  ingredients: string;
+  instruction: string;
+  yield: number;
+  serving_size: number;
+  recipe_key: string;
+  categories: string;
+  nutrition: string;
+  final_score: number;
+}
+
+export interface RecipeRes{
+  total_elements: number;
+  data: RecommendRecipe[];
+}
+
+export interface Detect{
+
+}

@@ -10,7 +10,6 @@ import {
 } from "react-native";
 import { Camera, FlashMode } from "expo-camera/legacy";
 import * as MediaLibrary from "expo-media-library";
-
 import { RootScreens } from "@/Screens";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -19,23 +18,32 @@ import { ScrollView } from "native-base";
 import * as ImagePicker from "expo-image-picker";
 import { CardRecipe } from "@/Components";
 import * as FileSystem from "expo-file-system";
-
+import { useDispatch } from "react-redux";
 import {
   IngredientDetectionRes,
+  RecommendRecipe,
   RecipeByIngredientResponse,
+  RecipeRes,
   User,
 } from "@/Types";
+import { setRecipe } from "@/Store/reducers";
+import { RootStackParamList } from "@/Navigation";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+
 
 import {
+  useDetectImageMutation,
   useDetectIngredientsMutation,
   useLazyGetRecipeInformationQuery,
   useLazySearchRecipesByIngredientsQuery,
+  useRecommenderRecipeMutation,
 } from "@/Services";
 import { Config } from "@/Config";
 import { ActivityIndicator } from "react-native-paper";
 import { useTypedSelector } from "@/Store";
 import { MaterialIcons } from "@expo/vector-icons";
 
+type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 export interface IOCameraProps {
   data?: User;
   isLoading: boolean;
@@ -50,21 +58,36 @@ interface distances {
 }
 
 export const UCamera = (props: IOCameraProps) => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NavigationProp>();
+  const dispatch = useDispatch();
   const handlePress = () => {
     navigation.navigate(RootScreens.HOME as never);
   };
 
+  // RS
+  const [recipeRes, setRecipeRes] = useState<RecommendRecipe[] | null>(null);
+  const [recommenderRecipe] = useRecommenderRecipeMutation();
+
+  const handlePostRecipe = async () => {
+    console.log("Button pressed");
+    const recipeData = { query: "Chicken" };
+    try {
+      const promise = recommenderRecipe(recipeData);
+      console.log("Mutation called, promise:", promise);
+      const response: RecipeRes = await promise.unwrap();
+      // console.log("Response:", response);
+      setRecipeRes(response.data);
+    } catch (err) {
+      console.error("Error posting recipe:", err);
+    }
+  };
+
+
+  // console.log("NewR", recipeRes)
+
   const ingredientList = useTypedSelector(state => state.home.ingredientId);
   // console.log('Selected ingredients:', ingredientList);
 
-  const [getRecipeInforById] = useLazyGetRecipeInformationQuery();
-  const handleNavigateToRecipeDetail = (recipeId: number) => {
-    navigation.navigate(
-      RootScreens.DETAILv2 as never,
-      { recipeId: recipeId } as never
-    );
-  };
 
   const [hasCameraPermission, setHasCameraPermission] =
     useState<boolean>(false);
@@ -78,10 +101,12 @@ export const UCamera = (props: IOCameraProps) => {
   const [ratio, setRatio] = useState("4:3");
   const [isRatioSet, setIsRatioSet] = useState<boolean>(false);
 
-  const [recipesData, setRecipesData] = useState<RecipeByIngredientResponse[]>(
+  const [recipesData, setRecipesData] = useState<RecommendRecipe[]>(
     []
   );
-  const [detecIngredient] = useDetectIngredientsMutation();
+  // console.log('aa',recipesData)
+
+  const [detecIngredient] = useDetectImageMutation();
   const [getRecipesByIngredient, { isLoading: isLoadingRecipes }] =
     useLazySearchRecipesByIngredientsQuery();
 
@@ -130,11 +155,11 @@ export const UCamera = (props: IOCameraProps) => {
 
   const handleSubmittedImageUri = async (data: string) => {
     try {
-      const base64Image = await FileSystem.readAsStringAsync(data, {
+      const base64Image: string = await FileSystem.readAsStringAsync(data, {
         encoding: FileSystem.EncodingType.Base64,
       });
-
-      detecIngredient(base64Image)
+      console.log('base64: ',base64Image)
+      detecIngredient({ image:base64Image})
         .unwrap()
         .then((res) => {
           console.log("Ingredient detection successful", res);
@@ -296,8 +321,10 @@ export const UCamera = (props: IOCameraProps) => {
                   numColumns={3}
                   keyExtractor={(item, index) => index.toString()}
                   renderItem={({ item }) => (
-                    <View style={{ padding: 10,borderRadius:20, borderWidth:1,backgroundColor:"#fff", margin: 5, display:'flex', flexDirection:'row', justifyContent: "space-between",
-                      alignItems: 'center',}}>
+                    <View style={{
+                      padding: 10, borderRadius: 20, borderWidth: 1, backgroundColor: "#fff", margin: 5, display: 'flex', flexDirection: 'row', justifyContent: "space-between",
+                      alignItems: 'center',
+                    }}>
                       <Text style={{ color: '#000', }}>{item}</Text>
                       <MaterialIcons name="check-circle" size={20} color="green" />
                     </View>
@@ -311,7 +338,7 @@ export const UCamera = (props: IOCameraProps) => {
                     gap: 20,
                   }}>
                     <IconButton names="edit" color={"white"} onPress={() => { navigation.navigate(RootScreens.INSERT_INGREDIENTS as never) }} />
-                    <IconButton names="search" color={"white"} />
+                    <IconButton names="search" color={"white"} onPress={handlePostRecipe} />
                   </View>
                 </View>
               </View>
@@ -326,14 +353,15 @@ export const UCamera = (props: IOCameraProps) => {
               }}
             >
               <Text style={{ margin: 20 }}>Top result</Text>
-              <ScrollView horizontal={true}>
-                {recipesData ? (
-                  recipesData?.map((recipe: RecipeByIngredientResponse) => (
+              <ScrollView horizontal={true} keyboardShouldPersistTaps="always">
+                {recipeRes ? (
+                  recipeRes?.map((recipe: RecommendRecipe) => (
                     <CardRecipe
-                      key={recipe.id}
-                      link={recipe.image}
+                      key={recipe.RecipeId}
+                      link={recipe.image_url}
                       onPress={() => {
-                        handleNavigateToRecipeDetail(recipe.id);
+                        dispatch(setRecipe({ recipeId:  recipe.RecipeId}));
+                        navigation.navigate(RootScreens.DETAIL,{authorId: recipe.RecipeId})
                       }}
                       name={recipe.title}
                     />

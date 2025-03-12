@@ -23,7 +23,7 @@ import { CardRecipe } from "@/Components";
 import { useDispatch } from "react-redux";
 import { CategoryCard } from "@/Components";
 import Toast from "react-native-toast-message";
-import { Recipe } from "@/types";
+import { RecommendRecipe } from "@/types";
 import NavIcon from "@/Components/NavIcon";
 import { MaterialIcons, MaterialCommunityIcons } from "@expo/vector-icons";
 import AntDesign from '@expo/vector-icons/AntDesign';
@@ -33,7 +33,7 @@ import { useFonts } from "expo-font";
 
 const { width } = Dimensions.get("window");
 export interface IHomeProps {
-    data: Recipe | any;
+    data: RecommendRecipe | any;
     isLoading: boolean;
     dataCategories: {
         id: string;
@@ -181,18 +181,19 @@ export const Home = (props: IHomeProps) => {
                                         showsHorizontalScrollIndicator={false}
                                         removeClippedSubviews={false}
                                         data={data ? data.slice(0, 6) : []}
-                                        keyExtractor={(item) => item.RecipeId.toString()}
+                                        keyExtractor={(item) => item.RecipeId}
                                         renderItem={({ item }) => (
                                             <CardRecipe
                                                 onPress={() => {
-                                                    dispatch(setRecipe({ recipeId: item?.RecipeId }));
+                                                    const x = dispatch(setRecipe({ recipeId: item?.RecipeId }));
+                                                    console.log('detail',x)
                                                     navigation.navigate(RootScreens.DETAIL, {
                                                         authorId: item?.RecipeId,
                                                     });
                                                 }}
                                                 recipeId={item.RecipeId}
-                                                name={item.Name}
-                                                link={item.Images}
+                                                name={item.title}
+                                                link={item.image_url}
                                             />
                                         )}
                                         ListFooterComponent={

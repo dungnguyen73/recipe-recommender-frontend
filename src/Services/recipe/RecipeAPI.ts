@@ -8,7 +8,7 @@ import { API } from "../base";
         query: () => `recipes`,
       }),
       getRecipeId: build.query<Recipe, string>({
-        query: (id) => `recipes/${id}`,
+        query: (id) => `recipes/recipeID/${id}`,
       }),
       searchByCategory: build.query<Recipe, string>({
         query: (name) => `recipes/?text=${name}`,

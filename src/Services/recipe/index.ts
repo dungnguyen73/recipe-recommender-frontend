@@ -1,3 +1,5 @@
 export * from './RecipeAPI'
 export * from './SpoonacularService'
 export * from './IngredientDetectionAPI'
+export * from './recommender'
+export * from './detect'

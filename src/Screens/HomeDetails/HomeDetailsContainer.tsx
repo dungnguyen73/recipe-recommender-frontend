@@ -3,6 +3,8 @@ import React, { useEffect } from "react";
 import { useLazyGetRecipeIdQuery,  } from "@/Services";
 import { useRoute } from "@react-navigation/native";
 import { useTypedSelector } from "@/Store";
+import { Recipe } from "@/types";
+import { TemplateDetailRecipe } from "./TemplateRecommend";
 
 export const HomeDetailContainer = () => {
   const recipeId = useTypedSelector(state => {
@@ -15,5 +17,6 @@ export const HomeDetailContainer = () => {
   }, [fetchOne,recipeId]);
   const route = useRoute();
 
-  return <HomeDetails data={data} isLoading={isLoading} route={route}/>;
+  // return <HomeDetails data={data} isLoading={isLoading} route={route}/>;
+  return <TemplateDetailRecipe<Recipe> data={data} isLoading={isLoading} route={route}/>
 };
