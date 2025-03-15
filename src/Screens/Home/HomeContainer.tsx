@@ -17,7 +17,7 @@ export const HomeContainer = () => {
     useLazyGetRecipeQuery();
 
   useEffect(() => {
-    fetchOne();
+    fetchOne({});
   }, [fetchOne]);
 
 

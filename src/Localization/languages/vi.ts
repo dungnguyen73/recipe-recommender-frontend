@@ -20,7 +20,7 @@ export const vi = {
   [LocalizationKey.STARTAPP] : 'Bắt đầu với RecipeLens',
   [LocalizationKey.CATEGORY] : 'Danh mục món ăn',
   [LocalizationKey.DISCOVERY] : 'Khám phá món ăn',
-  [LocalizationKey.RECOMEND] : 'Bạn có thể thích',
+  [LocalizationKey.RECOMMEND] : 'Bạn có thể thích',
   [LocalizationKey.LANDING_TITLE] : 'Khám phá RecipeLens',
   [LocalizationKey.LANDING_CONTENT] : 'Có ngay món ăn ngay tầm tay',
   [LocalizationKey.SIGN_IN] : 'Đăng nhập',

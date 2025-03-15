@@ -6,7 +6,7 @@ import {
   getRandomRecipesOptions,
   RecipeByIngredientResponse,
   RecipeSearchByIngredientsOptions,
-} from "@/types";
+} from "@/Types";
 
 
 export const spoonacularApi = createApi({

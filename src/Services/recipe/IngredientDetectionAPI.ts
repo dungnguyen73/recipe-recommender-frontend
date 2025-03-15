@@ -1,9 +1,9 @@
 import { Config } from "@/Config";
-import { IngredientDetectionRes } from "@/types";
+import { IngredientDetectionRes } from "@/Types";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-export const ingredientdetectionAPI = createApi({
-  reducerPath: "ingredientdetectionAPI",
+export const ingredientDetectionAPI = createApi({
+  reducerPath: "ingredientDetectionAPI",
   baseQuery: fetchBaseQuery({
     baseUrl: Config.OD_URL,
     prepareHeaders: (headers) => {
@@ -26,4 +26,4 @@ export const ingredientdetectionAPI = createApi({
   }),
 });
 
-export const { useDetectIngredientsMutation } = ingredientdetectionAPI;
+export const { useDetectIngredientsMutation } = ingredientDetectionAPI;

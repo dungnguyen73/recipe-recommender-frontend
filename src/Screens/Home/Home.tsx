@@ -23,7 +23,7 @@ import { CardRecipe } from "@/Components";
 import { useDispatch } from "react-redux";
 import { CategoryCard } from "@/Components";
 import Toast from "react-native-toast-message";
-import { RecommendRecipe } from "@/types";
+import { RecommendRecipe } from "@/Types";
 import NavIcon from "@/Components/NavIcon";
 import { MaterialIcons, MaterialCommunityIcons } from "@expo/vector-icons";
 import AntDesign from '@expo/vector-icons/AntDesign';
@@ -157,7 +157,7 @@ export const Home = (props: IHomeProps) => {
                         <View style={styles.recommendedContainer}>
                             <Box style={styles.catalogContainer}>
                                 <Text style={{ marginRight: "55%", fontSize: 20, fontWeight: "bold" }}>
-                                    {i18n.t(LocalizationKey.RECOMEND)}
+                                    {i18n.t(LocalizationKey.RECOMMEND)}
                                 </Text>
                                 <Pressable
                                     onPress={() => {
@@ -186,7 +186,7 @@ export const Home = (props: IHomeProps) => {
                                             <CardRecipe
                                                 onPress={() => {
                                                     const x = dispatch(setRecipe({ recipeId: item?.RecipeId }));
-                                                    console.log('detail',x)
+                                                    // console.log('detail',x)
                                                     navigation.navigate(RootScreens.DETAIL, {
                                                         authorId: item?.RecipeId,
                                                     });

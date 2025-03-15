@@ -1,8 +1,12 @@
 import { Recipe } from "@/Types/RecipeTypes";
 import { API } from "../base";
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { Config } from "@/Config";
 
   
-  const fetchRecipeById = API.injectEndpoints({
+export const fetchRecipeById = createApi({
+    reducerPath: 'recipeApi',
+    baseQuery: fetchBaseQuery({ baseUrl: Config.API_URL }),
     endpoints: (build) => ({
       getRecipe: build.query<Recipe, any>({
         query: () => `recipes`,
@@ -17,7 +21,7 @@ import { API } from "../base";
         query: (name) => `recipes/?text=${name}`,
       }),
     }),
-    overrideExisting: true,
+    // overrideExisting: true,
   });
   
   
