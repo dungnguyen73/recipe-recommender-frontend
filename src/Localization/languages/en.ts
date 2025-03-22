@@ -20,7 +20,7 @@ export const en = {
   [LocalizationKey.STARTAPP] : 'Get stated',
   [LocalizationKey.CATEGORY] : 'Categories',
   [LocalizationKey.DISCOVERY] : 'Discovery',
-  [LocalizationKey.RECOMEND] : 'You may like',
+  [LocalizationKey.RECOMMEND] : 'You may like',
   [LocalizationKey.LANDING_TITLE] : 'Explore RecipeLens',
   [LocalizationKey.LANDING_CONTENT] : 'Delicious recipes at your fingertips!',
   [LocalizationKey.SIGN_IN] : 'Sign In',

@@ -1,18 +1,25 @@
 import { Config } from "@/Config";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import {  RecipeRes } from "@/types";
+import {  RecipeRes } from "@/Types";
 export const rSAPI = createApi({
-    reducerPath: 'rsAPI',
+    reducerPath: 'rSAPI',
     baseQuery: fetchBaseQuery({ baseUrl: Config.NEW_API_URL }),
     endpoints: (build) => ({
-      recommenderRecipe: build.mutation<RecipeRes, { query: string }>({
-        query: (recipeData) => ({
+      recommenderRecipe: build.mutation<any, any>({
+        query: (body ) => ({
           url: '/recommender/recommend-hybrid',
           method: 'POST',
-          body: recipeData,
-        }),
+          body,
+        })
       }),
+      getHealthCheck: build.query<any, any>({
+        query: () => ({
+          url: '/recommender/health',
+          method: 'GET',
+        })
     }),
-  });
 
-export const { useRecommenderRecipeMutation } = rSAPI;
+  }),
+});
+
+export const { useRecommenderRecipeMutation , useGetHealthCheckQuery } = rSAPI;

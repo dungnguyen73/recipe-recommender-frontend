@@ -18,7 +18,7 @@ export enum LocalizationKey {
   STARTAPP = 'start app',
   CATEGORY = 'category',
   DISCOVERY = 'discovery',
-  RECOMEND = 'recomend',
+  RECOMMEND = 'recommend',
   LANDING_TITLE = 'landing title',
   LANDING_CONTENT = 'landing content',
   SIGN_IN = 'Sign in',

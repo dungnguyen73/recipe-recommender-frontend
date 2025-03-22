@@ -1,7 +1,6 @@
 export const Config = {
-
   //back-end URL
-    API_URL: process.env.API_URL,
+  API_URL: process.env.API_URL,
     
   // For ingredient detection
     OD_URL: process.env.OD_URL ,

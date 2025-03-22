@@ -29,6 +29,7 @@ import {
 import { setRecipe } from "@/Store/reducers";
 import { RootStackParamList } from "@/Navigation";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { setIngredients } from "@/Store/reducers";
 
 
 import {
@@ -57,25 +58,96 @@ interface distances {
   [key: string]: number;
 }
 
-export const UCamera = (props: IOCameraProps) => {
+/**
+ * UCamera component is responsible for capturing images using the device's camera,
+ * picking images from the gallery, and detecting ingredients from the captured or selected images.
+ * It also handles navigation and dispatching actions to the Redux store.
+ *
+ * @param {IOCameraProps} props - The properties passed to the UCamera component.
+ *
+ * @returns {JSX.Element} The rendered component.
+ *
+ * @component
+ *
+ * @example
+ * <UCamera />
+ *
+ * @remarks
+ * This component uses various hooks and libraries such as `useNavigation`, `useDispatch`, `useTypedSelector`,
+ * `useState`, `useEffect`, `Camera`, `ImagePicker`, `MediaLibrary`, and custom hooks for API calls.
+ *
+ * The component handles the following functionalities:
+ * - Requesting camera permissions.
+ * - Capturing images using the device's camera.
+ * - Picking images from the device's gallery.
+ * - Detecting ingredients from the captured or selected images.
+ * - Navigating to different screens.
+ * - Dispatching actions to the Redux store.
+ * - Displaying the detected ingredients and recommended recipes.
+ *
+ * The component maintains various states such as camera permissions, camera instance, captured image URI,
+ * flash mode, image padding, camera ratio, ingredient list, and recommended recipes.
+ *
+ * The component also includes several helper functions:
+ * - `handlePress`: Navigates to the home screen.
+ * - `handlePostRecipe`: Posts the detected ingredients to get recommended recipes.
+ * - `prepareRatio`: Prepares the camera ratio for Android devices.
+ * - `setCameraReady`: Sets the camera ready state.
+ * - `takePicture`: Captures an image using the camera.
+ * - `saveImage`: Saves the captured image to the device's library.
+ * - `pickImage`: Picks an image from the device's gallery.
+ * - `handleSubmittedImageUri`: Processes the captured or selected image URI.
+ * - `handleIngredientDetectionRes`: Handles the response from the ingredient detection API.
+ *
+ * The component conditionally renders the camera view or the captured image view based on the state.
+ */
+/**
+ * UCamera component handles the camera functionality within the application.
+ * It allows users to take pictures, pick images from the gallery, and detect ingredients from the captured images.
+ * The detected ingredients are then used to recommend recipes.
+ *
+ * @param {IOCameraProps} props - The properties passed to the UCamera component.
+ *
+ * @returns {JSX.Element} The rendered component.
+ *
+ * @component
+ * @example
+ * return (
+ *   <UCamera />
+ * )
+ *
+ * @remarks
+ * - The component requests camera permissions on mount.
+ * - It handles the camera ratio for Android devices to match the screen ratio.
+ * - Users can toggle the flash mode, take pictures, and pick images from the gallery.
+ * - Captured images are processed to detect ingredients and recommend recipes.
+ * - The detected ingredients and recommended recipes are displayed to the user.
+ *
+ * @function
+ * @name UCamera
+ */
+
+
+const UCamera = (props: IOCameraProps) => {
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useDispatch();
   const handlePress = () => {
     navigation.navigate(RootScreens.HOME as never);
   };
 
-  // RS
+
   const [recipeRes, setRecipeRes] = useState<RecommendRecipe[] | null>(null);
   const [recommenderRecipe] = useRecommenderRecipeMutation();
 
   const handlePostRecipe = async () => {
-    console.log("Button pressed");
-    const recipeData = { query: "Chicken" };
+
+    const recipeData = { query: ingredientList.join(",") };
+
     try {
       const promise = recommenderRecipe(recipeData);
-      console.log("Mutation called, promise:", promise);
+
       const response: RecipeRes = await promise.unwrap();
-      // console.log("Response:", response);
+
       setRecipeRes(response.data);
     } catch (err) {
       console.error("Error posting recipe:", err);
@@ -83,10 +155,7 @@ export const UCamera = (props: IOCameraProps) => {
   };
 
 
-  // console.log("NewR", recipeRes)
-
   const ingredientList = useTypedSelector(state => state.home.ingredientId);
-  // console.log('Selected ingredients:', ingredientList);
 
 
   const [hasCameraPermission, setHasCameraPermission] =
@@ -104,11 +173,8 @@ export const UCamera = (props: IOCameraProps) => {
   const [recipesData, setRecipesData] = useState<RecommendRecipe[]>(
     []
   );
-  // console.log('aa',recipesData)
 
-  const [detecIngredient] = useDetectImageMutation();
-  const [getRecipesByIngredient, { isLoading: isLoadingRecipes }] =
-    useLazySearchRecipesByIngredientsQuery();
+  const [detectIngredient , {isLoading: isDetecting}] = useDetectImageMutation();
 
   useEffect(() => {
     (async () => {
@@ -153,48 +219,14 @@ export const UCamera = (props: IOCameraProps) => {
     }
   };
 
-  const handleSubmittedImageUri = async (data: string) => {
-    try {
-      const base64Image: string = await FileSystem.readAsStringAsync(data, {
-        encoding: FileSystem.EncodingType.Base64,
-      });
-      console.log('base64: ',base64Image)
-      detecIngredient({ image:base64Image})
-        .unwrap()
-        .then((res) => {
-          console.log("Ingredient detection successful", res);
-          handleIngredientDetectionRes(res);
-        })
-        .catch((e) => console.error("Ingredient detection error:", e));
-    } catch (error) {
-      console.error("Error processing image URI:", error);
-    }
-  };
-
-  const handleIngredientDetectionRes = (data: IngredientDetectionRes) => {
-    const ingredients = [
-      ...(new Set(data?.predictions?.map((pred) => pred.class)) ?? []),
-    ].join(",");
-
-    getRecipesByIngredient({
-      ingredients: ingredients || "chicken,butter,bread",
-      number: 6,
-    })
-      .unwrap()
-      .then((res) => setRecipesData(res))
-      .catch((err) => console.error(err));
-  };
 
   const takePicture = async () => {
     if (camera) {
       try {
         const photo = await camera.takePictureAsync();
         setCapturedImage(photo.uri);
-
-        // Handle image submission
         handleSubmittedImageUri(photo.uri);
 
-        // Save to library
         await MediaLibrary.saveToLibraryAsync(photo.uri);
         alert("Picture saved!");
       } catch (error) {
@@ -228,6 +260,53 @@ export const UCamera = (props: IOCameraProps) => {
       handleSubmittedImageUri(result.assets[0].uri);
     }
   };
+
+  const handleSubmittedImageUri = async (data: string) => {
+    try {
+      const base64Image: string = await FileSystem.readAsStringAsync(data, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
+
+      detectIngredient({ image: base64Image })
+        .unwrap()
+        .then((res) => {
+          handleIngredientDetectionRes(res);
+        })
+        .catch((e) => {
+          handleIngredientDetectionRes();
+        });
+    } catch (error) {
+      console.error("Error processing image URI:", error);
+    }
+  };
+
+  const handleIngredientDetectionRes = async (data?: any) => {
+    if (data === undefined) {
+      recommenderRecipe({ query: "chicken" }).unwrap()
+        .then((res) => { 
+          setRecipeRes(res.data);
+         })
+        .catch((e) => console.error("Error posting recipe:", e));
+
+      return;
+    }
+
+   if(data.outputs[0].label_visualization) {
+     setCapturedImage(`data:image/png;base64,${data.outputs[0].label_visualization.value}` );
+   }
+
+    const recipeData = { query: (data && data?.ingredients && data?.ingredients.length > 0) ? data?.ingredients.join(",") : 'chicken' };
+    dispatch(setIngredients({ ingredientId: data.ingredients }))
+    recommenderRecipe(recipeData).unwrap()
+      .then((res) => {
+        setRecipeRes(res.data);
+      })
+      .catch((e) => console.error("Error posting recipe:", e));
+
+
+  };
+
+
 
   if (hasCameraPermission === null) {
     return (
@@ -360,8 +439,8 @@ export const UCamera = (props: IOCameraProps) => {
                       key={recipe.RecipeId}
                       link={recipe.image_url}
                       onPress={() => {
-                        dispatch(setRecipe({ recipeId:  recipe.RecipeId}));
-                        navigation.navigate(RootScreens.DETAIL,{authorId: recipe.RecipeId})
+                        dispatch(setRecipe({ recipeId: recipe.RecipeId }));
+                        navigation.navigate(RootScreens.DETAIL, { authorId: recipe.RecipeId })
                       }}
                       name={recipe.title}
                     />
@@ -385,6 +464,8 @@ export const UCamera = (props: IOCameraProps) => {
     );
   }
 };
+
+export default UCamera;
 
 const styles = StyleSheet.create({
   information: {

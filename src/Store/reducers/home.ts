@@ -34,9 +34,12 @@ const slice = createSlice({
         state.ingredientId.push(nameKey);
       }
     },
+    clearIngredients: (state) => {
+      state.ingredientId = [];
+    },
   },
 });
 
-export const { actionA, actionB, setRecipe, setSearchKey, setIngredients } = slice.actions;
+export const { actionA, actionB, setRecipe, setSearchKey, setIngredients, clearIngredients } = slice.actions;
 
 export const homeReducers = slice.reducer;

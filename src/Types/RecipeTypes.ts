@@ -31,10 +31,7 @@ interface Prediction {
 }
 
 export interface IngredientDetectionRes {
-  image: ImageInfo;
-  inference_id: string;
-  predictions: Prediction[];
-  time: number;
+  ingredients: string[];
 }
 
 

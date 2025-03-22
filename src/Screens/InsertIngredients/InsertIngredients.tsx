@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { View, Text, StyleSheet, Pressable, Image, Dimensions, TextInput, FlatList, TouchableOpacity } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { IngredientsList, User } from "@/types";
+import { IngredientsList, User } from "@/Types";
 import { IconButton } from "@/Components";
 import { RootScreens } from "@/Screens";
 import { useNavigation } from "@react-navigation/native";
