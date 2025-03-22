@@ -1,4 +1,4 @@
-import { UCamera } from "./UCamera";
+import { default as UCamera } from "./UCamera";
 import React, { useState, useEffect } from "react";
 import { useLazyGetRecipeQuery } from "@/Services";
 
