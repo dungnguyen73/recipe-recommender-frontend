@@ -4,7 +4,6 @@ import android.app.Application
 import android.content.res.Configuration
 import androidx.annotation.NonNull
 
-import com.facebook.react.modules.network.OkHttpClientProvider
 import com.facebook.react.PackageList
 import com.facebook.react.ReactApplication
 import com.facebook.react.ReactNativeHost
@@ -46,7 +45,6 @@ class MainApplication : Application(), ReactApplication {
   override fun onCreate() {
     super.onCreate()
     SoLoader.init(this, false)
-    OkHttpClientProvider.setOkHttpClientFactory(IgnoreSSLFactory())
     if (!BuildConfig.REACT_NATIVE_UNSTABLE_USE_RUNTIME_SCHEDULER_ALWAYS) {
       ReactFeatureFlags.unstable_useRuntimeSchedulerAlways = false
     }
