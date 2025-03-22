@@ -68,7 +68,7 @@ export const Home = (props: IHomeProps) => {
     }, []);
     // recipelens@gmail.com
     return (
-        <View style={styles.container}>
+        <SafeAreaView style={styles.container}>
             <FlatList
                 ListHeaderComponent={
                     <>
@@ -221,7 +221,7 @@ export const Home = (props: IHomeProps) => {
 
             />
             <Toast />
-        </View>
+        </SafeAreaView>
 
     );
 };

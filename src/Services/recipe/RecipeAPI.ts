@@ -9,16 +9,16 @@ export const fetchRecipeById = createApi({
     baseQuery: fetchBaseQuery({ baseUrl: Config.API_URL }),
     endpoints: (build) => ({
       getRecipe: build.query<Recipe, any>({
-        query: () => `recipes`,
+        query: () => `v2/recipes`,
       }),
       getRecipeId: build.query<Recipe, string>({
-        query: (id) => `recipes/recipeID/${id}`,
+        query: (id) => `v2/recipes/recipeID/${id}`,
       }),
       searchByCategory: build.query<Recipe, string>({
-        query: (name) => `recipes/?text=${name}`,
+        query: (name) => `v2/recipes/?text=${name}`,
       }),
       searchByKeywords: build.query<Recipe, string>({
-        query: (name) => `recipes/?text=${name}`,
+        query: (name) => `v2/recipes/?text=${name}`,
       }),
     }),
     // overrideExisting: true,
