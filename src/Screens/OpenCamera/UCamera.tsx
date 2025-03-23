@@ -30,7 +30,7 @@ import { setRecipe } from "@/Store/reducers";
 import { RootStackParamList } from "@/Navigation";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { setIngredients } from "@/Store/reducers";
-
+import { clearIngredients } from "@/Store/reducers/home";
 
 import {
   useDetectImageMutation,
@@ -132,23 +132,27 @@ const UCamera = (props: IOCameraProps) => {
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useDispatch();
   const handlePress = () => {
+    dispatch(clearIngredients());
     navigation.navigate(RootScreens.HOME as never);
   };
 
-
+  const [isDetectionComplete, setIsDetectionComplete] = useState(false);
+  const [isRecipeLoading, setIsRecipeLoading] = useState(false);
   const [recipeRes, setRecipeRes] = useState<RecommendRecipe[] | null>(null);
   const [recommenderRecipe] = useRecommenderRecipeMutation();
 
   const handlePostRecipe = async () => {
 
     const recipeData = { query: ingredientList.join(",") };
-
+    console.log(recipeData);
     try {
-      const promise = recommenderRecipe(recipeData);
-
-      const response: RecipeRes = await promise.unwrap();
-
-      setRecipeRes(response.data);
+      setIsRecipeLoading(true);
+      recommenderRecipe(recipeData).unwrap()
+        .then((res) => {
+          setRecipeRes(res.data);
+          setIsRecipeLoading(false);
+        })
+        .catch((e) => console.error("Error posting recipe:", e));
     } catch (err) {
       console.error("Error posting recipe:", err);
     }
@@ -156,7 +160,7 @@ const UCamera = (props: IOCameraProps) => {
 
 
   const ingredientList = useTypedSelector(state => state.home.ingredientId);
-
+  console.log(ingredientList);
 
   const [hasCameraPermission, setHasCameraPermission] =
     useState<boolean>(false);
@@ -267,46 +271,53 @@ const UCamera = (props: IOCameraProps) => {
         encoding: FileSystem.EncodingType.Base64,
       });
 
+      setIsDetectionComplete(false);
+
       detectIngredient({ image: base64Image })
         .unwrap()
         .then((res) => {
           handleIngredientDetectionRes(res);
+          setIsDetectionComplete(true);
         })
         .catch((e) => {
           handleIngredientDetectionRes();
+          setIsDetectionComplete(true);
         });
     } catch (error) {
       console.error("Error processing image URI:", error);
+      setIsDetectionComplete(true);
     }
   };
 
   const handleIngredientDetectionRes = async (data?: any) => {
-    if (data === undefined) {
-      recommenderRecipe({ query: "chicken" }).unwrap()
-        .then((res) => { 
-          setRecipeRes(res.data);
-         })
-        .catch((e) => console.error("Error posting recipe:", e));
-
+    if (data.ingredients.length === 0) {
+      setRecipeRes([]);
+      setIsRecipeLoading(false);
       return;
     }
 
-   if(data.outputs[0].label_visualization) {
-     setCapturedImage(`data:image/png;base64,${data.outputs[0].label_visualization.value}` );
-   }
+    for (const ingredient of data.ingredients) {
+      dispatch(setIngredients({ ingredientId: ingredient }));
+    }
+    
+    if(data.outputs[0].label_visualization) {
+      setCapturedImage(`data:image/png;base64,${data.outputs[0].label_visualization.value}` );
+    }
 
-    const recipeData = { query: (data && data?.ingredients && data?.ingredients.length > 0) ? data?.ingredients.join(",") : 'chicken' };
-    dispatch(setIngredients({ ingredientId: data.ingredients }))
+    const recipeData = { query: data.ingredients.join(",") };
+    setIsRecipeLoading(true);
     recommenderRecipe(recipeData).unwrap()
       .then((res) => {
         setRecipeRes(res.data);
+        setIsRecipeLoading(false);
       })
-      .catch((e) => console.error("Error posting recipe:", e));
+      .catch((e) => {
+        console.error("Error posting recipe:", e)
+        setIsRecipeLoading(false);
+      });
 
 
   };
-
-
 
   if (hasCameraPermission === null) {
     return (
@@ -379,7 +390,12 @@ const UCamera = (props: IOCameraProps) => {
                 }}
               >
                 <IconButton names="times" colorRadient={["transparent", "transparent"]}
-                  color={"white"} onPress={() => setCapturedImage(null)} ></IconButton>
+                  color={"white"} onPress={() => {
+                    dispatch(clearIngredients())
+                    setCapturedImage(null)
+                    setRecipeRes(null)
+                  }}>
+                </IconButton>
 
                 <IconButton
                   names="home"
@@ -395,31 +411,59 @@ const UCamera = (props: IOCameraProps) => {
               />
               <View style={{ padding: 10, height: 200, justifyContent: "space-between" }}>
                 <Text style={{ color: '#fff', padding: 10, }}>Ingredients</Text>
-                <FlatList
-                  data={ingredientList}
-                  numColumns={3}
-                  keyExtractor={(item, index) => index.toString()}
-                  renderItem={({ item }) => (
-                    <View style={{
-                      padding: 10, borderRadius: 20, borderWidth: 1, backgroundColor: "#fff", margin: 5, display: 'flex', flexDirection: 'row', justifyContent: "space-between",
-                      alignItems: 'center',
-                    }}>
-                      <Text style={{ color: '#000', }}>{item}</Text>
-                      <MaterialIcons name="check-circle" size={20} color="green" />
+                {
+                  !isDetectionComplete ? (
+                    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 10 }}>
+                      <ActivityIndicator size="small" color="#00ff00" />
+                      <Text style={{ color: '#fff', marginTop: 10, fontSize: 13 }}> Detection is in-progress, please wait...</Text>
                     </View>
-
-                  )}
-                />
-                <View style={{ flex: 1, justifyContent: "flex-end", alignItems: "center" }}>
-                  <View style={{
-                    flexDirection: 'row',
-                    justifyContent: 'center',
-                    gap: 20,
-                  }}>
-                    <IconButton names="edit" color={"white"} onPress={() => { navigation.navigate(RootScreens.INSERT_INGREDIENTS as never) }} />
-                    <IconButton names="search" color={"white"} onPress={handlePostRecipe} />
-                  </View>
-                </View>
+                  ) : ingredientList.length === 0 ? (
+                    <>
+                      <View style={{ flex: 1, justifyContent: "flex-end", alignItems: "center" }}>
+                        <Text style={{ flex: 1, justifyContent: "flex-end", color: '#fff', marginTop: 30 }}>No ingredients detected, please input</Text>
+                        <View style={{
+                          flexDirection: 'row',
+                          justifyContent: 'center',
+                          gap: 20,
+                        }}>
+                          <IconButton names="edit" color={"white"} onPress={() => { 
+                            navigation.navigate(RootScreens.INSERT_INGREDIENTS as never); 
+                          }} />
+                          <IconButton names="search" color={"white"} onPress={handlePostRecipe} />
+                        </View>
+                      </View>
+                    </>
+                  ) : (
+                    <>
+                      <FlatList
+                        data={ingredientList}
+                        numColumns={3}
+                        keyExtractor={(item, index) => index.toString()}
+                        renderItem={({ item }) => (
+                          <View style={{
+                            padding: 10, borderRadius: 20, borderWidth: 1, backgroundColor: "#fff", margin: 5, display: 'flex', flexDirection: 'row', justifyContent: "space-between",
+                            alignItems: 'center',
+                          }}>
+                            <Text style={{ color: '#000' }}>{item}</Text>
+                            <MaterialIcons name="check-circle" size={20} color="green" />
+                          </View>
+                        )}
+                      />
+                      <View style={{ flex: 1, justifyContent: "flex-end", alignItems: "center" }}>
+                        <View style={{
+                          flexDirection: 'row',
+                          justifyContent: 'center',
+                          gap: 20,
+                        }}>
+                          <IconButton names="edit" color={"white"} onPress={() => { 
+                            navigation.navigate(RootScreens.INSERT_INGREDIENTS as never); 
+                          }} />
+                          <IconButton names="search" color={"white"} onPress={handlePostRecipe} />
+                        </View>
+                      </View>
+                    </>
+                  )
+                }
               </View>
 
             </View>
@@ -433,7 +477,7 @@ const UCamera = (props: IOCameraProps) => {
             >
               <Text style={{ margin: 20 }}>Top result</Text>
               <ScrollView horizontal={true} keyboardShouldPersistTaps="always">
-                {recipeRes ? (
+                {!isRecipeLoading ? (
                   recipeRes?.map((recipe: RecommendRecipe) => (
                     <CardRecipe
                       key={recipe.RecipeId}
