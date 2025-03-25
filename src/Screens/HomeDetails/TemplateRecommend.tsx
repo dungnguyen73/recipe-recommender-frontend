@@ -19,9 +19,10 @@ import { TabView, SceneMap } from 'react-native-tab-view';
 import { OverViewRoute, IngredientsRoute, InstructionsRoute } from "./TabViewRecipe";
 import { TabBar } from 'react-native-tab-view';
 import { flexbox } from "native-base/lib/typescript/theme/styled-system";
+import { RecommendRecipe } from "@/types";
 
 export interface TemplateDetailRecipeProps<T> {
-    data: T | undefined;
+    data: RecommendRecipe | undefined;
     isLoading: boolean;
     route: any
 }
@@ -44,13 +45,13 @@ export const TemplateDetailRecipe = <T,>({ data, isLoading, route }: TemplateDet
     const [color, setColor] = useState('white');
     if (userData) {
         useEffect(() => {
-            if (userData.user.favorite.includes((data as any)?.id)) {
-                setColor('red');
-            } else {
-                setColor('white');
-            }
-        }, [userData, (data as any).id]);
-    }
+          if (userData.user.favorite.includes(data?.id)) {
+            setColor('red');
+          } else {
+            setColor('white');
+          }
+        }, [userData, data?.id]);
+      }
     const navigation = useNavigation();
     const [modalVisible, setModalVisible] = useState(false);
     const toggleModal = () => {
@@ -126,26 +127,26 @@ export const TemplateDetailRecipe = <T,>({ data, isLoading, route }: TemplateDet
                             <View style={{ justifyContent: 'flex-end', flexDirection: 'row', margin: 5 }}>
                                 {userData ?
                                     <IconButton names="heart" onPress={() => {
-                                        if (userData.user.favorite.includes((data as any)?.id)) {
-                                            removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [(data as any)?.id as never] });
+                                        if (userData.user.favorite.includes(data?.id)) {
+                                            removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.id as never] });
                                             const updatedUserData = {
-                                                ...userData,
-                                                user: {
-                                                    ...userData.user,
-                                                    favorite: userData.user.favorite.filter((id: number) => id !== (data as any)?.id),
-                                                },
+                                            ...userData,
+                                            user: {
+                                                ...userData.user,
+                                                favorite: userData.user.favorite.filter((id: number) => id !== data?.id),
+                                            },
                                             };
                                             setColor('white');
                                             dispatch(setUserData(updatedUserData));
                                             showToast('error', 'Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
                                             return;
                                         }
-                                        addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [(data as any)?.id as never] });
+                                        addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.id as never] });
                                         const updatedUserData = {
                                             ...userData,
                                             user: {
-                                                ...userData.user,
-                                                favorite: [...userData.user.favorite, (data as any)?.id],
+                                            ...userData.user,
+                                            favorite: [...userData.user.favorite, data?.id],
                                             },
                                         };
                                         setColor('red');

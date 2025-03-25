@@ -96,7 +96,7 @@ interface distances {
  * - `takePicture`: Captures an image using the camera.
  * - `saveImage`: Saves the captured image to the device's library.
  * - `pickImage`: Picks an image from the device's gallery.
- * - `handleSubmittedImageUri`: Processes the captured or selected image URI.
+ * - `handleSubmittedImage`: Processes the captured or selected image URI.
  * - `handleIngredientDetectionRes`: Handles the response from the ingredient detection API.
  *
  * The component conditionally renders the camera view or the captured image view based on the state.
@@ -227,9 +227,9 @@ const UCamera = (props: IOCameraProps) => {
   const takePicture = async () => {
     if (camera) {
       try {
-        const photo = await camera.takePictureAsync();
+        const photo = await camera.takePictureAsync({base64: true});
         setCapturedImage(photo.uri);
-        handleSubmittedImageUri(photo.uri);
+        handleSubmittedImage(photo.base64 ?? "");
 
         await MediaLibrary.saveToLibraryAsync(photo.uri);
         alert("Picture saved!");
@@ -257,23 +257,20 @@ const UCamera = (props: IOCameraProps) => {
       allowsEditing: true,
       aspect: [4, 3],
       quality: 1,
+      base64: true,
     });
 
     if (!result.canceled) {
       setCapturedImage(result.assets[0].uri);
-      handleSubmittedImageUri(result.assets[0].uri);
+      handleSubmittedImage(`data:image/jpeg;base64,${result.assets[0].base64}`);
     }
   };
 
-  const handleSubmittedImageUri = async (data: string) => {
+  const handleSubmittedImage = async (data: string) => {
     try {
-      const base64Image: string = await FileSystem.readAsStringAsync(data, {
-        encoding: FileSystem.EncodingType.Base64,
-      });
-
       setIsDetectionComplete(false);
 
-      detectIngredient({ image: base64Image })
+      detectIngredient({ image: data })
         .unwrap()
         .then((res) => {
           handleIngredientDetectionRes(res);
@@ -429,7 +426,7 @@ const UCamera = (props: IOCameraProps) => {
                           <IconButton names="edit" color={"white"} onPress={() => { 
                             navigation.navigate(RootScreens.INSERT_INGREDIENTS as never); 
                           }} />
-                          <IconButton names="search" color={"white"} onPress={handlePostRecipe} />
+                          <IconButton names="search" color={"gray"} />
                         </View>
                       </View>
                     </>
@@ -490,14 +487,9 @@ const UCamera = (props: IOCameraProps) => {
                     />
                   ))
                 ) : (
-                  <View
-                    style={{
-                      flex: 1,
-                      justifyContent: "center",
-                      alignItems: "center",
-                    }}
-                  >
+                  <View style={{ flex: 1, justifyContent: "center", alignItems: "center", padding: 10 }}>
                     <ActivityIndicator size="large" color="#0000ff" />
+                    <Text style={{ marginTop: 10 }}>Recommendation is in-progress, please wait...</Text>
                   </View>
                 )}
               </ScrollView>

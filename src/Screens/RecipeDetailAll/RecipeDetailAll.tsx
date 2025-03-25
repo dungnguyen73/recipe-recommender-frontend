@@ -136,7 +136,7 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
         }
       </View>
       </ImageBackground>
-      <Text style={{fontSize:24, marginHorizontal:10, justifyContent:'center'}}>{data?.Name}</Text>
+      <Text style={{fontSize:24, marginHorizontal:10, justifyContent:'center'}}>{data?.title}</Text>
       <View style={styles.buttonContainer}>
         <Animated.View 
           style={[styles.animatedButton, selectedButton === 'ingredient' && styles.activeButton, animatedStyle]}
