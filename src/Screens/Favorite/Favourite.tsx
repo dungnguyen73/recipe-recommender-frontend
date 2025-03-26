@@ -10,14 +10,14 @@ import { IconButton } from "@/Components";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
 import { useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
-
+import { RecommendRecipe } from "@/types";
 import { Recipe } from "@/types";
 import Toast from 'react-native-toast-message';
 import { checkImageLink, convertTotalTime } from "@/Utils";
 
 const dataCategory = ["All", "Breakfast", "Lunch", "Dinner", "Desserts", "Drink", "Others"]
 export interface IFavouriteProps {
-  data: Recipe[];
+  data: Recipe | any;
   isLoading: boolean;
 }
 
@@ -65,15 +65,20 @@ export const Favourite = (props: IFavouriteProps) => {
           }
         />
       </View>
-      {isLoading ?
+      {isLoading ? (
         <Spinner style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }} />
-        :
+      ) : !Array.isArray(data) || (data.length === 1 && data[0] === undefined) || data.length === 0 ? (
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 }}>
+          <Text style={{ fontSize: 16, color: '#676767', textAlign: 'center' }}>
+            You have no favorite recipes yet. Start adding your favorite dishes!
+          </Text>
+        </View>
+      ) : (
         <FlatList
-
-          data={data}
+          data={data.slice(1)}
           renderItem={({ item }) => {
-            const totaltime = convertTotalTime(item.TotalTime);
-            defaultImg = checkImageLink(item.Images) || "https://picsum.photos/700";
+            // const totaltime = convertTotalTime(item.TotalTime);
+            defaultImg = checkImageLink(item.image_url) || "https://picsum.photos/700";
             return (
 
               <View style={styles.card}>
@@ -81,7 +86,7 @@ export const Favourite = (props: IFavouriteProps) => {
 
                 <View style={styles.leftCard}>
                   <View style={styles.titleContainer} >
-                    <Text style={[styles.title, { flexShrink: 1 }]} numberOfLines={1} ellipsizeMode="tail">{item.Name}</Text>
+                    <Text style={[styles.title, { flexShrink: 1 }]} numberOfLines={1} ellipsizeMode="tail">{item.title}</Text>
                     <IconButton
                       names="heart"
                       widthIcon={20}
@@ -103,13 +108,13 @@ export const Favourite = (props: IFavouriteProps) => {
                     />
                   </View>
                   <Text style={[styles.content, { width: "85%" }]} numberOfLines={2} ellipsizeMode="tail"> {item.Description}</Text>
-                  <Text style={styles.content}>Time to cook - {totaltime || "N/A"}</Text>
+                  {/* <Text style={styles.content}>Time to cook - {totaltime || "N/A"}</Text> */}
                 </View>
               </View>
             );
           }}
         />
-      }
+      )}
     </SafeAreaView>
   );
 };
