@@ -10,10 +10,10 @@ import { IconButton } from "@/Components";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
 import { useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
-import { RecommendRecipe } from "@/types";
-import { Recipe } from "@/types";
+import { RecommendRecipe, Recipe } from "@/Types";
 import Toast from 'react-native-toast-message';
 import { checkImageLink, convertTotalTime } from "@/Utils";
+
 
 const dataCategory = ["All", "Breakfast", "Lunch", "Dinner", "Desserts", "Drink", "Others"]
 export interface IFavouriteProps {
@@ -27,6 +27,7 @@ export const Favourite = (props: IFavouriteProps) => {
   const [removeFavoriteRecipe] = useRemoveFavoriteRecipeMutation();
   const dispatch = useDispatch();
   const navigation = useNavigation();
+  const token = useSelector((state: any) => state.auth.token);
 
   const showToast = (text1: string, text2: string) => {
     Toast.show({
@@ -39,6 +40,19 @@ export const Favourite = (props: IFavouriteProps) => {
   };
 
   let defaultImg = "https://picsum.photos/700";
+
+  const parseCookTime = (timeStr: string) => {
+    if (!timeStr) return {};
+    try {
+      const validJson = timeStr.replace(/'/g, '"');
+      return JSON.parse(validJson);
+    }
+    catch (error) {
+      console.log("Erroe parsing cook_times", error);
+      return null;
+    }
+  }
+
 
   return (
     <SafeAreaView style={styles.container}>
@@ -75,42 +89,69 @@ export const Favourite = (props: IFavouriteProps) => {
         </View>
       ) : (
         <FlatList
-          data={data.slice(1)}
+          data={data}
           renderItem={({ item }) => {
-            // const totaltime = convertTotalTime(item.TotalTime);
-            defaultImg = checkImageLink(item.image_url) || "https://picsum.photos/700";
+            defaultImg =  checkImageLink(item.image_url) || "https://picsum.photos/700";
+            const times = parseCookTime(item?.cook_times);
+            const formattedTimes = Object.entries(times).reduce((acc, [key, value]) => {
+              // format 1 - caps lock first character
+              let newKey = key.replace(/_time$/, "").replace(/^\w/, (c) => c.toUpperCase());
+
+              // format 2 - keep First word
+              if (key.includes("Time")) {
+                newKey = key.split(" ")[0];
+              }
+              acc[newKey] = value;
+              return acc;
+            }, {} as Record<string, string>);
+            const totalTime = formattedTimes?.Total;
             return (
+              <Pressable
+                onPress={() => {
+                  dispatch(setRecipe({ recipeId: item?.RecipeId }));
+                  navigation.navigate(RootScreens.DETAIL, {
+                    authorId: item?.RecipeId,
+                  });
+                }}
+              >
+                <View style={styles.card}>
+                  <ImageBackground source={{ uri: defaultImg }} style={styles.img} />
 
-              <View style={styles.card}>
-                <ImageBackground source={{ uri: defaultImg }} style={styles.img} />
+                  <View style={styles.leftCard}>
+                    <View style={styles.titleContainer} >
+                      <Text style={[styles.title, { flexShrink: 1 }]} numberOfLines={1} ellipsizeMode="tail">
+                        {item.title  || "N/A"}
 
-                <View style={styles.leftCard}>
-                  <View style={styles.titleContainer} >
-                    <Text style={[styles.title, { flexShrink: 1 }]} numberOfLines={1} ellipsizeMode="tail">{item.title}</Text>
-                    <IconButton
-                      names="heart"
-                      widthIcon={20}
-                      colorRadient={["transparent", "transparent"]}
-                      widthButton={35}
-                      onPress={() => {
-                        removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [item?.RecipeId as never] });
-                        const updatedUserData = {
-                          ...userData,
-                          user: {
-                            ...userData.user,
-                            favorite: userData.user.favorite.filter((id: number) => id !== item?.RecipeId),
-                          },
-                        };
-                        dispatch(setUserData(updatedUserData));
-                        showToast('Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
-                      }}
-                      color="#FF3B30"
-                    />
+                      </Text>
+                      <IconButton
+                        names="heart"
+                        widthIcon={20}
+                        colorRadient={["transparent", "transparent"]}
+                        widthButton={35}
+                        onPress={() => {
+                          removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [item?.RecipeId as never],token:token });
+                          const updatedUserData = {
+                            ...userData,
+                            user: {
+                              ...userData.user,
+                              favorite: userData.user.favorite.filter((id: number) => id !== item?.RecipeId),
+                            },
+                          };
+                          dispatch(setUserData(updatedUserData));
+                          showToast('Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
+                        }}
+                        color="#FF3B30"
+                      />
+                    </View>
+                    <Text style={[styles.content, { width: "85%" }]} numberOfLines={2} ellipsizeMode="tail">
+                    {item.description  || "N/A"} 
+                    </Text>
+                    <Text style={styles.content}>Time to cook - 
+                      {totalTime || "N/A"}
+                      </Text>
                   </View>
-                  <Text style={[styles.content, { width: "85%" }]} numberOfLines={2} ellipsizeMode="tail"> {item.Description}</Text>
-                  {/* <Text style={styles.content}>Time to cook - {totaltime || "N/A"}</Text> */}
                 </View>
-              </View>
+              </Pressable>
             );
           }}
         />

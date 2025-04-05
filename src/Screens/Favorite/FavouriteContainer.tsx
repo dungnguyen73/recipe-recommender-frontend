@@ -6,6 +6,7 @@ import NotRegister from "../Register/NotRegister";
 
 export const FavouriteContainer = () => {
   const { userData } = useSelector((state: any) => state.auth);
+  const token = useSelector((state: any) => state.auth.token);
   const favorites = userData?.user.favorite;
   const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
   const [fetchOne, { data, isSuccess, isLoading, isFetching, error }] = useLazyGetRecipeIdQuery();
@@ -29,6 +30,6 @@ export const FavouriteContainer = () => {
   if (!userData) {
     return <NotRegister />;
   }
-
+  favoriteRecipes.shift()
   return <Favourite data={favoriteRecipes} isLoading={isLoading}/>;
 };

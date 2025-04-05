@@ -22,6 +22,7 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
     const { userData } = useSelector((state: any) => state.auth);
     const [color, setColor] = useState('#D6D9DD');
     const dispatch = useDispatch();
+    const token = useSelector((state: any) => state.auth.token);
     const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
     const [removeFavoriteRecipe] = useRemoveFavoriteRecipeMutation();
     const showToast = (type1: string, text1: string, text2: string) => {
@@ -69,31 +70,28 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
                     >
                         <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
                             <IconButton names="heart" widthButton={35} widthIcon={18} colorRadient={['#fff','#fff']} onPress={() => {
-                                if (userData.user.favorite.includes(recipeId)) {
-                                    removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [recipeId as never] });
-                                    const updatedUserData = {
-                                        ...userData,
-                                        user: {
-                                            ...userData.user,
-                                            favorite: userData.user.favorite.filter((id: number) => id !== recipeId),
-                                        },
-                                    };
-                                    setColor('#D6D9DD');
-                                    dispatch(setUserData(updatedUserData));
-                                    showToast('error', 'Success', 'Recipe removed from your favorites');
-                                    return;
-                                }
-                                addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [recipeId as never] });
+                                const isFavorite = userData.user.favorite.includes(recipeId);
+                                const updatedFavorites = isFavorite
+                                    ? userData.user.favorite.filter((id: number) => id !== recipeId)
+                                    : [...userData.user.favorite, recipeId];
+
                                 const updatedUserData = {
                                     ...userData,
                                     user: {
                                         ...userData.user,
-                                        favorite: [...userData.user.favorite, recipeId],
+                                        favorite: updatedFavorites,
                                     },
                                 };
-                                setColor('#FF3B30');
+                                const action = isFavorite ? removeFavoriteRecipe : addFavoriteRecipe;
+                                const toastType = isFavorite ? 'error' : 'success';
+                                const toastMessage = isFavorite
+                                    ? 'Recipe removed from your favorites'
+                                    : 'Recipe added to the favorites list';
+
+                                action({ id: userData.user._id ?? '', favorite: [recipeId as never], token:token });
+                                setColor(isFavorite ? '#D6D9DD' : '#FF3B30');
                                 dispatch(setUserData(updatedUserData));
-                                showToast('success', 'Success', 'Recipe added to the favorites list');
+                                showToast(toastType, 'Success', toastMessage);
                             }} color={color}/>
                         </View>
                         <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>

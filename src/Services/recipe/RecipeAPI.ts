@@ -3,19 +3,18 @@ import { API } from "../base";
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Config } from "@/Config";
 
-  
 export const fetchRecipeById = createApi({
     reducerPath: 'recipeApi',
     baseQuery: fetchBaseQuery({ baseUrl: Config.API_URL }),
     endpoints: (build) => ({
-      getRecipe: build.query<Recipe, any>({
-        query: () => `v2/recipes`,
+      getRecipe: build.query<Recipe, { page: number; limit: number }>({
+        query: ({page=1,limit}) => `v2/recipes?page=${page}&limit=${limit}`,
       }),
       getRecipeId: build.query<Recipe, string>({
         query: (id) => `v2/recipes/recipeID/${id}`,
       }),
-      searchByCategory: build.query<Recipe, string>({
-        query: (name) => `v2/recipes/?text=${name}`,
+      searchByCategory: build.query<Recipe, { name: string; page: number; limit: number }>({
+        query: ({ name, page=1, limit }) => `v2/recipes/?page=${page}&text=${name}&limit=${limit}`,
       }),
       searchByKeywords: build.query<Recipe, string>({
         query: (name) => `v2/recipes/?text=${name}`,

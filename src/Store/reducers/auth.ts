@@ -16,6 +16,7 @@ const initialState = {
     isLoading: false,
     isSuccess: false,
     isError: false,
+    token: null as string | null,
 };
 
 export const login = createAsyncThunk('login', async (params: { email: string; password: string; }, thunkApi) => {
@@ -59,10 +60,14 @@ const authSlice = createSlice({
             state.isLoading = false;
             state.isSuccess = false;
             state.isError = false;
+            state.token = null // reset token
         },
         setUserData: (state, action: PayloadAction<User>) => {
             state.userData = action.payload;
-        }
+        },
+        setToken: (state, action: PayloadAction<{ token_access: string }>) => {
+            state.token = action.payload.token_access;
+        },
     },
     extraReducers: (builder) => {
         builder.addCase(login.pending, (state) => {
@@ -75,6 +80,11 @@ const authSlice = createSlice({
             state.isSuccess = action.payload.statusCode == null;
             state.isError = !state.isSuccess;
             state.userData = action.payload;
+            // Store token to redux
+            if (action.payload.access_token) {
+                state.token = action.payload.access_token;  
+            }
+            
         })
         builder.addCase(login.rejected, (state) => {
             state.isLoading = false;
@@ -100,5 +110,5 @@ const authSlice = createSlice({
     }
 });
 
-export const { logout, setUserData } = authSlice.actions;
+export const { logout, setUserData,setToken } = authSlice.actions;
 export const authReducers = authSlice.reducer;

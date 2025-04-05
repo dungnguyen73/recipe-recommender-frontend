@@ -1,6 +1,6 @@
 import { i18n, LocalizationKey } from "@/Localization";
 import React, { useEffect } from "react";
-import { View, Text, StyleSheet, Image,TouchableOpacity, Pressable } from "react-native";
+import { View, Text, StyleSheet, Image, TouchableOpacity, Pressable } from "react-native";
 import logo from "assets/Logo.png";
 import Poppins_SemiBold from "assets/Fonts/Poppins/Poppins-SemiBold.ttf";
 import Poppins_Regular from "assets/Fonts/Poppins/Poppins-Regular.ttf";
@@ -37,78 +37,68 @@ export const UserProfile = () => {
       <Text>Loading...</Text>
     );
   }
-if( userData !== null)
-  return (
-    
-    <SafeAreaView style={styles.container}>
-      <View style={styles.block1}>
-        <Text style={styles.NavText}>Profile</Text>
-        <Image source={logo} style={styles.avatar} />
-        <Text style={styles.name}>{ userData.user.name }</Text>
-        <Text style={styles.email}>{ userData.user.email}</Text>
-      </View>
-      <View style={styles.block2}>
-        <Card style={styles.card}>
-         <TouchableOpacity onPress={() => navigation.navigate(RootScreens.PROFILE as never)}>
-         <Card.Title style={styles.card} title="Tài khoản của tôi" subtitle="Cập nhật tài khoản"
-            titleStyle={styles.titleText}
-            left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent'}} color="#000" icon={({ color, size }) => (
-              <FontAwesome  name="user-circle-o" color={color} size={size} />
-            )} />}
-            right={(props) => <IconButton {...props} icon="chevron-right" onPress={() => { }} />}
-          />
-         </TouchableOpacity>
-          <TouchableOpacity onPress={() => navigation.navigate(RootScreens.IOTDASHBOARD as never)}>
-          <Card.Title title="Hệ thống Iot" subtitle="Cập nhật dữ liệu, cảnh báo"
-            titleStyle={styles.titleText}
-            left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent'}} color="#000"  icon={({ color, size }) => (
-              <Image 
-                source={IotIcon}
-                style={{ width: size, height: size, tintColor: color }} 
-              />
-            )} />}
-            right={(props) => <IconButton {...props} icon="chevron-right" onPress={() => { }} />}
-          />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={handleLogout}>
-            <Card.Title 
-                title="Đăng xuất" 
-                subtitle="Bảo mật tài khoản an toàn"
+  if (userData !== null)
+    return (
+
+      <SafeAreaView style={styles.container}>
+        <View style={styles.block1}>
+          <Text style={styles.NavText}>Profile</Text>
+          <Image source={logo} style={styles.avatar} />
+          <Text style={styles.name}>{userData.user.name}</Text>
+          <Text style={styles.email}>{userData.user.email}</Text>
+        </View>
+        <View style={styles.block2}>
+          <Text style={{ alignItems: 'flex-start', margin: 20, fontFamily: "Poppins-SemiBold", }}>Settings</Text>
+          <Card style={styles.card}>
+            <Card.Title style={styles.card} title="Support"
+              titleStyle={styles.titleText}
+              left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent' }} color="#000" icon={({ color, size }) => (
+                <Ionicons name="settings" color={color} size={size} />
+              )} />}
+              right={(props) => <IconButton {...props} icon="chevron-right" onPress={() => { }} />}
+            />
+            <TouchableOpacity>
+              <Card.Title title="App Information"
                 titleStyle={styles.titleText}
-                left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent'}} color="#000" icon={({ color, size }) => (
-                    <FontAwesome  name="power-off" color={color} size={size} />
+                left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent' }} color="#000" icon={({ color, size }) => (
+                  <Ionicons name="apps-sharp" color={color} size={size} />
+                )} />}
+
+                right={(props) => <IconButton {...props} icon="chevron-right" />}
+              />
+            </TouchableOpacity>
+            <TouchableOpacity>
+              <Card.Title title="Learn more"
+                titleStyle={styles.titleText}
+                left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent' }} color="#000" icon={({ color, size }) => (
+                  <Ionicons name="apps-sharp" color={color} size={size} />
+                )} />}
+
+                right={(props) => <IconButton {...props} icon="chevron-right" />}
+              />
+            </TouchableOpacity>
+          </Card>
+        </View>
+        <View style={styles.block3}>
+          {/* <Text style={{ alignItems: 'flex-start', margin: 20, fontFamily: "Poppins-SemiBold", }}>Cài đặt</Text> */}
+          <Card style={styles.card}>
+            <TouchableOpacity onPress={handleLogout}>
+              <Card.Title style={styles.card}
+                title="Log out"
+                subtitle="Secure your account"
+                titleStyle={styles.titleText}
+                left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent' }} color="#000" icon={({ color, size }) => (
+                  <FontAwesome name="power-off" color={color} size={size} />
                 )} />}
                 right={(props) => <IconButton {...props} icon="chevron-right" />}
-            />
-          </TouchableOpacity>
-        </Card>
-      </View>
-      <View style={styles.block3}>
-        <Text style={{ alignItems: 'flex-start', margin: 20 , fontFamily: "Poppins-SemiBold",}}>Cài đặt</Text>
-        <Card style={styles.card}>
-          <Card.Title style={styles.card} title="Hỗ trợ"
-            titleStyle={styles.titleText}
-            left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent'}} color="#000" icon={({ color, size }) => (
-              <Ionicons  name="settings" color={color} size={size} />
-            )} />}
-            right={(props) => <IconButton {...props} icon="chevron-right" onPress={() => { }} />}
-          />
-          <TouchableOpacity>
-            <Card.Title title="Thông tin App"
-              titleStyle={styles.titleText}
-              left={(props) => <Avatar.Icon {...props} style={{ backgroundColor: 'transparent'}} color="#000" icon={({ color, size }) => (
-                <Ionicons  name="apps-sharp" color={color} size={size} />
-              )} />}
-             
-              right={(props) => <IconButton {...props} icon="chevron-right" />}
-            />
-          </TouchableOpacity>
-        </Card>
-      </View>
-    </SafeAreaView>
-  )
-  else{
-    return(
+              />
+            </TouchableOpacity>
+          </Card>
+        </View>
+      </SafeAreaView>
+    )
+  else {
+    return (
       <NotRegister />
     )
   }
@@ -132,7 +122,7 @@ const styles = StyleSheet.create({
 
   },
   block2: {
-    flex: 3,
+    flex: 4,
     marginHorizontal: 10
   },
   block3: {
@@ -143,7 +133,7 @@ const styles = StyleSheet.create({
     fontSize: 19,
     // fontFamily: "Poppins-SemiBold",
     margin: 20,
-    
+
   },
   titleText: {
     // fontFamily: "Poppins-SemiBold",
@@ -164,12 +154,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#fff',
   },
-  button:{
+  button: {
     borderRadius: 20,
-    backgroundColor: '#008000',height: 34,
+    backgroundColor: '#008000', height: 34,
     width: "40%", justifyContent: 'center',
     alignItems: 'center',
     marginVertical: 30,
-    marginHorizontal:10
+    marginHorizontal: 10
   }
 });

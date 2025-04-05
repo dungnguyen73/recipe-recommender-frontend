@@ -185,8 +185,7 @@ export const Home = (props: IHomeProps) => {
                                         renderItem={({ item }) => (
                                             <CardRecipe
                                                 onPress={() => {
-                                                    const x = dispatch(setRecipe({ recipeId: item?.RecipeId }));
-                                                    // console.log('detail',x)
+                                                    dispatch(setRecipe({ recipeId: item?.RecipeId }));
                                                     navigation.navigate(RootScreens.DETAIL, {
                                                         authorId: item?.RecipeId,
                                                     });

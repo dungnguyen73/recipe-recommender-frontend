@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import { useLazyGetRecipeIdQuery,  } from "@/Services";
 import { useRoute } from "@react-navigation/native";
 import { useTypedSelector } from "@/Store";
-import { RecommendRecipe } from "@/types";
+import { RecommendRecipe } from "@/Types";
 import { TemplateDetailRecipe } from "./TemplateRecommend";
 
 export const RSRecipeDetailContainer = () => {

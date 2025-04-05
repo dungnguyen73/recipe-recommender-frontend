@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, FlatList, TextInput } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Icon, Box, Button, Input } from "native-base";
-import { Recipe, } from "@/Services";
+import { Recipe } from "@/Types";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { IconButton } from "@/Components";
 import { FontAwesome } from '@expo/vector-icons';
@@ -67,6 +67,8 @@ export const SearchInput = (props: SearchInputProp) => {
     const handleSearch = () => {
         saveQuerry(query);
         setQuery("");
+         dispatch(setSearchKey({ searchKey: query }));
+        navigation.navigate(RootScreens.SEARCHRESULT as never);
     };
     const removeItem = async (item: string) => {
         try {

@@ -18,17 +18,20 @@ import { useTypedSelector } from "@/Store";
 export interface SearchResultProp {
   data: Recipe | any;
   isLoading: boolean;
+  isLoadingMore: boolean;
+  loadMore: () => void;
+
 }
 
 export const SearchResult = (props: SearchResultProp) => {
-  const { data, isLoading } = props;
+  const { data, isLoading, loadMore, isLoadingMore } = props;
   const dispatch = useDispatch();
   const navigation = useNavigation();
   const handlePress = () => {
     navigation.navigate(RootScreens.HOME as never);
   }
   const searchkey = useTypedSelector(state => state.home.searchKey);
-  let  isfound = (!data || data.length == 0)  ? false: true
+  let isfound = (!data || data.length == 0) ? false : true
 
   return (
     <SafeAreaView style={styles.container}>
@@ -37,10 +40,10 @@ export const SearchResult = (props: SearchResultProp) => {
           <FontAwesome name="arrow-left" size={24} />
         </Pressable>
         <Text style={{ fontSize: 18, fontWeight: '600' }}>
-          {!searchkey ? "Có thể bạn thích" : searchkey}
+          {!searchkey ? "You May Like" : searchkey}
         </Text>
         <Pressable>
-          <SimpleLineIcons name="options-vertical" size={24} />
+        <FontAwesome name="home" size={24} />
         </Pressable>
       </View>
       {isLoading ? (
@@ -50,12 +53,12 @@ export const SearchResult = (props: SearchResultProp) => {
         </SafeAreaView>
       ) : (
         <View style={styles.recommedRecipe}>
-          { !isfound ? (
-            <SafeAreaView style= {styles.notFound}>
+          {!isfound ? (
+            <SafeAreaView style={styles.notFound}>
               <View style={styles.notFoundContainer}>
                 <Image source={require('../../../assets/cooking.gif')} style={styles.notFoundImage} />
               </View>
-                <Text style = {styles.notFoundText}>Oops! Try using different keywords or explore popular recipes! </Text>
+              <Text style={styles.notFoundText}>Oops! Try using different keywords or explore popular recipes! </Text>
             </SafeAreaView>
           ) : (
             <FlatList
@@ -73,6 +76,9 @@ export const SearchResult = (props: SearchResultProp) => {
                   link={item.image_url}
                 />
               )}
+              onEndReached={loadMore}
+              onEndReachedThreshold={0.5}
+              ListFooterComponent={isLoadingMore ? <ActivityIndicator size="small" color="#0000ff" /> : null}
             />
           )}
         </View>
@@ -103,12 +109,12 @@ const styles = StyleSheet.create({
     // marginTop: 50,
     // marginBottom: 50,
     // backgroundColor: '#00f0f0'
-    
+
   },
   notFoundImage: {
     width: 150,
     height: 150,
-    
+
   },
   notFoundText: {
     marginTop: 20,
