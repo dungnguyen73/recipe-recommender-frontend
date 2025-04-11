@@ -64,7 +64,7 @@ export const TemplateDetailRecipe = <T,>({ data, isLoading, route }: TemplateDet
         setModalVisible(!modalVisible);
     };
     const handlePress = () => {
-        navigation.navigate(RootScreens.HOME as never);
+        navigation.goBack();
     }
     // render ScreenView
     const [index, setIndex] = React.useState(0);
