@@ -38,8 +38,42 @@ const userApi = API.injectEndpoints({
         };
       },
     }),
+    ratingRecipe: build.mutation<User,{userId:string, rating:number,comment:string,recipeId: number,token:string}>({
+      query:({userId,rating,comment,recipeId, token}) =>{
+        return{
+          url:`users/${userId}/ratings`,
+          method:"POST",
+          headers:{
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body:{
+            userId,
+            rating,
+            comment,
+            recipeId
+          },
+        };
+      },
+    }),
+    userClick: build.mutation<User,{userId:string, recipeId:number, token: string }>({
+      query:({userId,recipeId, token}) =>{
+        return{
+          url:`users/${userId}/clickNumber`,
+          method:"POST",
+          headers:{
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body:{
+            userId,
+            recipeId
+          }
+        }
+      }
+    })
   }),
   overrideExisting: true,
 });
 
-export const { useLazyGetUserQuery, useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation } = userApi;
+export const { useLazyGetUserQuery, useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation, useRatingRecipeMutation, useUserClickMutation } = userApi;
