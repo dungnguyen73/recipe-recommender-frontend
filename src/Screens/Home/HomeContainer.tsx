@@ -15,9 +15,11 @@ export const HomeContainer = () => {
   //const userId = useTypedSelector(state => state.home.userId)
   const [fetchOne, { data, isSuccess, isLoading, isFetching, error }] =
     useLazyGetRecipeQuery();
+  const [limit] = useState(15);
+  const [page] = useState(Math.floor(Math.random() * 100) + 1);
 
   useEffect(() => {
-    fetchOne({});
+    fetchOne({limit,page});
   }, [fetchOne]);
 
 

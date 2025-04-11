@@ -292,10 +292,12 @@ const UCamera = (props: IOCameraProps) => {
       setIsRecipeLoading(false);
       return;
     }
-
-    for (const ingredient of data.ingredients) {
+    data.ingredients.map((ingredient: string) =>{
       dispatch(setIngredients({ ingredientId: ingredient }));
-    }
+    })
+    // for (const ingredient of data.ingredients) {
+    //   dispatch(setIngredients({ ingredientId: ingredient }));
+    // }
     
     if(data.outputs[0].label_visualization) {
       setCapturedImage(`data:image/png;base64,${data.outputs[0].label_visualization.value}` );
@@ -484,6 +486,7 @@ const UCamera = (props: IOCameraProps) => {
                         navigation.navigate(RootScreens.DETAIL, { authorId: recipe.RecipeId })
                       }}
                       name={recipe.title}
+                      recipeId={recipe.RecipeId}
                     />
                   ))
                 ) : (

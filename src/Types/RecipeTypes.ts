@@ -12,6 +12,9 @@ export interface Recipe {
   categories: string;
   nutrition: string;
   final_score: number;
+  author:string;
+  description: string;
+  rating: number;
 }
 
 interface ImageInfo {
@@ -96,6 +99,9 @@ export interface RecommendRecipe {
   categories: string;
   nutrition: string;
   final_score: number;
+  author:string;
+  description: string;
+  rating: number;
 }
 
 export interface RecipeRes{

@@ -6,28 +6,74 @@ const userApi = API.injectEndpoints({
     getUser: build.query<User, string>({
       query: (id) => `users/${id}`,
     }),
-    addFavoriteRecipe: build.mutation<User, { id: string, favorite: number[] }>({
-      query: ({ id, favorite }) => ({
-        url: `users/${id}/favorites`,
-        method: "POST",
-        body: {
-          id,
-          favorite
-        }
-      }),
+    addFavoriteRecipe: build.mutation<User, { id: string, favorite: number[], token: string }>({
+      query: ({ id, favorite ,token}) => {
+        return {
+          url: `users/${id}/favorites`,
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`, 
+            "Content-Type": "application/json",
+          },
+          body: {
+            id,
+            favorite
+          },
+        };
+      }
     }),
-    removeFavoriteRecipe: build.mutation<User, { id: string, favorite: number[] }>({
-      query: ({ id, favorite }) => ({
-        url: `users/${id}/unFavorites`,
-        method: "POST",
-        body: {
-          id,
-          favorite
-        }
-      }),
+    removeFavoriteRecipe: build.mutation<User, { id: string, favorite: number[],token: string }>({
+      query: ({ id, favorite,token }) => {
+        return {
+          url: `users/${id}/unFavorites`,
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`, 
+            "Content-Type": "application/json",
+          },
+          body: {
+            id,
+            favorite,
+          },
+        };
+      },
     }),
+    ratingRecipe: build.mutation<User,{userId:string, rating:number,comment:string,recipeId: number,token:string}>({
+      query:({userId,rating,comment,recipeId, token}) =>{
+        return{
+          url:`users/${userId}/ratings`,
+          method:"POST",
+          headers:{
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body:{
+            userId,
+            rating,
+            comment,
+            recipeId
+          },
+        };
+      },
+    }),
+    userClick: build.mutation<User,{userId:string, recipeId:number, token: string }>({
+      query:({userId,recipeId, token}) =>{
+        return{
+          url:`users/${userId}/clickNumber`,
+          method:"POST",
+          headers:{
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body:{
+            userId,
+            recipeId
+          }
+        }
+      }
+    })
   }),
   overrideExisting: true,
 });
 
-export const { useLazyGetUserQuery, useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation } = userApi;
+export const { useLazyGetUserQuery, useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation, useRatingRecipeMutation, useUserClickMutation } = userApi;

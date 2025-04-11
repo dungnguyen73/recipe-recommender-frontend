@@ -1,7 +1,7 @@
 
 import { i18n, LocalizationKey } from "@/Localization";
 import React, { useState, useEffect, } from "react";
-import { Alert, View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, TouchableOpacity, useWindowDimensions, } from "react-native";
+import { Alert, View, Text, StyleSheet, ImageBackground, Dimensions, Pressable, TouchableOpacity, useWindowDimensions, FlatList } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Icon, Box, } from "native-base";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -19,7 +19,9 @@ import { TabView, SceneMap } from 'react-native-tab-view';
 import { OverViewRoute, IngredientsRoute, InstructionsRoute } from "./TabViewRecipe";
 import { TabBar } from 'react-native-tab-view';
 import { flexbox } from "native-base/lib/typescript/theme/styled-system";
-import { RecommendRecipe } from "@/types";
+import { RecommendRecipe } from "@/Types";
+import { useTypedSelector } from "@/Store";
+
 
 export interface TemplateDetailRecipeProps<T> {
     data: RecommendRecipe | undefined;
@@ -32,9 +34,13 @@ const widthImage = Dimensions.get('screen').width - 1;
 
 export const TemplateDetailRecipe = <T,>({ data, isLoading, route }: TemplateDetailRecipeProps<T>) => {
     const { userData } = useSelector((state: any) => state.auth);
+    const recipeId = useTypedSelector(state => {
+        return state.home.recipeId
+    })
     const dispatch = useDispatch();
     const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
     const [removeFavoriteRecipe] = useRemoveFavoriteRecipeMutation();
+    const token = useSelector((state: any) => state.auth.token);
     const showToast = (type1: string, text1: string, text2: string) => {
         Toast.show({
             type: type1,
@@ -45,20 +51,20 @@ export const TemplateDetailRecipe = <T,>({ data, isLoading, route }: TemplateDet
     const [color, setColor] = useState('white');
     if (userData) {
         useEffect(() => {
-          if (userData.user.favorite.includes(data?.id)) {
-            setColor('red');
-          } else {
-            setColor('white');
-          }
+            if (userData.user.favorite.includes(data?.id)) {
+                setColor('red');
+            } else {
+                setColor('white');
+            }
         }, [userData, data?.id]);
-      }
+    }
     const navigation = useNavigation();
     const [modalVisible, setModalVisible] = useState(false);
     const toggleModal = () => {
         setModalVisible(!modalVisible);
     };
     const handlePress = () => {
-        navigation.navigate(RootScreens.HOME as never);
+        navigation.goBack();
     }
     // render ScreenView
     const [index, setIndex] = React.useState(0);
@@ -92,7 +98,7 @@ export const TemplateDetailRecipe = <T,>({ data, isLoading, route }: TemplateDet
     ];
     // Parse cook_times string
     const parseCookTime = (timeStr: string) => {
-        if (!timeStr) return null;
+        if (!timeStr) return {};
         try {
             const validJson = timeStr.replace(/'/g, '"');
             return JSON.parse(validJson);
@@ -103,6 +109,23 @@ export const TemplateDetailRecipe = <T,>({ data, isLoading, route }: TemplateDet
         }
     }
     const times = parseCookTime((data as any)?.cook_times);
+    const formattedTimes = Object.entries(times).reduce((acc, [key, value]) => {
+        // format 1 - caps lock first character
+        let newKey = key.replace(/_time$/, "").replace(/^\w/, (c) => c.toUpperCase());
+
+        // format 2 - keep First word
+        if (key.includes("Time")) {
+            newKey = key.split(" ")[0];
+        }
+
+        acc[newKey] = value;
+        return acc;
+    }, {} as Record<string, string>);
+    const totalTime = formattedTimes?.Total;
+    const remainingTimes = Object.fromEntries(
+        Object.entries(formattedTimes).filter(([key]) => key !== "Total")
+    );
+
     return (
         <SafeAreaView style={styles.container}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginVertical: 10 }}>
@@ -111,87 +134,132 @@ export const TemplateDetailRecipe = <T,>({ data, isLoading, route }: TemplateDet
                 </Pressable>
                 <Text style={{ fontSize: 18, fontWeight: '600', }}>Details</Text>
                 <Pressable onPress={() => setModalVisible(true)} >
-                    <SimpleLineIcons name="options-vertical" size={24} />
+                    <FontAwesome name="home" size={24} />
                 </Pressable>
             </View>
             {isLoading ?
                 <Spinner style={{ flex: 1 }} />
                 :
                 <>
-                    <ScrollView style={styles.scrollview}>
-                        <ImageBackground
-                            source={{ uri: (data as any)?.image_url }}
-                            resizeMode="cover"
-                            style={styles.cardImage}
-                        >
-                            <View style={{ justifyContent: 'flex-end', flexDirection: 'row', margin: 5 }}>
-                                {userData ?
-                                    <IconButton names="heart" onPress={() => {
-                                        if (userData.user.favorite.includes(data?.id)) {
-                                            removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.id as never] });
-                                            const updatedUserData = {
-                                            ...userData,
-                                            user: {
-                                                ...userData.user,
-                                                favorite: userData.user.favorite.filter((id: number) => id !== data?.id),
-                                            },
-                                            };
-                                            setColor('white');
-                                            dispatch(setUserData(updatedUserData));
-                                            showToast('error', 'Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
-                                            return;
-                                        }
-                                        addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.id as never] });
-                                        const updatedUserData = {
-                                            ...userData,
-                                            user: {
-                                            ...userData.user,
-                                            favorite: [...userData.user.favorite, data?.id],
-                                            },
-                                        };
-                                        setColor('red');
-                                        dispatch(setUserData(updatedUserData));
-                                        showToast('success', 'Success', 'Thành công - món ăn thêm vào danh mục yêu thích');
-                                    }} color={color} />
-                                    : null}
-                            </View>
-                        </ImageBackground>
-                        <Text style={styles.title}>{(data as any)?.title}</Text>
-                        <Text style={styles.textCategories}>{(data as any)?.categories}</Text>
-                        {
-                            times ? (
-                                Object.entries(times).map(([key, value]) => (
-                                    <View style={{display: 'flex', flexDirection:'row', gap:10}} key={key}>
-                                        <Text >
-                                            {key}
-                                        </Text>
-                                        <Text>
-                                            {value as any}
-                                        </Text>
-                                    </View>
-                                  
+                    <FlatList style={styles.scrollview}
 
-                                ))
+                        ListHeaderComponent={
+                            <>
+                                <ImageBackground
+                                    source={{ uri: (data as any)?.image_url }}
+                                    resizeMode="cover"
+                                    style={styles.cardImage}
+                                >
+                                </ImageBackground>
+                                <Text style={styles.title}>{(data as any)?.title}</Text>
+                                <Text style={styles.textCategories}>{(data as any)?.categories} / {totalTime}</Text>
+                                {
+                                    remainingTimes && (
+                                        <FlatList
+                                            data={Object.entries(remainingTimes)} // Convert object to array
+                                            keyExtractor={([key]) => key}
+                                            numColumns={3} // Adjust columns if needed
+                                            columnWrapperStyle={{ justifyContent: 'space-between', paddingHorizontal: 10 }} // Ensures items are spaced evenly
+                                            renderItem={({ item }) => {
+                                                const [key, value] = item;
+                                                return (
+                                                    <View style={{
+                                                        padding: 6,
+                                                        backgroundColor: '#2CB753',
+                                                        alignItems: 'center',
+                                                        justifyContent: 'center',
+                                                        flex: 1,
+                                                    }}>
+                                                        <View>
+                                                            <Text style={styles.textTime}>
+                                                                {key}
+                                                            </Text>
+                                                            <Text style={[styles.textTime, { fontWeight: '500' }]}>
+                                                                {value as any}
+                                                            </Text>
+                                                        </View>
+                                                    </View>
+                                                );
+                                            }}
+                                        />
+                                    )
+                                }
+                                {userData ? (() => {
+                                    const isFavorite = userData.user.favorite.includes(recipeId);
 
-                            ) : (<></>)
+                                    return (
+                                        <Pressable
+                                            style={{ marginHorizontal: '5%', marginTop: '7%', marginBottom: '5%' }}
+                                            onPress={() => {
+                                                const updatedFavorites = isFavorite
+                                                    ? userData.user.favorite.filter((id: string) => id !== recipeId)
+                                                    : [...userData.user.favorite, recipeId];
+
+                                                const updatedUserData = {
+                                                    ...userData,
+                                                    user: {
+                                                        ...userData.user,
+                                                        favorite: updatedFavorites,
+                                                    },
+                                                };
+
+                                                const action = isFavorite ? removeFavoriteRecipe : addFavoriteRecipe;
+                                                const toastType = isFavorite ? 'error' : 'success';
+                                                const toastMessage = isFavorite
+                                                    ? 'Recipe removed from your favorites'
+                                                    : 'Recipe added to the favorites list';
+
+                                                action({ id: userData.user._id ?? '', favorite: [recipeId as never], token });
+                                                setColor(isFavorite ? '#D6D9DD' : '#FF3B30');
+                                                dispatch(setUserData(updatedUserData));
+                                                showToast(toastType, 'Success', toastMessage);
+                                            }}
+                                        >
+                                            <View
+                                                style={{
+                                                    flexDirection: 'row',
+                                                    justifyContent: 'flex-start',
+                                                    marginVertical: 0,
+                                                    alignItems: 'center',
+                                                }}
+                                            >
+                                                <FontAwesome
+                                                    name="heart"
+                                                    size={24}
+                                                    style={{ color: isFavorite ? 'red' : 'gray' }}
+                                                />
+                                                <Text
+                                                    style={{
+                                                        marginLeft: '5%',
+                                                        alignItems: 'center',
+                                                        color: isFavorite ? 'red' : 'gray',
+                                                        fontWeight: '600',
+                                                    }}
+                                                >
+                                                    {isFavorite ? " Saved to Favorite List " : "Add to Favorite List"}
+                                                </Text>
+                                            </View>
+                                        </Pressable>
+                                    );
+                                })() : null}
+
+
+                                <View style={{ width: widthImage + 1, height: 1000 }}>
+                                    <TabView
+                                        navigationState={{ index, routes }}
+                                        renderScene={renderScene}
+                                        onIndexChange={setIndex}
+                                        initialLayout={{ width: Dimensions.get('window').width }}
+                                        renderTabBar={renderTabBar}
+                                    />
+                                </View>
+
+                            </>
                         }
-                        <Text style={styles.textCategories}></Text>
-                        <View style={{ width: widthImage + 1, height: 1000 }}>
-                            <TabView
-                                navigationState={{ index, routes }}
-                                renderScene={renderScene}
-                                onIndexChange={setIndex}
-                                initialLayout={{ width: Dimensions.get('window').width }}
-                                renderTabBar={renderTabBar}
-                            />
-                        </View>
+                        data={[]}
+                        renderItem={() => null}
 
-                        {/* <Text style={{ marginHorizontal: 10 }}>
-              {ingredientPartsList}
-              </Text> */}
-
-
-                    </ScrollView>
+                    />
                     <Toast />
                 </>
             }
@@ -258,8 +326,12 @@ const styles = StyleSheet.create({
     },
     textCategories: {
         textAlign: 'center',
-        marginVertical: 10,
-        color: '#698cbf'
+        marginBottom: 20,
+        color: '#698cbf',
+
     },
+    textTime: {
+        color: '#fff', fontSize: 14,
+    }
 
 });
