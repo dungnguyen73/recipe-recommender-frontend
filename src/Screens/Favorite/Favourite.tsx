@@ -17,7 +17,7 @@ import { checkImageLink, convertTotalTime } from "@/Utils";
 
 const dataCategory = ["All", "Breakfast", "Lunch", "Dinner", "Desserts", "Drink", "Others"]
 export interface IFavouriteProps {
-  data: Recipe | any;
+  data: Recipe[] | any[];
   isLoading: boolean;
 }
 
@@ -54,6 +54,9 @@ export const Favourite = (props: IFavouriteProps) => {
   }
 
 
+
+  const isRecipeListEmpty = (data.length === 1 && data[0] === undefined) || data.length === 0;
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="auto" />
@@ -81,13 +84,14 @@ export const Favourite = (props: IFavouriteProps) => {
       </View>
       {isLoading ? (
         <Spinner style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }} />
-      ) : !Array.isArray(data) || (data.length === 1 && data[0] === undefined) || data.length === 0 ? (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 }}>
-          <Text style={{ fontSize: 16, color: '#676767', textAlign: 'center' }}>
-            You have no favorite recipes yet. Start adding your favorite dishes!
-          </Text>
-        </View>
-      ) : (
+      )  : (
+        isRecipeListEmpty ? (
+          <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 }}>
+            <Text style={{ fontSize: 16, color: '#676767', textAlign: 'center' }}>
+              You have no favorite recipes yet. Start adding your favorite dishes!
+            </Text>
+          </View>
+        ) :
         <FlatList
           data={data}
           renderItem={({ item }) => {
@@ -101,7 +105,7 @@ export const Favourite = (props: IFavouriteProps) => {
               if (key.includes("Time")) {
                 newKey = key.split(" ")[0];
               }
-              acc[newKey] = value;
+              acc[newKey] = value as string;
               return acc;
             }, {} as Record<string, string>);
             const totalTime = formattedTimes?.Total;
@@ -109,7 +113,7 @@ export const Favourite = (props: IFavouriteProps) => {
               <Pressable
                 onPress={() => {
                   dispatch(setRecipe({ recipeId: item?.RecipeId }));
-                  navigation.navigate(RootScreens.DETAIL, {
+                  navigation.navigate(RootScreens.DETAIL as never, {
                     authorId: item?.RecipeId,
                   });
                 }}
