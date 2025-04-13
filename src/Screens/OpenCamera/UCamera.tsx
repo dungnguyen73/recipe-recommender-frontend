@@ -1,13 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  StyleSheet,
-  View,
-  Text,
-  Dimensions,
-  Platform,
-  Image,
-  FlatList,
-} from "react-native";
+import { StyleSheet, View, Text, Dimensions, Platform, Image, FlatList } from "react-native";
 import { Camera, FlashMode } from "expo-camera/legacy";
 import * as MediaLibrary from "expo-media-library";
 import { RootScreens } from "@/Screens";
@@ -19,25 +11,19 @@ import * as ImagePicker from "expo-image-picker";
 import { CardRecipe } from "@/Components";
 import * as FileSystem from "expo-file-system";
 import { useDispatch } from "react-redux";
-import {
-  IngredientDetectionRes,
-  RecommendRecipe,
-  RecipeByIngredientResponse,
-  RecipeRes,
-  User,
-} from "@/Types";
+import { IngredientDetectionRes, RecommendRecipe, RecipeByIngredientResponse, RecipeRes, User } from "@/Types";
 import { setRecipe } from "@/Store/reducers";
 import { RootStackParamList } from "@/Navigation";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { setIngredients } from "@/Store/reducers";
 import { clearIngredients } from "@/Store/reducers/home";
-
 import {
   useDetectImageMutation,
-  useDetectIngredientsMutation,
+  useDetectImageMutationYolo,
   useLazyGetRecipeInformationQuery,
   useLazySearchRecipesByIngredientsQuery,
   useRecommenderRecipeMutation,
+  useDetectImageMutationFromOpenAI,
 } from "@/Services";
 import { Config } from "@/Config";
 import { ActivityIndicator } from "react-native-paper";
@@ -58,6 +44,7 @@ interface distances {
   [key: string]: number;
 }
 
+const screenWidth = Dimensions.get('window').width;
 /**
  * UCamera component is responsible for capturing images using the device's camera,
  * picking images from the gallery, and detecting ingredients from the captured or selected images.
@@ -97,7 +84,7 @@ interface distances {
  * - `saveImage`: Saves the captured image to the device's library.
  * - `pickImage`: Picks an image from the device's gallery.
  * - `handleSubmittedImage`: Processes the captured or selected image URI.
- * - `handleIngredientDetectionRes`: Handles the response from the ingredient detection API.
+ * - `handleDetectionResponse`: Handles the response from the ingredient detection API.
  *
  * The component conditionally renders the camera view or the captured image view based on the state.
  */
@@ -178,7 +165,15 @@ const UCamera = (props: IOCameraProps) => {
     []
   );
 
-  const [detectIngredient , {isLoading: isDetecting}] = useDetectImageMutation();
+  const [roboflowDetection , {isLoading: isDetecting}] = useDetectImageMutation();
+  const [yoloDetection] = useDetectImageMutationYolo();
+  const [openaiDetection] = useDetectImageMutationFromOpenAI();
+
+  const enum DetectionModel {
+    ROBOFLOW = "roboflow",
+    YOLO = "yolo",
+    OPENAI = "openai",
+  }
 
   useEffect(() => {
     (async () => {
@@ -229,7 +224,7 @@ const UCamera = (props: IOCameraProps) => {
       try {
         const photo = await camera.takePictureAsync({base64: true});
         setCapturedImage(photo.uri);
-        handleSubmittedImage(photo.base64 ?? "");
+        handleImageDetection(photo.base64 ?? "", DetectionModel.OPENAI);
 
         await MediaLibrary.saveToLibraryAsync(photo.uri);
         alert("Picture saved!");
@@ -251,7 +246,6 @@ const UCamera = (props: IOCameraProps) => {
   };
 
   const pickImage = async () => {
-    // No permissions request is necessary for launching the image library
     let result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.All,
       allowsEditing: true,
@@ -262,31 +256,37 @@ const UCamera = (props: IOCameraProps) => {
 
     if (!result.canceled) {
       setCapturedImage(result.assets[0].uri);
-      handleSubmittedImage(`data:image/jpeg;base64,${result.assets[0].base64}`);
+      handleImageDetection(result.assets[0].base64 ?? "", DetectionModel.OPENAI);
     }
   };
 
-  const handleSubmittedImage = async (data: string) => {
+  const handleImageDetection = async (data: string, model: DetectionModel) => {
     try {
       setIsDetectionComplete(false);
 
-      detectIngredient({ image: data })
-        .unwrap()
-        .then((res) => {
-          handleIngredientDetectionRes(res);
-          setIsDetectionComplete(true);
-        })
-        .catch((e) => {
-          handleIngredientDetectionRes();
-          setIsDetectionComplete(true);
-        });
+      let response;
+      switch (model) {
+        case DetectionModel.ROBOFLOW:
+          response = await roboflowDetection({ image: data }).unwrap();
+          break;
+        case DetectionModel.YOLO:
+          response = await yoloDetection({ image: data }).unwrap();
+          break;
+        case DetectionModel.OPENAI:
+          response = await openaiDetection({ image: data }).unwrap();
+          break;
+        default:
+          throw new Error("Invalid model specified");
+      }
+      handleDetectionResponse(response);
+      setIsDetectionComplete(true);
     } catch (error) {
       console.error("Error processing image URI:", error);
       setIsDetectionComplete(true);
     }
-  };
+  }
 
-  const handleIngredientDetectionRes = async (data?: any) => {
+  const handleDetectionResponse = async (data?: any) => {
     if (data.ingredients.length === 0) {
       setRecipeRes([]);
       setIsRecipeLoading(false);
@@ -295,15 +295,13 @@ const UCamera = (props: IOCameraProps) => {
     data.ingredients.map((ingredient: string) =>{
       dispatch(setIngredients({ ingredientId: ingredient }));
     })
-    // for (const ingredient of data.ingredients) {
-    //   dispatch(setIngredients({ ingredientId: ingredient }));
-    // }
     
-    if(data.outputs[0].label_visualization) {
+    if(data?.outputs?.[0]?.label_visualization) {
       setCapturedImage(`data:image/png;base64,${data.outputs[0].label_visualization.value}` );
     }
 
     const recipeData = { query: data.ingredients.join(",") };
+    console.log(recipeData);
     setIsRecipeLoading(true);
     recommenderRecipe(recipeData).unwrap()
       .then((res) => {
@@ -314,8 +312,6 @@ const UCamera = (props: IOCameraProps) => {
         console.error("Error posting recipe:", e)
         setIsRecipeLoading(false);
       });
-
-
   };
 
   if (hasCameraPermission === null) {
@@ -483,16 +479,18 @@ const UCamera = (props: IOCameraProps) => {
                       link={recipe.image_url}
                       onPress={() => {
                         dispatch(setRecipe({ recipeId: recipe.RecipeId }));
-                        navigation.navigate(RootScreens.DETAIL, { authorId: recipe.RecipeId })
+                        navigation.navigate(RootScreens.DETAIL, { authorId: recipe.RecipeId });
                       }}
                       name={recipe.title}
                       recipeId={recipe.RecipeId}
                     />
                   ))
                 ) : (
-                  <View style={{ flex: 1, justifyContent: "center", alignItems: "center", padding: 10 }}>
-                    <ActivityIndicator size="large" color="#0000ff" />
-                    <Text style={{ marginTop: 10 }}>Recommendation is in-progress, please wait...</Text>
+                  <View style={{ width: screenWidth, justifyContent: "center", alignItems: "center", paddingVertical: 20 }}>
+                    <ActivityIndicator size="small" color="#0000ff" />
+                    <Text style={{ marginTop: 10, fontSize: 14, color: "#555" }}>
+                      Generating recipe suggestions 🍳
+                    </Text>
                   </View>
                 )}
               </ScrollView>
