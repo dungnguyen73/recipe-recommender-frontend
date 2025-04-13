@@ -14,8 +14,8 @@ import {
 } from "redux-persist";
 import { homeReducers, themeReducers, authReducers } from "./reducers";
 import { TypedUseSelectorHook, useSelector } from "react-redux";
-import { spoonacularApi, ingredientDetectionAPI, rSAPI, fetchRecipeById } from "@/Services";
-import { detectAPI } from "@/Services/recipe/detect";
+import { spoonacularApi, detectYolo, rSAPI, fetchRecipeById, detectOpenAI } from "@/Services";
+import { detectAPI } from "@/Services/detection/roboflow";
 
 const reducers = combineReducers({
   api: API.reducer,
@@ -24,10 +24,11 @@ const reducers = combineReducers({
   auth: authReducers,
   [APIwithAuth.reducerPath]: APIwithAuth.reducer,
   [spoonacularApi.reducerPath]: spoonacularApi.reducer,
-  [ingredientDetectionAPI.reducerPath]: ingredientDetectionAPI.reducer,
+  [detectYolo.reducerPath]: detectYolo.reducer,
   [rSAPI.reducerPath]: rSAPI.reducer,
   [detectAPI.reducerPath]: detectAPI.reducer,
   [fetchRecipeById.reducerPath]: fetchRecipeById.reducer,
+  [detectOpenAI.reducerPath]: detectOpenAI.reducer,
 });
 
 const persistConfig = {
@@ -47,16 +48,17 @@ const store = configureStore({
         warnAfter: 100,
       },
     })
-    .concat(
-      API.middleware,
-      APIwithAuth.middleware,
-      spoonacularApi.middleware,
-      ingredientDetectionAPI.middleware,
-      rSAPI.middleware,
-      detectAPI.middleware,
-      fetchRecipeById.middleware
-    )
-    ;
+      .concat(
+        API.middleware,
+        APIwithAuth.middleware,
+        spoonacularApi.middleware,
+        detectYolo.middleware,
+        rSAPI.middleware,
+        detectAPI.middleware,
+        fetchRecipeById.middleware,
+        detectOpenAI.middleware,
+      )
+      ;
 
     return middlewares;
   },
