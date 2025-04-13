@@ -169,6 +169,12 @@ const UCamera = (props: IOCameraProps) => {
   const [yoloDetection] = useDetectImageMutationYolo();
   const [openaiDetection] = useDetectImageMutationFromOpenAI();
 
+  const enum DetectionModel {
+    ROBOFLOW = "roboflow",
+    YOLO = "yolo",
+    OPENAI = "openai",
+  }
+
   useEffect(() => {
     (async () => {
       const { status } = await Camera.requestCameraPermissionsAsync();
@@ -218,7 +224,7 @@ const UCamera = (props: IOCameraProps) => {
       try {
         const photo = await camera.takePictureAsync({base64: true});
         setCapturedImage(photo.uri);
-        handleImageDetection(photo.base64 ?? "", "roboflow");
+        handleImageDetection(photo.base64 ?? "", DetectionModel.OPENAI);
 
         await MediaLibrary.saveToLibraryAsync(photo.uri);
         alert("Picture saved!");
@@ -250,23 +256,23 @@ const UCamera = (props: IOCameraProps) => {
 
     if (!result.canceled) {
       setCapturedImage(result.assets[0].uri);
-      handleImageDetection(result.assets[0].base64 ?? "", "roboflow");
+      handleImageDetection(result.assets[0].base64 ?? "", DetectionModel.OPENAI);
     }
   };
 
-  const handleImageDetection = async (data: string, model: "roboflow" | "yolo" | "openai") => {
+  const handleImageDetection = async (data: string, model: DetectionModel) => {
     try {
       setIsDetectionComplete(false);
 
       let response;
       switch (model) {
-        case "roboflow":
+        case DetectionModel.ROBOFLOW:
           response = await roboflowDetection({ image: data }).unwrap();
           break;
-        case "yolo":
+        case DetectionModel.YOLO:
           response = await yoloDetection({ image: data }).unwrap();
           break;
-        case "openai":
+        case DetectionModel.OPENAI:
           response = await openaiDetection({ image: data }).unwrap();
           break;
         default:
