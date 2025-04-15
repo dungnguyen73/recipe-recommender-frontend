@@ -8,7 +8,8 @@ import { Divider } from "react-native-paper";
 import { Button, ScrollView } from "native-base";
 import { Rating, AirbnbRating } from 'react-native-ratings';
 import { useDispatch, useSelector } from "react-redux";
-import { useRatingRecipeMutation, useUserClickMutation } from "@/Services";
+import { useRatingRecipeMutation, useUserClickMutation, useGetRatingQuery } from "@/Services";
+
 export interface IHomeDetails {
     data: RecommendRecipe | undefined;
     isLoading: boolean;
@@ -21,7 +22,6 @@ interface History {
     favorite: number;
 }
 
-//  Parse the nutrition string
 const parseNutrition = (nutritionStr: string | undefined) => {
     if (!nutritionStr) return null;
     try {
@@ -35,89 +35,111 @@ const parseNutrition = (nutritionStr: string | undefined) => {
 
 export const OverViewRoute = (props: IHomeDetails) => {
     const { data, isLoading } = props;
-    // Parse the nutrition string
     const nutrition = parseNutrition(data?.nutrition);
+    
     const { userData } = useSelector((state: any) => state.auth);
-    // history
-
+    const token = useSelector((state: any) => state.auth.token);
+    
+    const [isClick] = useUserClickMutation();
+    const [ratingContent] = useRatingRecipeMutation();
+    const [rating, setRating] = useState(0);
+    const [comment, setComment] = useState("");
+    const isCalled = useRef(false);
+    
     const [history, setHistory] = useState<History>({
         userId: "",
         recipeId: undefined,
         rating: 0,
         favorite: 0,
     });
-    // Avoid underfined recipeId
-    if (userData) {
-        useEffect(() => {
-            if (data?.RecipeId && history.recipeId === undefined) {
-                setHistory((prevHistory) => ({
-                    ...prevHistory,
-                    recipeId: data?.RecipeId,
-                    userId: userData.user._id,
-                }));
-            }
-        }, [data]);
 
-        useEffect(() => {
-            if (!userData || !userData.user) return;
-            const isFavorite = userData?.user?.favorite?.includes(data?.RecipeId) ?? false;
-            setHistory((prevHistory) => ({
-                ...prevHistory,
-                favorite: isFavorite ? 1 : prevHistory.favorite,
+    useEffect(() => {
+        if (userData?.user && data?.RecipeId) {
+            setHistory((prev) => ({
+                ...prev,
+                userId: userData.user._id,
+                recipeId: data.RecipeId,
             }));
-        }, [userData, data]);
-    }
-    const token = useSelector((state: any) => state.auth.token);
-    const [isClick] = useUserClickMutation()
-    const isCalled = useRef(false);
-    const [ratingContent] = useRatingRecipeMutation()
-    const [rating, setRating] = useState(0);
-    const ratingCompleted = (ratingValue: number) => {
-        setRating(ratingValue);
-        setHistory((prevHistory) => ({
-            ...prevHistory,
-            rating: ratingValue
-        }));
-        
-    };
-    const [comment,setComment] = useState("");
-    useEffect(() => {
-        if (rating > 0) {
-            handlePost();
         }
-    }, [rating, comment]);
-   
-    const handlePost = async () =>{
-        try{
-            const payload = {
-                userId: history.userId,
-                rating : rating,
-                recipeId: history.recipeId as number,
-                comment,
-                token: token
-            };
-            const res = await ratingContent(payload).unwrap();
-        }catch (error) {
-            console.error("Failed to handling", error);
-        }
-    };
+    }, [userData, data]);
+
     useEffect(() => {
-        if (!isCalled.current && history?.userId && history?.recipeId && token ){
+        if (userData?.user?.favorite?.includes(data?.RecipeId)) {
+            setHistory((prev) => ({ ...prev, favorite: 1 }));
+        }
+    }, [userData, data]);
+    
+    useEffect(() => {
+        if (!isCalled.current && history.userId && history.recipeId && token) {
             isCalled.current = true;
-            handleClick();}
-    },[history?.userId, history?.recipeId, token])
-    const handleClick = async () =>{
+            handleClick();
+        }
+    }, [history.userId, history.recipeId, token]);
+    
+    const handleClick = async () => {
         try {
             const payload = {
                 userId: history.userId,
                 recipeId: history.recipeId as number,
-                token:token
+                token,
             };
-            const res = await isClick(payload).unwrap();
-        }catch (error) {
-            console.error("Failed to handling", error);
+            await isClick(payload).unwrap();
+        } catch (error) {
+            console.error("Click tracking failed:", error);
         }
-    }
+    };
+
+    const {
+        data: recipeRating,
+        isSuccess,
+        refetch: fetchOne,
+    } = useGetRatingQuery(
+        {
+            userId: history.userId,
+            recipeId: history.recipeId as number,
+            token,
+        },
+        { skip: !history.recipeId }
+    );
+
+    useEffect(() => {
+        if (history.recipeId) {
+            fetchOne();
+        }
+    }, [history.recipeId, fetchOne]);
+
+    useEffect(() => {
+        if (isSuccess && recipeRating?.rating !== null) {
+            setRating(recipeRating.rating);
+        }
+        if (isSuccess && recipeRating?.comment !== null) {
+            setComment(recipeRating.comment);
+        }
+    }, [isSuccess, recipeRating]);
+    
+    const handlePost = async () => {
+        try {
+            const payload = {
+                userId: history.userId,
+                recipeId: history.recipeId as number,
+                rating,
+                comment,
+                token,
+            };
+            await ratingContent(payload).unwrap();
+        } catch (error) {
+            console.error("Failed to post rating:", error);
+        }
+    };
+    
+    const ratingCompleted = (ratingValue: number) => {
+        setRating(ratingValue);
+        setHistory((prev) => ({
+            ...prev,
+            rating: ratingValue,
+        }));
+    };
+    
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: "#fff", margin: 10, padding: 10 }}>
             <Text style={{ marginVertical: 10, marginBottom: 20, }} > {"\t"}{data?.description}</Text>
@@ -158,7 +180,6 @@ export const OverViewRoute = (props: IHomeDetails) => {
             {userData ?
                 <View style={{ marginVertical: 20 }}>
                     <Text style={{ fontSize: 18, fontWeight: '600' }}> Ratings & Comments</Text>
-
                     <Rating
                         showRating
                         onFinishRating={ratingCompleted}
@@ -179,6 +200,7 @@ export const OverViewRoute = (props: IHomeDetails) => {
                             minHeight: 50,
                             textAlignVertical: 'top',
                             borderWidth: 0.2,
+                            padding: 10,
                         }}
                         value={comment}
                         onChangeText={setComment}
