@@ -1,4 +1,4 @@
-import { User } from "@/Types/UserTypes";
+import { User, RecipeRating } from "@/Types/UserTypes";
 import { API } from "../base";
 
 const userApi = API.injectEndpoints({
@@ -71,9 +71,21 @@ const userApi = API.injectEndpoints({
           }
         }
       }
-    })
+    }),
+    getRating: build.query<RecipeRating, { userId: string, recipeId: number, token: string }>({
+      query: ({ userId, recipeId, token }) => {
+        return {
+          url: `users/${userId}/recipeRating/${recipeId}`,
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        };
+      }
+    }),
   }),
   overrideExisting: true,
 });
 
-export const { useLazyGetUserQuery, useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation, useRatingRecipeMutation, useUserClickMutation } = userApi;
+export const { useLazyGetUserQuery, useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation, useRatingRecipeMutation, useUserClickMutation, useGetRatingQuery } = userApi;
