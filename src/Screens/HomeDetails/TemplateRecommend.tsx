@@ -133,7 +133,7 @@ export const TemplateDetailRecipe = <T,>({ data, isLoading, route }: TemplateDet
                     <FontAwesome name="arrow-left" size={24} />
                 </Pressable>
                 <Text style={{ fontSize: 18, fontWeight: '600', }}>Details</Text>
-                <Pressable onPress={() => setModalVisible(true)} >
+                <Pressable onPress={() => navigation.navigate(RootScreens.HOME as never)} >
                     <FontAwesome name="home" size={24} />
                 </Pressable>
             </View>

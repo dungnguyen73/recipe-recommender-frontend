@@ -2,17 +2,17 @@ import React from "react";
 import { View, Text, StyleSheet, FlatList, Pressable, ImageBackground, SafeAreaView } from "react-native";
 import { FontAwesome } from '@expo/vector-icons';
 import { RootScreens } from '@/Screens';
-import { useNavigation } from '@react-navigation/native';
-import { StatusBar } from "expo-status-bar";
+import { useNavigation, NavigationProp } from '@react-navigation/native';
+import { RootStackParamList } from "@/Navigation";
 import { Spinner } from "native-base";
 import { setRecipe } from "@/Store/reducers";
 import { IconButton } from "@/Components";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
 import { useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
-import { RecommendRecipe, Recipe } from "@/Types";
+import { Recipe } from "@/Types";
 import Toast from 'react-native-toast-message';
-import { checkImageLink, convertTotalTime } from "@/Utils";
+import { checkImageLink } from "@/Utils";
 
 
 const dataCategory = ["All", "Breakfast", "Lunch", "Dinner", "Desserts", "Drink", "Others"]
@@ -21,12 +21,14 @@ export interface IFavouriteProps {
   isLoading: boolean;
 }
 
+type HomeScreenNavigationProp = NavigationProp<RootStackParamList>;
+
 export const Favourite = (props: IFavouriteProps) => {
   const { data, isLoading } = props;
   const { userData } = useSelector((state: any) => state.auth);
   const [removeFavoriteRecipe] = useRemoveFavoriteRecipeMutation();
   const dispatch = useDispatch();
-  const navigation = useNavigation();
+  const navigation = useNavigation<HomeScreenNavigationProp>();
   const token = useSelector((state: any) => state.auth.token);
 
   const showToast = (text1: string, text2: string) => {
@@ -53,19 +55,22 @@ export const Favourite = (props: IFavouriteProps) => {
     }
   }
 
+  const handlePress = () => {
+    navigation.goBack();
+  }
 
-
-  const isRecipeListEmpty = (data.length === 1 && data[0] === undefined) || data.length === 0;
+  let isfound = (!data || data.length == 0) ? false : true
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar style="auto" />
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginVertical: 10 }}>
-        <Pressable onPress={() => { navigation.navigate(RootScreens.HOME as never); }} >
-          <FontAwesome name="arrow-left" size={24} />
-        </Pressable>
-        <Text style={{ fontSize: 18, fontWeight: '600', }}> Favorites</Text>
-        <Pressable onPress={() => { }} />
+          <Pressable onPress={handlePress} >
+              <FontAwesome name="arrow-left" size={24} />
+          </Pressable>
+          <Text style={{ fontSize: 18, fontWeight: '600', }}>Favorites</Text>
+          <Pressable onPress={() => navigation.navigate(RootScreens.HOME as never)} >
+              <FontAwesome name="home" size={24} />
+          </Pressable>
       </View>
       <View>
         <FlatList
@@ -85,7 +90,7 @@ export const Favourite = (props: IFavouriteProps) => {
       {isLoading ? (
         <Spinner style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }} />
       )  : (
-        isRecipeListEmpty ? (
+        !isfound ? (
           <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 }}>
             <Text style={{ fontSize: 16, color: '#676767', textAlign: 'center' }}>
               You have no favorite recipes yet. Start adding your favorite dishes!
@@ -113,9 +118,7 @@ export const Favourite = (props: IFavouriteProps) => {
               <Pressable
                 onPress={() => {
                   dispatch(setRecipe({ recipeId: item?.RecipeId }));
-                  navigation.navigate(RootScreens.DETAIL as never, {
-                    authorId: item?.RecipeId,
-                  });
+                  navigation.navigate(RootScreens.DETAIL, { authorId: item?.RecipeId })
                 }}
               >
                 <View style={styles.card}>
@@ -167,7 +170,6 @@ export const Favourite = (props: IFavouriteProps) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingHorizontal: '5%',
     marginTop: 35,
   },
   card: {
