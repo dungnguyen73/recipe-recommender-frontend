@@ -30,6 +30,6 @@ export const FavouriteContainer = () => {
   if (!userData) {
     return <NotRegister />;
   }
-  favoriteRecipes.shift()
+
   return <Favourite data={favoriteRecipes} isLoading={isLoading}/>;
 };

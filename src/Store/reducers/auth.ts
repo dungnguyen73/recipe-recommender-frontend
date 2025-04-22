@@ -1,4 +1,5 @@
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Config } from "@/Config";
 
 interface User {
@@ -21,14 +22,20 @@ const initialState = {
 
 export const login = createAsyncThunk('login', async (params: { email: string; password: string; }, thunkApi) => {
     try {
-        const response = await fetch(`${Config.API_URL}auth/login`, {
+        const response = await fetch(`${Config.API_URL}/auth/login`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify(params),
         });
-        return response.json();
+        const data = await response.json();
+
+        if (data.token) {
+            await AsyncStorage.setItem('userToken', data.token);
+        }
+
+        return data;
     }
     catch (error) {
         return thunkApi.rejectWithValue(error);
@@ -37,7 +44,7 @@ export const login = createAsyncThunk('login', async (params: { email: string; p
 
 export const register = createAsyncThunk('register', async (params: { name: string; email: string; password: string; }, thunkApi) => {
     try {
-        const response = await fetch(`${Config.API_URL}auth/register`, {
+        const response = await fetch(`${Config.API_URL}/auth/register`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
