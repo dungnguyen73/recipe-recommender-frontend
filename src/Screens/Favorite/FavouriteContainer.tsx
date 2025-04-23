@@ -6,10 +6,10 @@ import NotRegister from "../Register/NotRegister";
 
 export const FavouriteContainer = () => {
   const { userData } = useSelector((state: any) => state.auth);
-  const token = useSelector((state: any) => state.auth.token);
   const favorites = userData?.user.favorite;
   const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
-  const [fetchOne, { data, isSuccess, isLoading, isFetching, error }] = useLazyGetRecipeIdQuery();
+  const [fetchOne] = useLazyGetRecipeIdQuery();
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchFavorites = async () => {
@@ -23,6 +23,7 @@ export const FavouriteContainer = () => {
         recipes.push(response.data);
       }
       setFavoriteRecipes(recipes);
+      setIsLoading(false);
     };
     fetchFavorites();
   }, [fetchOne, favorites]);

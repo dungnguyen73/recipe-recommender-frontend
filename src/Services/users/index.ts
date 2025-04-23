@@ -3,8 +3,17 @@ import { API } from "../base";
 
 const userApi = API.injectEndpoints({
   endpoints: (build) => ({
-    getUser: build.query<User, string>({
-      query: (id) => `users/${id}`,
+    getUser: build.query<User, {id: string, token: string}>({
+      query: ({id, token}) => {
+        return {
+          url: `users/${id}`,
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        };
+      }
     }),
     addFavoriteRecipe: build.mutation<User, { id: string, favorite: number[], token: string }>({
       query: ({ id, favorite ,token}) => {
