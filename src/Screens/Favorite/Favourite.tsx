@@ -30,6 +30,7 @@ export const Favourite = (props: IFavouriteProps) => {
   const dispatch = useDispatch();
   const navigation = useNavigation<HomeScreenNavigationProp>();
   const token = useSelector((state: any) => state.auth.token);
+  console.log(data)
 
   const showToast = (text1: string, text2: string) => {
     Toast.show({
@@ -170,7 +171,7 @@ export const Favourite = (props: IFavouriteProps) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    marginTop: 35,
+    marginTop: 5,
   },
   card: {
     flexDirection: 'row',

@@ -47,10 +47,7 @@ export const SearchResult = (props: SearchResultProp) => {
         </Pressable>
       </View>
       {isLoading ? (
-        <SafeAreaView style={styles.loadingindicator}>
-          <ActivityIndicator size="large" color="#e00f0f" />
-          <Text>Loading...</Text>
-        </SafeAreaView>
+        <Spinner style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }} />
       ) : (
         <View style={styles.recommedRecipe}>
           {!isfound ? (

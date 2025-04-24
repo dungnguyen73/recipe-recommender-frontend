@@ -16,15 +16,16 @@ import { logout } from "@/Store/reducers";
 import { useDispatch } from 'react-redux';
 import { useSelector } from "react-redux";
 import NotRegister from "../Register/NotRegister";
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const UserProfile = () => {
   const { userData } = useSelector((state: any) => state.auth);
   const navigation = useNavigation();
   const dispatch = useDispatch();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     dispatch(logout());
+    await AsyncStorage.removeItem("userData");
     navigation.navigate(RootScreens.LOGIN as never)
   };
 

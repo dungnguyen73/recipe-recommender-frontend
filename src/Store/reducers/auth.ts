@@ -31,9 +31,15 @@ export const login = createAsyncThunk('login', async (params: { email: string; p
         });
         const data = await response.json();
 
-        if (data.token) {
-            await AsyncStorage.setItem('userToken', data.token);
-        }
+        if (data) {
+            const userData = {
+              userId: data.user._id,
+              token: data.access_token,
+            };
+            
+            await AsyncStorage.setItem('userData', JSON.stringify(userData));
+          }
+          
 
         return data;
     }
@@ -51,7 +57,18 @@ export const register = createAsyncThunk('register', async (params: { name: stri
             },
             body: JSON.stringify(params),
         });
-        return response.json();           
+        const data = await response.json();
+        
+        if (data) {
+            const userData = {
+              userId: data.user._id,
+              token: data.access_token,
+            };
+            
+            await AsyncStorage.setItem('userData', JSON.stringify(userData));
+          }
+
+        return data;         
     }
     catch (error) {
         return thunkApi.rejectWithValue(error);
