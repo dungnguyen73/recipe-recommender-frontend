@@ -43,7 +43,7 @@ export const Login = () => {
 
   useEffect(() => {
     if (isSuccess) {
-      navigation.navigate(RootScreens.MAIN as never);
+      navigation.navigate(RootScreens.SURVEY as never);
       setEmail(null);
       setPassword(null);
     }

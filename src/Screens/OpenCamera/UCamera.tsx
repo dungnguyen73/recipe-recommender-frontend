@@ -45,6 +45,7 @@ interface distances {
 }
 
 const screenWidth = Dimensions.get('window').width;
+const itemWidth = (screenWidth - 40) / 3;
 /**
  * UCamera component is responsible for capturing images using the device's camera,
  * picking images from the gallery, and detecting ingredients from the captured or selected images.
@@ -131,7 +132,6 @@ const UCamera = (props: IOCameraProps) => {
   const handlePostRecipe = async () => {
 
     const recipeData = { query: ingredientList.join(",") };
-    console.log(recipeData);
     try {
       setIsRecipeLoading(true);
       recommenderRecipe(recipeData).unwrap()
@@ -445,22 +445,23 @@ const UCamera = (props: IOCameraProps) => {
                       <ScrollView contentContainerStyle={{ flexWrap: 'wrap', flexDirection: 'row' }} style={{ flex: 1 }}>
                         {ingredientList.map((item, index) => (
                           <View key={index} style={{
-                            padding: 10,
+                            padding: 5,
                             borderRadius: 20,
                             borderWidth: 1,
                             backgroundColor: "#fff",
                             margin: 5,
                             display: 'flex',
                             flexDirection: 'row',
-                            justifyContent: "space-between",
+                            justifyContent: "flex-start",
                             alignItems: 'center',
                             flexBasis: '30%',
                           }}>
-                            <Text style={{ color: '#000' }}>{item}</Text>
-                            <MaterialIcons name="check-circle" size={20} color="green" />
+                            <MaterialIcons name="check-circle" size={13} color="green" />
+                            <Text style={{ marginLeft:2, color: '#000', fontSize:13 }} numberOfLines={1}>{item}</Text>
                           </View>
                         ))}
                       </ScrollView>
+                    
                     </>
                   )
                 }

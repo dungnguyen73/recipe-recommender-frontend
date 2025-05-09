@@ -79,10 +79,10 @@ export const Home = (props: IHomeProps) => {
                                     <Text style={styles.headerTitle}> {i18n.t(LocalizationKey.GREETING_TEXT)} 🤔</Text>
                                 </View>
                                 <View style={styles.featureContainer}>
-                                    <NavIcon nameFeature="Meal Planer" nameIcon="calendar" color="#455A64" />
+                                    <NavIcon nameFeature="Meal Planner" nameIcon="calendar" color="#455A64" />
                                     <NavIcon nameFeature="Shopping Cart" nameIcon="shopping-cart" color="#455A64" />
                                     <View style={styles.shadowIcon}>
-                                        <NavIcon nameFeature="Favourite" nameIcon="heart" color="red" onPress={() => navigation.navigate(RootScreens.FAVOURITE as never)} />
+                                        <NavIcon nameFeature="Favorite" nameIcon="heart" color="red" onPress={() => navigation.navigate(RootScreens.FAVOURITE as never)} />
                                     </View>
 
                                 </View>
@@ -211,7 +211,7 @@ export const Home = (props: IHomeProps) => {
                                         }
                                     />
                                 )}
-                            <Text style={styles.minifooter}> __ Cook smart - Tast great __ </Text>
+                            <Text style={styles.minifooter}> __ Cook smart - Taste great __ </Text>
                         </View>
                     </>
                 }

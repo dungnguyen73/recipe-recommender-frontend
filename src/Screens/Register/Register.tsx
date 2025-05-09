@@ -44,7 +44,7 @@ export const Register = () => {
 
   useEffect(() => {
     if (isSuccess) {
-      navigation.navigate(RootScreens.MAIN as never);
+      navigation.navigate(RootScreens.SURVEY as never);
       setName(null);
       setEmail(null);
       setPassword(null);

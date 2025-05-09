@@ -22,7 +22,7 @@ const CategoriesData =[
     {
         id: 'Drink',
         imageUri :'https://www.foodiesfeed.com/wp-content/uploads/2020/04/gin-and-tonic-cocktail-with-orange-and-thyme.jpg',
-        title: 'Drint'
+        title: 'Drink'
     },
     {
         id: 'Others',

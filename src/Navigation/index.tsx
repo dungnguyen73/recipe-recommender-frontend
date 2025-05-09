@@ -24,6 +24,7 @@ import { useSelector, useDispatch } from "react-redux";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { setUserData } from "@/Store/reducers";
 import { useLazyGetUserQuery } from "@/Services";
+import { SurveyContainer } from "@/Screens/Survey";
 
 export type RootStackParamList = {
   [RootScreens.MAIN]: undefined;
@@ -45,6 +46,7 @@ export type RootStackParamList = {
   [RootScreens.FAVOURITE]: undefined;
   [RootScreens.DETAILv2]: { recipeId: number };
   [RootScreens.INSERT_INGREDIENTS]:  undefined;
+  [RootScreens.SURVEY]:  undefined;
 };
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -185,6 +187,11 @@ const ApplicationNavigator = () => {
             <RootStack.Screen 
                 name={RootScreens.INSERT_INGREDIENTS}
                 component={InsertIngredientsContainer}
+                options={{}}
+            />
+            <RootStack.Screen 
+                name={RootScreens.SURVEY}
+                component={SurveyContainer}
                 options={{}}
             />
         </RootStack.Navigator>
