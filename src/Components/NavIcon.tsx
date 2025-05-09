@@ -11,7 +11,7 @@ const { width } = Dimensions.get('window');
 
 const NavIcon: React.FC<FeatureIconProps> = ({color, nameIcon,nameFeature, onPress}) =>{
     return (
-        <View>
+        <View style={{alignItems :'center',}}>
         <Pressable style={styles.container} onPress={onPress}>
             <FontAwesome name={nameIcon} size={(width - 80)/10} color={color} />
         </Pressable>

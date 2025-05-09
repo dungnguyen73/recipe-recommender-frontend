@@ -22,4 +22,5 @@ export enum RootScreens {
   IOTDASHBOARD = "IoTDashboard",
   DETAILv2 = 'Detailv2',
   INSERT_INGREDIENTS = 'InsertIngredients',
+  SURVEY ='Survey'
 }
