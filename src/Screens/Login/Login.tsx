@@ -43,7 +43,9 @@ export const Login = () => {
 
   useEffect(() => {
     if (isSuccess) {
-      navigation.navigate(RootScreens.SURVEY as never);
+      if(!userData?.isSurvey) {
+        navigation.navigate(RootScreens.SURVEY as never);
+      }
       setEmail(null);
       setPassword(null);
     }
@@ -51,7 +53,7 @@ export const Login = () => {
 
   useEffect(() => {
     if (isError) {
-      showToast('error', 'Failed', userData.message);
+      showToast('error', 'Failed', userData?.message || 'Login Failed');
     }
   }, [isError]);
 
