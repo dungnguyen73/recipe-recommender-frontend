@@ -3,12 +3,23 @@ import { API } from "../base";
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Config } from "@/Config";
 
+interface getRecipeRequest {
+  page: number;
+  limit: number;
+  recipe_preference?: string;
+}
+
 export const fetchRecipeById = createApi({
     reducerPath: 'recipeApi',
     baseQuery: fetchBaseQuery({ baseUrl: Config.API_URL }),
     endpoints: (build) => ({
-      getRecipe: build.query<Recipe, { page: number; limit: number }>({
-        query: ({page=1,limit}) => `v2/recipes?page=${page}&limit=${limit}`,
+      getRecipe: build.query<Recipe, getRecipeRequest>({
+        query: (params) => ({
+          url: 'v2/recipes',
+          params,
+          method: 'GET',
+        })
+        
       }),
       getRecipeId: build.query<Recipe, string>({
         query: (id) => `v2/recipes/recipeID/${id}`,
