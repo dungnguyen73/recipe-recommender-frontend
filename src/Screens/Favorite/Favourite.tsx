@@ -30,7 +30,6 @@ export const Favourite = (props: IFavouriteProps) => {
   const dispatch = useDispatch();
   const navigation = useNavigation<HomeScreenNavigationProp>();
   const token = useSelector((state: any) => state.auth.token);
-  console.log(data)
 
   const showToast = (text1: string, text2: string) => {
     Toast.show({

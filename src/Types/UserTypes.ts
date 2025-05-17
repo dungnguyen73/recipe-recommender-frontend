@@ -35,3 +35,14 @@ export interface RecipeRating {
   comment: string;
   timestamp: string;
 }
+
+
+export interface UpdateUserPreferenceRequest {
+  id: string;
+  userPreference: {
+      userType: string;
+      recipeOptions: string[];
+      dietaryRestrictions: string[];
+  },
+  token: string 
+}

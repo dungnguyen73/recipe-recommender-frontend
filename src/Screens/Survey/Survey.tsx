@@ -12,6 +12,9 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import Checkbox from 'expo-checkbox';
 import AntDesign from '@expo/vector-icons/AntDesign';
+import { useUpdateUserPreferenceMutation } from '@/Services';
+import { useSelector } from 'react-redux';
+import { UpdateUserPreferenceRequest } from '@/Types';
 
 const { width } = Dimensions.get('window');
 
@@ -53,6 +56,8 @@ export default function Survey(): JSX.Element {
   const [selectedDietOptions, setSelectedDietOptions] = useState<Record<string, boolean>>({});
   const flatListRef = useRef<FlatList>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { userData } = useSelector((state: any) => state.auth);
+  const [updateUserPreference] = useUpdateUserPreferenceMutation({});
 
   const toggleOption = (option: string, setter: Function) => {
     setter((prev: any) => ({
@@ -61,23 +66,38 @@ export default function Survey(): JSX.Element {
     }));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const userType = Object.entries(selectedUserType)
       .filter(([_, v]) => v)
-      .map(([k]) => k);
-
+      .map(([k]) => k).join(',');
+  
     const recipes = Object.entries(selectedRecipeOptions)
       .filter(([_, v]) => v)
       .map(([k]) => k);
-
+  
     const diets = Object.entries(selectedDietOptions)
       .filter(([_, v]) => v)
       .map(([k]) => k);
-
+  
     console.log('User Type:', userType);
     console.log('Selected recipes:', recipes);
     console.log('Selected dietary restrictions:', diets);
-
+  
+    // send data to backend
+    const payload  = {
+      userType: userType,
+      recipeOptions: recipes,
+      dietaryRestrictions: diets,
+    };
+  
+    updateUserPreference({ id: userData?.user?._id  , userPreference: payload, token: userData?.token })
+      .unwrap()
+      .then((response) => {
+        console.log('User preferences updated successfully:', response);
+      })
+      .catch((error) => {
+        console.error('Error updating user preferences:', error);
+      });
     navigation.navigate('Main' as never);
   };
 
@@ -146,7 +166,7 @@ const renderItem = ({ item, index }: any) => (
       
     </View>
   );
-  
+
 
   return (
     <SafeAreaView style={styles.container}>

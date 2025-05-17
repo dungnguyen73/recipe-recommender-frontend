@@ -43,7 +43,7 @@ export const Login = () => {
 
   useEffect(() => {
     if (isSuccess) {
-      if(!userData?.isSurvey) {
+      if(!userData?.user?.isSurvey) {
         navigation.navigate(RootScreens.SURVEY as never);
       }
       setEmail(null);
