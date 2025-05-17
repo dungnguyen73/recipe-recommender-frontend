@@ -3,7 +3,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import {  Detect } from "@/Types";
 export const detectAPI = createApi({
     reducerPath: 'detectAPI',
-    baseQuery: fetchBaseQuery({ baseUrl: Config.NEW_API_URL }),
+    baseQuery: fetchBaseQuery({ baseUrl: Config.API_URL }),
     endpoints: (build) => ({
       detectImage: build.mutation<any, { image: string }>({
         query: (imageUrl:{image:string}) => ({

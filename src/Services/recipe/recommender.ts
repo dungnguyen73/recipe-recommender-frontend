@@ -3,7 +3,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import {  RecipeRes } from "@/Types";
 export const rSAPI = createApi({
     reducerPath: 'rSAPI',
-    baseQuery: fetchBaseQuery({ baseUrl: Config.NEW_API_URL }),
+    baseQuery: fetchBaseQuery({ baseUrl: Config.API_URL }),
     endpoints: (build) => ({
       recommenderRecipe: build.mutation<any, any>({
         query: (body ) => ({

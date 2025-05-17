@@ -45,6 +45,7 @@ interface distances {
 }
 
 const screenWidth = Dimensions.get('window').width;
+const itemWidth = (screenWidth - 40) / 3;
 /**
  * UCamera component is responsible for capturing images using the device's camera,
  * picking images from the gallery, and detecting ingredients from the captured or selected images.
@@ -131,7 +132,6 @@ const UCamera = (props: IOCameraProps) => {
   const handlePostRecipe = async () => {
 
     const recipeData = { query: ingredientList.join(",") };
-    console.log(recipeData);
     try {
       setIsRecipeLoading(true);
       recommenderRecipe(recipeData).unwrap()
@@ -405,7 +405,19 @@ const UCamera = (props: IOCameraProps) => {
                 style={styles.capturedImage}
               />
               <View style={{ padding: 10, height: 200, justifyContent: "space-between" }}>
-                <Text style={{ color: '#fff', padding: 10, }}>Ingredients</Text>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Text style={{ color: '#fff', padding: 10 }}>Ingredients</Text>
+                  {isDetectionComplete && ( 
+                    <View style={{ flexDirection: 'row', gap: 20, alignItems: 'center' }}>
+                      <IconButton names="edit" color={"white"} widthButton={35} widthIcon={17}
+                        onPress={() => { 
+                          navigation.navigate(RootScreens.INSERT_INGREDIENTS as never); 
+                        }} 
+                      />
+                      <IconButton names="search" color={"white"} onPress={handlePostRecipe} widthButton={35} widthIcon={17} />
+                    </View>
+                  )}
+                </View>
                 {
                   !isDetectionComplete ? (
                     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 10 }}>
@@ -421,8 +433,8 @@ const UCamera = (props: IOCameraProps) => {
                           justifyContent: 'center',
                           gap: 20,
                         }}>
-                          <IconButton names="edit" color={"white"} onPress={() => { 
-                            navigation.navigate(RootScreens.INSERT_INGREDIENTS as never); 
+                          <IconButton names="edit" color={"white"} onPress={() => {
+                            navigation.navigate(RootScreens.INSERT_INGREDIENTS as never);
                           }} />
                           <IconButton names="search" color={"gray"} />
                         </View>
@@ -430,37 +442,30 @@ const UCamera = (props: IOCameraProps) => {
                     </>
                   ) : (
                     <>
-                      <FlatList
-                        data={ingredientList}
-                        numColumns={3}
-                        keyExtractor={(item, index) => index.toString()}
-                        renderItem={({ item }) => (
-                          <View style={{
-                            padding: 10, borderRadius: 20, borderWidth: 1, backgroundColor: "#fff", margin: 5, display: 'flex', flexDirection: 'row', justifyContent: "space-between",
+                      <ScrollView contentContainerStyle={{ flexWrap: 'wrap', flexDirection: 'row' }} style={{ flex: 1 }}>
+                        {ingredientList.map((item, index) => (
+                          <View key={index} style={{
+                            padding: 5,
+                            borderRadius: 20,
+                            borderWidth: 1,
+                            backgroundColor: "#fff",
+                            margin: 5,
+                            display: 'flex',
+                            flexDirection: 'row',
+                            justifyContent: "flex-start",
                             alignItems: 'center',
+                            flexBasis: '30%',
                           }}>
-                            <Text style={{ color: '#000' }}>{item}</Text>
-                            <MaterialIcons name="check-circle" size={20} color="green" />
+                            <MaterialIcons name="check-circle" size={13} color="green" />
+                            <Text style={{ marginLeft:2, color: '#000', fontSize:13 }} numberOfLines={1}>{item}</Text>
                           </View>
-                        )}
-                      />
-                      <View style={{ flex: 1, justifyContent: "flex-end", alignItems: "center" }}>
-                        <View style={{
-                          flexDirection: 'row',
-                          justifyContent: 'center',
-                          gap: 20,
-                        }}>
-                          <IconButton names="edit" color={"white"} onPress={() => { 
-                            navigation.navigate(RootScreens.INSERT_INGREDIENTS as never); 
-                          }} />
-                          <IconButton names="search" color={"white"} onPress={handlePostRecipe} />
-                        </View>
-                      </View>
+                        ))}
+                      </ScrollView>
+                    
                     </>
                   )
                 }
               </View>
-
             </View>
             <View
               style={{
