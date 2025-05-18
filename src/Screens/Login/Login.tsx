@@ -22,18 +22,6 @@ export const Login = () => {
   const navigation = useNavigation();
   const dispatch: ThunkDispatch<{}, {}, AnyAction> = useDispatch();
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const storedEmail = await AsyncStorage.getItem('previous_login_email');
-        setEmail(storedEmail ?? ''); 
-      } catch (error) {
-        console.error('Error retrieving email:', error);
-        setEmail('');
-      }
-    })();
-  }, []);
-
   const showToast = (type1: string, text1: string, text2: string) => {
     Toast.show({
       type: type1,

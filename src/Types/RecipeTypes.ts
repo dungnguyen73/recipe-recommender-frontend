@@ -112,3 +112,10 @@ export interface RecipeRes{
 export interface Detect{
 
 }
+
+export interface getRecipeRequest {
+  page: number;
+  limit: number;
+  search_text?: string;
+  recipe_preferences?: string;
+}

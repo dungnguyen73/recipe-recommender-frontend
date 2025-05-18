@@ -1,13 +1,15 @@
 
 import React, { useState, useEffect } from "react";
-import { useLazySearchByCategoryQuery } from "@/Services";
+import { useLazyGetRecipeQuery, useLazySearchByCategoryQuery } from "@/Services";
 import { useTypedSelector } from "@/Store";
-import { Recipe } from "@/Types";
+import { getRecipeRequest, Recipe } from "@/Types";
 import { ActivityIndicator, Text } from "react-native";
 
 import { SearchResult } from "./SearchResult";
+import { useSelector } from "react-redux";
 
 export const SearchResultContainer = () => {
+  const { userData, ...rest } = useSelector((state: any) => state.auth);
   const searchkey = useTypedSelector(state => state.home.searchKey);
   
   const [page, setPage] = useState(1);
@@ -16,16 +18,21 @@ export const SearchResultContainer = () => {
   const [hasMore, setHasMore] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
 
-  const [fetchOne, { isLoading, isFetching, error }] = useLazySearchByCategoryQuery();
+  const [fetchOne, { isLoading, isFetching, error }] = useLazyGetRecipeQuery({});
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetchOne({
-          name: searchkey,
-          page: page,
+        const fetchPayload : getRecipeRequest = {
+          search_text: searchkey,
+          page,
           limit,
-        }).unwrap();
+        }
+        if(!searchkey) {
+          fetchPayload.recipe_preferences = userData?.user?.recipe_preference?.join(",");
+        }
+
+        const response = await fetchOne(fetchPayload).unwrap();
 
         if (Array.isArray(response)) {
           setRecipes(prev => (page === 1 ? response : [...prev, ...response]));

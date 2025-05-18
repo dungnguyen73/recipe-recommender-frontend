@@ -7,29 +7,36 @@ import { RootScreens } from "..";
 import { useSelector } from "react-redux";
 
 import CategoriesData from './CategoriesData'
+import { getRecipeRequest, Recipe } from "@/Types";
 
 
 
 export const HomeContainer = () => {
   const { userData, ...rest } = useSelector((state: any) => state.auth);
-
-  const [fetchOne, { data, isSuccess, isLoading, isFetching, error }] =
-    useLazyGetRecipeQuery(    );
-  const [limit] = useState(15);
-  const [page] = useState(Math.floor(Math.random() * 100) + 1);
-
-  useEffect(() => {
-    fetchOne({limit,page,
-      recipe_preference: userData?.recipe_preference,
-    });
-  }, [fetchOne]);
-
+  const [recipes, setRecipes] = useState<Recipe[]>([]);
+  const [fetchRecipes, { data, isSuccess, isLoading, isFetching, error }] =
+    useLazyGetRecipeQuery({});
+  const [limit] = useState(10);
+  const [page] = useState(1);
 
   useEffect(() => {
-    if (isSuccess) {
-
+    const fetchRecipePayload : getRecipeRequest = 
+    {
+      limit,
+      page,
+      recipe_preferences: userData?.user?.recipe_preference?.join(","),
     }
+    fetchRecipes(fetchRecipePayload).unwrap()
+    .then((response) => {
+      setRecipes(response);
+    })
+    .catch((error) => {
+      console.error("Error fetching data:", error);
+    });
+
   }, []);
 
-  return <Home data={data} isLoading={isLoading} dataCategories={CategoriesData} />
+
+
+  return <Home data={recipes} isLoading={isLoading} dataCategories={CategoriesData} />
 };
