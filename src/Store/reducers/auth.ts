@@ -38,6 +38,7 @@ export const login = createAsyncThunk('login', async (params: { email: string; p
             };
             
             await AsyncStorage.setItem('userData', JSON.stringify(userData));
+            await AsyncStorage.setItem('previous_login_email', params.email || '');
           }
           
 

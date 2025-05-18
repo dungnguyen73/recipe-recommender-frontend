@@ -49,7 +49,6 @@ export const Login = () => {
         password,
       };
       dispatch(login(params));
-      await AsyncStorage.setItem('previous_login_email', email || '');
     } else {
       showToast('error', 'Failed', 'Vui lòng điền đầy đủ thông tin');
     }
@@ -61,7 +60,7 @@ export const Login = () => {
         navigation.navigate(RootScreens.SURVEY as never);
       }
       else {
-        navigation.navigate(RootScreens.HOME as never);
+        navigation.navigate(RootScreens.MAIN as never);
       }
     }
   }, [isSuccess]);
