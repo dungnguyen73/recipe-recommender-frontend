@@ -90,7 +90,7 @@ export default function Survey(): JSX.Element {
       dietaryRestrictions: diets,
     };
   
-    updateUserPreference({ id: userData?.user?._id  , userPreference: payload, token: userData?.token })
+    updateUserPreference({ id: userData?.user?._id  , userPreference: payload, token: userData?.access_token })
       .unwrap()
       .then((response) => {
         console.log('User preferences updated successfully:', response);

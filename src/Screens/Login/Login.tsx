@@ -12,14 +12,27 @@ import Poppins_Regular from "assets/Fonts/Poppins/Poppins-Regular.ttf";
 import { useFonts } from "expo-font";
 import Toast from 'react-native-toast-message';
 import { i18n, LocalizationKey } from "@/Localization";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export const Login = () => {
-  const [email, setEmail] = useState<string | null>(null);
+  const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string | null>(null);
 
   const { userData, isLoading, isSuccess, isError } = useSelector((state: any) => state.auth);
   const navigation = useNavigation();
   const dispatch: ThunkDispatch<{}, {}, AnyAction> = useDispatch();
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const storedEmail = await AsyncStorage.getItem('previous_login_email');
+        setEmail(storedEmail ?? ''); 
+      } catch (error) {
+        console.error('Error retrieving email:', error);
+        setEmail('');
+      }
+    })();
+  }, []);
 
   const showToast = (type1: string, text1: string, text2: string) => {
     Toast.show({
@@ -29,13 +42,14 @@ export const Login = () => {
     });
   }
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     if (email && password) {
       const params = {
         email,
         password,
       };
       dispatch(login(params));
+      await AsyncStorage.setItem('previous_login_email', email || '');
     } else {
       showToast('error', 'Failed', 'Vui lòng điền đầy đủ thông tin');
     }
@@ -43,11 +57,12 @@ export const Login = () => {
 
   useEffect(() => {
     if (isSuccess) {
-      if(!userData?.user?.isSurvey) {
+      if(!userData?.user?.isSurveyed) {
         navigation.navigate(RootScreens.SURVEY as never);
       }
-      setEmail(null);
-      setPassword(null);
+      else {
+        navigation.navigate(RootScreens.HOME as never);
+      }
     }
   }, [isSuccess]);
 

@@ -45,8 +45,8 @@ export const UserProfile = () => {
         <View style={styles.block1}>
           <Text style={styles.NavText}>Profile</Text>
           <Image source={logo} style={styles.avatar} />
-          <Text style={styles.name}>{userData.user.name}</Text>
-          <Text style={styles.email}>{userData.user.email}</Text>
+          <Text style={styles.name}>{userData?.user?.name || ''}</Text>
+          <Text style={styles.email}>{userData?.user?.email || ''}</Text>
         </View>
         <View style={styles.block2}>
           <Text style={{ alignItems: 'flex-start', margin: 20, fontFamily: "Poppins-SemiBold", }}>Settings</Text>

@@ -1,4 +1,4 @@
-import { User, RecipeRating } from "@/Types/UserTypes";
+import { User, RecipeRating, UpdateUserPreferenceRequest } from "@/Types/UserTypes";
 import { API } from "../base";
 
 const userApi = API.injectEndpoints({
@@ -93,8 +93,27 @@ const userApi = API.injectEndpoints({
         };
       }
     }),
+    updateUserPreference: build.mutation<User, UpdateUserPreferenceRequest>({
+      query: ({ id, userPreference, token }) => ({
+        url: `users/${id}/preferences`,
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: userPreference,
+      })
   }),
-  overrideExisting: true,
+  }),
 });
 
-export const { useLazyGetUserQuery, useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation, useRatingRecipeMutation, useUserClickMutation, useGetRatingQuery } = userApi;
+export const { 
+  useLazyGetUserQuery,
+  useAddFavoriteRecipeMutation, 
+  useRemoveFavoriteRecipeMutation, 
+  useRatingRecipeMutation, 
+  useUserClickMutation, 
+  useGetRatingQuery,
+  useUpdateUserPreferenceMutation,
+} 
+  = userApi;

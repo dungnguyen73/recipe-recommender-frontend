@@ -33,8 +33,8 @@ export const login = createAsyncThunk('login', async (params: { email: string; p
 
         if (data) {
             const userData = {
-              userId: data.user._id,
-              token: data.access_token,
+              userId: data?.user?._id,
+              token: data?.access_token,
             };
             
             await AsyncStorage.setItem('userData', JSON.stringify(userData));
