@@ -59,7 +59,7 @@ export const InsertIngredients = (props: IInsertIngredientsProps) => {
             <View
                 style={styles.container}
             >
-                <IconButton names="arrow-left" colorRadient={["transparent", "transparent"]}
+                <IconButton names="arrow-left" gradientColors={["transparent", "transparent"]}
                     color={"black"} onPress={() => {
                         navigation.navigate(RootScreens.OCAMERA as never);
                     }} ></IconButton>
@@ -67,7 +67,7 @@ export const InsertIngredients = (props: IInsertIngredientsProps) => {
 
                 <IconButton
                     names="home"
-                    colorRadient={["transparent", "transparent"]}
+                    gradientColors={["transparent", "transparent"]}
                     color={"black"}
                     onPress={handlePress}
                 ></IconButton>

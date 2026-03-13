@@ -128,7 +128,7 @@ export const HomeDetails = (props: IHomeDetails) => {
                         ...userData,
                         user: {
                           ...userData.user,
-                          favorite: userData.user.favorite.filter((id: number) => id !== data.id),
+                          favorite: userData.user.favorite.filter((id: string) => id !== data?.id),
                         },
                       };
                       setColor('white');

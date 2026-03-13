@@ -3,13 +3,13 @@ import React from "react";
 import { View, Text, StyleSheet, Image, SafeAreaView, Pressable } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Button, Input, Stack } from "native-base";
-import { Recipe } from "@/Services";
+import { Recipe } from "@/Types";
 import logo from "assets/Logo.png";
 import { FontAwesome } from '@expo/vector-icons';
 import { RootScreens } from '@/Screens';
 import { useNavigation } from '@react-navigation/native';
 export interface IProfileDetailProps {
-    data: Recipe | void;
+    data: Recipe[];
     isLoading: boolean;
 }
 

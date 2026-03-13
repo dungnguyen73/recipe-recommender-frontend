@@ -118,7 +118,9 @@ export const TemplateDetailRecipe = <T,>({ data, isLoading, route }: TemplateDet
             newKey = key.split(" ")[0];
         }
 
-        acc[newKey] = value;
+        if (typeof value === "string") {
+            acc[newKey] = value;
+        }
         return acc;
     }, {} as Record<string, string>);
     const totalTime = formattedTimes?.Total;

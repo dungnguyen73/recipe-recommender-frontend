@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, {useEffect, useRef, useState} from "react";
 import { StyleSheet, View, Text, Dimensions, Platform, Image, FlatList } from "react-native";
-import { Camera, FlashMode } from "expo-camera/legacy";
+import {Camera, CameraView, FlashMode} from "expo-camera";
 import * as MediaLibrary from "expo-media-library";
 import { RootScreens } from "@/Screens";
 import { useNavigation } from "@react-navigation/native";
@@ -25,7 +25,7 @@ import {
   useRecommenderRecipeMutation,
   useDetectImageMutationFromOpenAI,
 } from "@/Services";
-import { Config } from "@/Config";
+
 import { ActivityIndicator } from "react-native-paper";
 import { useTypedSelector } from "@/Store";
 import { MaterialIcons } from "@expo/vector-icons";
@@ -150,9 +150,9 @@ const UCamera = (props: IOCameraProps) => {
 
   const [hasCameraPermission, setHasCameraPermission] =
     useState<boolean>(false);
-  const [camera, setCamera] = useState<Camera | null>(null);
+  const cameraRef = useRef<CameraView>(null);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
-  const [flash, setFlash] = useState(FlashMode.off);
+  const [flash, setFlash] = useState<FlashMode>("off");
 
   const { height, width } = Dimensions.get("window");
   const screenRatio = height / width;
@@ -181,55 +181,20 @@ const UCamera = (props: IOCameraProps) => {
     })();
   }, []);
 
-  const prepareRatio = async () => {
-    let desiredRatio = "4:3";
-    if (Platform.OS === "android" && camera) {
-      const ratios = await camera.getSupportedRatiosAsync();
-      let distances: distances = {};
-      let realRatios: realRatios = {};
-      let minDistance: string | null = null;
-      for (const ratio of ratios) {
-        const parts = ratio.split(":");
-        const realRatio = parseInt(parts[0]) / parseInt(parts[1]);
-        realRatios[ratio] = realRatio;
-        const distance = screenRatio - realRatio;
-        distances[ratio] = realRatio;
-        if (
-          minDistance === null ||
-          (distance >= 0 && distance < distances[minDistance])
-        ) {
-          minDistance = ratio;
-        }
-      }
-      if (minDistance) desiredRatio = minDistance;
-      const remainder = Math.floor(
-        (height - realRatios[desiredRatio] * width) / 2
-      );
-      setImagePadding(remainder);
-      setRatio(desiredRatio);
-      setIsRatioSet(true);
-    }
-  };
-
-  const setCameraReady = async () => {
-    if (isRatioSet) {
-      await prepareRatio();
-    }
-  };
+  // const setCameraReady = async () => {
+  //   if (isRatioSet) {
+  //     await prepareRatio();
+  //   }
+  // };
 
 
   const takePicture = async () => {
-    if (camera) {
-      try {
-        const photo = await camera.takePictureAsync({base64: true});
-        setCapturedImage(photo.uri);
-        handleImageDetection(photo.base64 ?? "", DetectionModel.OPENAI);
+    const photo = await cameraRef.current?.takePictureAsync({
+      base64: true,
+    });
 
-        await MediaLibrary.saveToLibraryAsync(photo.uri);
-        alert("Picture saved!");
-      } catch (error) {
-        console.error("Failed to take or save the picture:", error);
-      }
+    if (photo) {
+      setCapturedImage(photo.uri);
     }
   };
 
@@ -344,18 +309,16 @@ const UCamera = (props: IOCameraProps) => {
                 names="flash"
                 onPress={() => {
                   setFlash(
-                    flash === FlashMode.off ? FlashMode.on : FlashMode.off
+                    flash === "off" ? "on" : "off"
                   );
                 }}
               ></IconButton>
             </View>
-            <Camera
-              style={styles.camera}
-              flashMode={flash}
-              onCameraReady={setCameraReady}
-              ratio={ratio}
-              ref={(ref) => setCamera(ref)}
-            ></Camera>
+            <CameraView
+                ref={cameraRef}
+                style={{ flex: 1 }}
+                flash={flash}
+            />
             <View
               style={{ alignItems: "center", marginBottom: 60, padding: 30 }}
             >
@@ -383,7 +346,7 @@ const UCamera = (props: IOCameraProps) => {
                   paddingHorizontal: 20,
                 }}
               >
-                <IconButton names="times" colorRadient={["transparent", "transparent"]}
+                <IconButton names="times" gradientColors={["transparent", "transparent"]}
                   color={"white"} onPress={() => {
                     dispatch(clearIngredients())
                     setCapturedImage(null)
@@ -393,7 +356,7 @@ const UCamera = (props: IOCameraProps) => {
 
                 <IconButton
                   names="home"
-                  colorRadient={["transparent", "transparent"]}
+                  gradientColors={["transparent", "transparent"]}
 
                   color={"white"}
                   onPress={handlePress}

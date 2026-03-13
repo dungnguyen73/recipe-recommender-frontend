@@ -1,5 +1,5 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import React, { useEffect } from 'react';
+import React, {JSX, useEffect} from 'react';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import Foundation from '@expo/vector-icons/Foundation';
 import { RootScreens } from '@/Screens';

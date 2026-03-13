@@ -6,7 +6,7 @@ import { View, Text, StyleSheet, FlatList, Touchable, TouchableOpacity, Pressabl
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Button, InputRightAddon, InputGroup, Box } from "native-base";
-import { Recipe } from "@/Services";
+import { Recipe } from "@/Types";
 import { RootScreens } from "..";
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { RootStackParamList } from "@/Navigation";

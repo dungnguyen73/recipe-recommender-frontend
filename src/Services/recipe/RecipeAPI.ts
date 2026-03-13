@@ -30,6 +30,6 @@ export const fetchRecipeById = createApi({
   });
   
   
-  export const { useLazyGetRecipeQuery, useLazyGetRecipeIdQuery,useLazySearchByCategoryQuery, useLazySearchByKeywordsQuery } = fetchRecipeById;
+  export const { useGetRecipeQuery, useLazyGetRecipeQuery, useLazyGetRecipeIdQuery,useLazySearchByCategoryQuery, useLazySearchByKeywordsQuery } = fetchRecipeById;
 
 

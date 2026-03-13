@@ -22,7 +22,7 @@ export const SearchInputContainer = () => {
         const fetchData = async () => {
           try {
             const response = await fetchOne({
-              name: searchkey,
+              search_text: searchkey,
               page: page,
               limit,
             }).unwrap();

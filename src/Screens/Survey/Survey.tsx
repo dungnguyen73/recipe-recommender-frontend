@@ -1,5 +1,5 @@
 
-import React, { useState, useRef } from 'react';
+import React, {useState, useRef, JSX} from 'react';
 import {
   View,
   Text,
@@ -49,7 +49,7 @@ const dietaryRestrictions: string[] = [
   'Other',
 ];
 
-export default function Survey(): JSX.Element {
+export const Survey= () => {
   const navigation = useNavigation();
   const [selectedUserType, setSelectedUserType] = useState<Record<string, boolean>>({});
   const [selectedRecipeOptions, setSelectedRecipeOptions] = useState<Record<string, boolean>>({});

@@ -40,10 +40,11 @@ export const Onboarding_0 = ({ navigation, }: Onboarding_0ScreenNavigatorProps) 
     //     )
     // }
 
-    const [language,setLanguage] = useState(Language.ENGLISH);
+    const [language,setLanguage] = useState<Language>(Language.ENGLISH);
     useEffect (()=>{
         i18n.locale = language;
     },[language])
+
     return (
         <View style={styles.container}>
             <ImageBackground source={background} resizeMode='cover' style={styles.background_image}>
@@ -64,10 +65,10 @@ export const Onboarding_0 = ({ navigation, }: Onboarding_0ScreenNavigatorProps) 
                     borderWidth={0}
                     // bg="transparent"
                     color="gray.500"
-                    onValueChange={(itemValue) => setLanguage(itemValue)}
+                    onValueChange={(itemValue: string) => setLanguage(itemValue as Language)}
                 >
-                    <Select.Item label="English" value={Language.ENGLISH} />
-                    <Select.Item label="Vietnamese" value={Language.VIETNAMESE} />
+                    <Select.Item label="English" value={Language.ENGLISH as Language} />
+                    <Select.Item label="Vietnamese" value={Language.VIETNAMESE as Language} />
                 </Select>
             </Box>
                     </View>

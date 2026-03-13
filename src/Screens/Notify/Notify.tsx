@@ -1,9 +1,8 @@
-import { i18n, LocalizationKey } from "@/Localization";
 import React from "react";
 import { View, Text, StyleSheet, SafeAreaView } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { HStack, Spinner, Heading, Box, Pressable } from "native-base";
-import { Recipe } from "@/Services";
+import { Recipe } from "@/Types";
 import { Entypo } from '@expo/vector-icons';
 import { FontAwesome } from '@expo/vector-icons';
 import { useSelector } from "react-redux";
@@ -12,7 +11,7 @@ import { RootScreens } from '@/Screens';
 import NotRegister from "../Register/NotRegister";
 
 export interface INotifyProps {
-  data: Recipe | void;
+  data: Recipe[];
   isLoading: boolean;
 }
 

@@ -54,7 +54,7 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
   }
   let image = "https://picsum.photos/700";
   if (data != undefined) {
-    image = checkImageLink(data.Images);
+    image = checkImageLink(data.image_url);
   }
 
   const navigation = useNavigation();
@@ -89,11 +89,17 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
   const DATA :ItemData[] =[
     {
         id: '1',
-        content: data?.RecipeIngredientParts.toString().slice(3, -2).split('", "') 
+        content: (data?.RecipeIngredientParts ?? "")
+            .toString()
+            .slice(3, -2)
+            .split('", "')
     },
     {
         id: '2',
-        content:data?.RecipeInstructions.toString().slice(3, -2).split('", "') 
+        content: (data?.RecipeIngredientParts ?? "")
+            .toString()
+            .slice(3, -2)
+            .split('", "')
     },
 ]
   return (
@@ -108,7 +114,11 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
         {userData ?
           <IconButton names="heart" onPress={() => {
             if (userData.user.favorite.includes(data?.RecipeId)) {
-              removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId ?? 0] });
+              removeFavoriteRecipe({
+                id: userData.user._id ?? '',
+                favorite: [data?.RecipeId ?? 0],
+                token: ""
+              });
               const updatedUserData = {
                 ...userData,
                 user: {
@@ -120,7 +130,11 @@ export const RecipeDetailAll = (props: IRecipeDetailAll) => {
               showToast('error', 'Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
               return;
             }
-            addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.RecipeId ?? 0] });
+            addFavoriteRecipe({
+              id: userData.user._id ?? '',
+              favorite: [data?.RecipeId ?? 0]  ,
+              token: ''
+            });
             const updatedUserData = {
               ...userData,
               user: {

@@ -8,9 +8,9 @@ export const NotifyContainer = () => {
   const [fetchOne, { data, isSuccess, isLoading, isFetching, error }] =
   useLazyGetRecipeQuery();
 
-  useEffect(() => {
-    fetchOne();
-  }, [fetchOne]);
+  // useEffect(() => {
+  //   fetchOne();
+  // }, [fetchOne]);
 
-  return <Notify data={data} isLoading={isLoading} />;
+  return <Notify data={data ?? []} isLoading={isLoading} />;
 };

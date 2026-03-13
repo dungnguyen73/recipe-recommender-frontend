@@ -16,7 +16,7 @@ import { SearchInputContainer } from "@/Screens/SearchInput";
 import { AuthenContainer } from "@/Screens/Authen";
 import { LoginContainer } from "@/Screens/Login";
 import { RegisterContainer } from "@/Screens/Register";
-import { IoTDashboardContainer } from "@/Screens/IoTDashboard";
+
 import { RecipeDetailScreenContainer } from "@/Screens/RecipeDetailv2";
 import { FavouriteContainer } from "@/Screens/Favorite/FavouriteContainer";
 import { InsertIngredientsContainer } from "@/Screens/InsertIngredients/InsertIngredientsContainer";
@@ -169,11 +169,11 @@ const ApplicationNavigator = () => {
                 component={SearchInputContainer}
                 options={{}}
             />
-            <RootStack.Screen
-                name={RootScreens.IOTDASHBOARD}
-                component={IoTDashboardContainer}
-                options={{}}
-            />
+            {/*<RootStack.Screen*/}
+            {/*    name={RootScreens.IOTDASHBOARD}*/}
+            {/*    component={IoTDashboardContainer}*/}
+            {/*    options={{}}*/}
+            {/*/>*/}
             <RootStack.Screen
                 name={RootScreens.FAVOURITE}
                 component={FavouriteContainer}

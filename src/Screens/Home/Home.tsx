@@ -10,7 +10,6 @@ import {
     TextInput,
     ImageBackground,
     Dimensions,
-    Image
 } from "react-native";
 import { Box } from "native-base";
 import { RootScreens } from "..";
@@ -25,7 +24,7 @@ import { CategoryCard } from "@/Components";
 import Toast from "react-native-toast-message";
 import { RecommendRecipe } from "@/Types";
 import NavIcon from "@/Components/NavIcon";
-import { MaterialIcons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { MaterialIcons } from "@expo/vector-icons";
 import AntDesign from '@expo/vector-icons/AntDesign';
 import background from "assets/Background/DiscoverImage.jpg";
 import Poor_Story from "assets/Fonts/Poor_Story/PoorStory-Regular.ttf";
@@ -47,12 +46,7 @@ type HomeScreenNavigationProp = NavigationProp<RootStackParamList>;
 const placeholders = ["Search recipes", "Explore new dishes", " Find ingredients "];
 
 export const Home = (props: IHomeProps) => {
-    const [fontsLoaded] = useFonts({
-        "Poor_Story": Poor_Story,
-    })
-    // if (!fontsLoaded) {
-    //     return null; 
-    // }
+
     const navigation = useNavigation<HomeScreenNavigationProp>();
     const { data, isLoading, dataCategories } = props;
     const dispatch = useDispatch();
@@ -102,7 +96,7 @@ export const Home = (props: IHomeProps) => {
                         <View style={styles.categoryContainer}>
                             <Box>
                                 <View style={styles.heading}>
-                                    <Text style={styles.categorystyle}>{i18n.t(LocalizationKey.CATEGORY)}</Text>
+                                    <Text style={styles.categoryStyle}>{i18n.t(LocalizationKey.CATEGORY)}</Text>
                                 </View>
                                 <FlatList
                                     horizontal
@@ -126,7 +120,7 @@ export const Home = (props: IHomeProps) => {
                         <View style={styles.categoryContainer}>
                             <Box>
                                 <View style={styles.heading}>
-                                    <Text style={styles.categorystyle}>{i18n.t(LocalizationKey.DISCOVERY)}</Text>
+                                    <Text style={styles.categoryStyle}>{i18n.t(LocalizationKey.DISCOVERY)}</Text>
                                 </View>
                                 <View style={styles.cardContainer}>
                                     <ImageBackground
@@ -165,12 +159,12 @@ export const Home = (props: IHomeProps) => {
                                         navigation.navigate(RootScreens.SEARCHRESULT);
                                     }}
                                 >
-                                    <AntDesign name="arrowright" size={24} color="black" />
+                                    <AntDesign name="arrow-right" size={24} color="black" />
                                 </Pressable>
                             </Box>
                             {isLoading ? (
 
-                                <SafeAreaView style={styles.loadingindicator}>
+                                <SafeAreaView style={styles.loadingIndicator}>
                                     <ActivityIndicator size="large" color="#e00f0f" />
                                     <Text>Loading...</Text>
                                 </SafeAreaView>
@@ -204,14 +198,14 @@ export const Home = (props: IHomeProps) => {
                                                             navigation.navigate(RootScreens.SEARCHRESULT);
                                                         }}
                                                     >
-                                                        <AntDesign name="arrowright" size={30} color="white" />
+                                                        <AntDesign name="arrow-right" size={30} color="white" />
                                                     </Pressable>
                                                 </View>
                                             </>
                                         }
                                     />
                                 )}
-                            <Text style={styles.minifooter}> __ Cook smart - Taste great __ </Text>
+                            <Text style={styles.miniFooter}> __ Cook smart - Taste great __ </Text>
                         </View>
                     </>
                 }
@@ -254,7 +248,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 5,
         fontWeight: "bold",
     },
-    categorystyle: {
+    categoryStyle: {
         fontSize: 20,
         fontWeight: "bold",
         color: "#000",
@@ -279,7 +273,7 @@ const styles = StyleSheet.create({
         fontWeight: "bold",
         color: "#333",
     },
-    loadingindicator: {
+    loadingIndicator: {
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -308,11 +302,11 @@ const styles = StyleSheet.create({
     },
     gradient: {
         flexWrap: "wrap",
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         justifyContent: 'center',
 
     },
-    minifooter: {
+    miniFooter: {
         marginTop: 20,
         color: '#B5B5B5',
         textAlign: 'center'

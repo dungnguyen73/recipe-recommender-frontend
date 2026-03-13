@@ -15,6 +15,8 @@ export interface Recipe {
   author:string;
   description: string;
   rating: number;
+  RecipeIngredientParts?: string;
+  RecipeInstructions?: string;
 }
 
 interface ImageInfo {

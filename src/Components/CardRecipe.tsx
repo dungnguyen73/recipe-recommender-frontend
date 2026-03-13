@@ -69,7 +69,7 @@ const CardRecipe: React.FC<CardRecipeProps> = ({ recipeId, name, onPress, link }
                         style={styles.cardImage}
                     >
                         <View style={{justifyContent:'flex-end', flexDirection:'row', margin:5}}>
-                            <IconButton names="heart" widthButton={35} widthIcon={18} colorRadient={['#fff','#fff']} onPress={() => {
+                            <IconButton names="heart" widthButton={35} widthIcon={18} gradientColors={['#fff','#fff']} onPress={() => {
                                 const isFavorite = userData.user.favorite.includes(recipeId);
                                 const updatedFavorites = isFavorite
                                     ? userData.user.favorite.filter((id: number) => id !== recipeId)

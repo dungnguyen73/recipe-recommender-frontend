@@ -1,15 +1,11 @@
-import { i18n, LocalizationKey } from "@/Localization";
-import React, { useEffect, useRef, useState } from "react";
-import { View, Text, StyleSheet, Pressable, Image } from "react-native";
-import { StatusBar } from "expo-status-bar";
-import { HStack, Spinner, Heading } from "native-base";
+import React, { useEffect, useRef, useState} from "react";
+import { View, Text, StyleSheet, Image } from "react-native";
 
-import { Camera, CameraType, FlashMode } from 'expo-camera/legacy'
+import {Camera, CameraType, CameraView, FlashMode} from 'expo-camera'
 import * as MediaLibrary from 'expo-media-library'
 import { Button } from "@/Components";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { RouteProp,useRoute } from "@react-navigation/native";
-import { User } from "../../Types";
+import { User } from "@/Types";
 
 export interface ICameraProps {
   data: User | undefined;
@@ -25,9 +21,9 @@ export const CameraScreen = (props: ICameraProps) => {
   const { data, isLoading } = props;
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean>(false);
   const [image, setImage] = useState<string | null>(null);
-  const [type, setType] = useState(CameraType.back);
-  const [flash, setFlash] = useState(FlashMode.off);
-  const cameraRef = useRef<Camera | null>(null);
+  const [type, setType] = useState<CameraType>("back");
+  const [flash, setFlash] = useState<FlashMode>("off");
+  const cameraRef = useRef<React.ComponentRef<typeof CameraView> | null>(null);
 
   useEffect(() => {
     const requestPermissions = async () => {
@@ -66,7 +62,7 @@ export const CameraScreen = (props: ICameraProps) => {
       }
     }
   }
-  if (hasCameraPermission === false) {
+  if (!hasCameraPermission) {
     return <Text> No access to camera</Text>
   }
 
@@ -76,10 +72,10 @@ export const CameraScreen = (props: ICameraProps) => {
   return (
     <View style={styles.container}>
       {!image ?
-      <Camera
+      <CameraView
       style={styles.camera}
-      type={type}
-      flashMode={flash}
+      facing={type}
+      flash={flash}
       ref={cameraRef}
     >
       <View
@@ -90,16 +86,16 @@ export const CameraScreen = (props: ICameraProps) => {
       }}
       >
         <Button title="reweet" onPress={() =>{
-          setType(type === CameraType.back ? CameraType.front : CameraType.back)
+          setType(type === "back" ? "front" : "back")
         }}></Button>
         <Button title="flash" 
-        color={flash === FlashMode.off ? 'grey': '#f1f1f1'}
+        color={flash === "off" ? 'grey': '#f1f1f1'}
         onPress={() =>{
-          setFlash(flash === FlashMode.off ? FlashMode.on : FlashMode.off )  
+          setFlash(flash === "off" ? "on" : "off" )
         }}></Button>
       </View>
       <Button title="Take a picture" onPress={takePicture}></Button>
-    </Camera>
+    </CameraView>
     :
     <Image source={{uri:image}}  style={styles.camera}/>
     }

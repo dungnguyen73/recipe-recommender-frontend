@@ -9,7 +9,7 @@ import { setRecipe } from "@/Store/reducers";
 import { IconButton } from "@/Components";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
-import { useRemoveFavoriteRecipeMutation } from "@/Services/users/index";
+import { useRemoveFavoriteRecipeMutation } from "@/Services";
 import { Recipe } from "@/Types";
 import Toast from 'react-native-toast-message';
 import { checkImageLink } from "@/Utils";
@@ -133,7 +133,7 @@ export const Favourite = (props: IFavouriteProps) => {
                       <IconButton
                         names="heart"
                         widthIcon={20}
-                        colorRadient={["transparent", "transparent"]}
+                        gradientColors={["transparent", "transparent"]}
                         widthButton={35}
                         onPress={() => {
                           removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [item?.RecipeId as never],token:token });

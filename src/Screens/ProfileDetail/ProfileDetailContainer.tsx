@@ -1,16 +1,16 @@
 import { ProfileDetail } from "./ProfileDetail";
 import React, { useState, useEffect } from "react";
-import { useLazyGetRecipeQuery } from "@/Services";
+import {useGetRecipeQuery, useLazyGetRecipeQuery} from "@/Services";
+import {getRecipeRequest} from "@/Types";
 
 export const ProfileDetailContainer = () => {
  // const [userId, setUserId] = useState("1");
 
-  const [fetchOne, { data, isSuccess, isLoading, isFetching, error }] =
-  useLazyGetRecipeQuery();
+  const { data, isLoading } = useGetRecipeQuery({
+    page: 1,
+    limit: 10
+  });
 
-  useEffect(() => {
-    fetchOne();
-  }, [fetchOne]);
 
-  return <ProfileDetail data={data} isLoading={isLoading} />;
+  return <ProfileDetail data={data ?? []} isLoading={isLoading} />;
 };
