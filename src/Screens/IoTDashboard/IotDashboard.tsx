@@ -1,6 +1,5 @@
 import { Text, StyleSheet, View, Dimensions, Pressable, ScrollView } from 'react-native'
 import React, { Component, useState, useEffect } from 'react'
-import {LineChart} from "react-native-chart-kit"
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { FontAwesome6, FontAwesome } from '@expo/vector-icons';
 import { Ionicons } from '@expo/vector-icons';
@@ -118,99 +117,99 @@ export const IotDashboard = ({token, navigation, device_ID}: Token_bearer) => {
         </View>
         <View style={styles.chart_info_view}>
         <Text style={{marginLeft: 5, fontSize: 16, fontFamily: "Poppins-Bold", marginVertical:10}}>Biểu đồ nhiệt độ</Text>
-        <LineChart
-          data={{
-            // labels: ["January", "February", "March", "April", "May", "June"],
-            labels: temp_label.reverse(),
-            datasets: [
-              {
-                data: temp_data.length>0? temp_data.reverse(): [11]
-              },
-              {
-                data: [0],
-                withDots: false
-              },
-              {
-                data: [50],
-                withDots: false
-              }
-            ]
-          }}
-          width={Dimensions.get("window").width*0.9} // from react-native
-          height={220}
-          yAxisLabel=""
-          yAxisSuffix="°C"
-          yAxisInterval={1} // optional, defaults to 1
-          fromZero={true}
-          chartConfig={{
-            backgroundColor: "#1E1E1E",
-            backgroundGradientFrom: "#1E1E1E",
-            backgroundGradientTo: "#1E1E1E",
-            decimalPlaces: 2, // optional, defaults to 2dp
-            color: (opacity = 1) => `rgba(249,65,68, ${opacity})`,
-            labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
-            style: {
-              borderRadius: 16
-            },
-            propsForDots: {
-              r: "2",
-              strokeWidth: "1",
-              stroke: "#F94144"
-            },
-          }}
-        //   bezier
-          style={{
-            marginVertical: 8,
-            borderRadius: 16
-          }}
-        />
+        {/*<LineChart*/}
+        {/*  data={{*/}
+        {/*    // labels: ["January", "February", "March", "April", "May", "June"],*/}
+        {/*    labels: temp_label.reverse(),*/}
+        {/*    datasets: [*/}
+        {/*      {*/}
+        {/*        data: temp_data.length>0? temp_data.reverse(): [11]*/}
+        {/*      },*/}
+        {/*      {*/}
+        {/*        data: [0],*/}
+        {/*        withDots: false*/}
+        {/*      },*/}
+        {/*      {*/}
+        {/*        data: [50],*/}
+        {/*        withDots: false*/}
+        {/*      }*/}
+        {/*    ]*/}
+        {/*  }}*/}
+        {/*  width={Dimensions.get("window").width*0.9} // from react-native*/}
+        {/*  height={220}*/}
+        {/*  yAxisLabel=""*/}
+        {/*  yAxisSuffix="°C"*/}
+        {/*  yAxisInterval={1} // optional, defaults to 1*/}
+        {/*  fromZero={true}*/}
+        {/*  chartConfig={{*/}
+        {/*    backgroundColor: "#1E1E1E",*/}
+        {/*    backgroundGradientFrom: "#1E1E1E",*/}
+        {/*    backgroundGradientTo: "#1E1E1E",*/}
+        {/*    decimalPlaces: 2, // optional, defaults to 2dp*/}
+        {/*    color: (opacity = 1) => `rgba(249,65,68, ${opacity})`,*/}
+        {/*    labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,*/}
+        {/*    style: {*/}
+        {/*      borderRadius: 16*/}
+        {/*    },*/}
+        {/*    propsForDots: {*/}
+        {/*      r: "2",*/}
+        {/*      strokeWidth: "1",*/}
+        {/*      stroke: "#F94144"*/}
+        {/*    },*/}
+        {/*  }}*/}
+        {/*//   bezier*/}
+        {/*  style={{*/}
+        {/*    marginVertical: 8,*/}
+        {/*    borderRadius: 16*/}
+        {/*  }}*/}
+        {/*/>*/}
         <Text style={{marginLeft: 5, fontSize: 16, fontFamily: "Poppins-Bold"}}>Biểu đồ độ ẩm</Text>
-        <LineChart
-          data={{
-            // labels: ["January", "February", "March", "April", "May", "June"],
-            labels: humid_label.reverse(),
-            datasets: [
-              {
-                data: humid_data.length>0? humid_data.reverse(): [11]
-              },
-              {
-                data: [0],
-                withDots: false
-              },
-              {
-                data: [100],
-                withDots: false
-              }
-            ]
-          }}
-          width={Dimensions.get("window").width*0.9} // from react-native
-          height={220}
-          yAxisLabel=""
-          yAxisSuffix="%"
-          yAxisInterval={1} // optional, defaults to 1
-          fromZero={true}
-          chartConfig={{
-            backgroundColor: "#1E1E1E",
-            backgroundGradientFrom: "#1E1E1E",
-            backgroundGradientTo: "#1E1E1E",
-            decimalPlaces: 2, // optional, defaults to 2dp
-            color: (opacity = 1) => `rgba(13,64,164, ${opacity})`,
-            labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
-            style: {
-              borderRadius: 16
-            },
-            propsForDots: {
-              r: "2",
-              strokeWidth: "1",
-              stroke: "#F94144"
-            }
-          }}
-        //   bezier
-          style={{
-            marginVertical: 8,
-            borderRadius: 16
-          }}
-        />
+        {/*<LineChart*/}
+        {/*  data={{*/}
+        {/*    // labels: ["January", "February", "March", "April", "May", "June"],*/}
+        {/*    labels: humid_label.reverse(),*/}
+        {/*    datasets: [*/}
+        {/*      {*/}
+        {/*        data: humid_data.length>0? humid_data.reverse(): [11]*/}
+        {/*      },*/}
+        {/*      {*/}
+        {/*        data: [0],*/}
+        {/*        withDots: false*/}
+        {/*      },*/}
+        {/*      {*/}
+        {/*        data: [100],*/}
+        {/*        withDots: false*/}
+        {/*      }*/}
+        {/*    ]*/}
+        {/*  }}*/}
+        {/*  width={Dimensions.get("window").width*0.9} // from react-native*/}
+        {/*  height={220}*/}
+        {/*  yAxisLabel=""*/}
+        {/*  yAxisSuffix="%"*/}
+        {/*  yAxisInterval={1} // optional, defaults to 1*/}
+        {/*  fromZero={true}*/}
+        {/*  chartConfig={{*/}
+        {/*    backgroundColor: "#1E1E1E",*/}
+        {/*    backgroundGradientFrom: "#1E1E1E",*/}
+        {/*    backgroundGradientTo: "#1E1E1E",*/}
+        {/*    decimalPlaces: 2, // optional, defaults to 2dp*/}
+        {/*    color: (opacity = 1) => `rgba(13,64,164, ${opacity})`,*/}
+        {/*    labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,*/}
+        {/*    style: {*/}
+        {/*      borderRadius: 16*/}
+        {/*    },*/}
+        {/*    propsForDots: {*/}
+        {/*      r: "2",*/}
+        {/*      strokeWidth: "1",*/}
+        {/*      stroke: "#F94144"*/}
+        {/*    }*/}
+        {/*  }}*/}
+        {/*//   bezier*/}
+        {/*  style={{*/}
+        {/*    marginVertical: 8,*/}
+        {/*    borderRadius: 16*/}
+        {/*  }}*/}
+        {/*/>*/}
         </View>
         {/* <View style={{flex: 0.25}}>
           <Pressable onPress={navigation}>

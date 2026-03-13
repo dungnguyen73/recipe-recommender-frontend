@@ -9,7 +9,7 @@ import * as MediaLibrary from 'expo-media-library'
 import { Button } from "@/Components";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { RouteProp,useRoute } from "@react-navigation/native";
-import { User } from "@/types";
+import { User } from "../../Types";
 
 export interface ICameraProps {
   data: User | undefined;

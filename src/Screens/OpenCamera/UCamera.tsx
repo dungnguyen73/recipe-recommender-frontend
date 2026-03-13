@@ -147,7 +147,6 @@ const UCamera = (props: IOCameraProps) => {
 
 
   const ingredientList = useTypedSelector(state => state.home.ingredientId);
-  console.log(ingredientList);
 
   const [hasCameraPermission, setHasCameraPermission] =
     useState<boolean>(false);
@@ -301,7 +300,7 @@ const UCamera = (props: IOCameraProps) => {
     }
 
     const recipeData = { query: data.ingredients.join(",") };
-    console.log(recipeData);
+
     setIsRecipeLoading(true);
     recommenderRecipe(recipeData).unwrap()
       .then((res) => {

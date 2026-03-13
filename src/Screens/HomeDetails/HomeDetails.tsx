@@ -19,7 +19,7 @@ import { useAddFavoriteRecipeMutation, useRemoveFavoriteRecipeMutation } from "@
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "@/Store/reducers";
 import Toast from 'react-native-toast-message';
-import { RecommendRecipe } from "@/types";
+import { RecommendRecipe } from "@/Types";
 import { checkImageLink, convertTotalTime } from "@/Utils";
 import { TabView, SceneMap } from 'react-native-tab-view';
 import { OverViewRoute, IngredientsRoute, InstructionsRoute } from "./TabViewRecipe";
@@ -36,7 +36,6 @@ const widthImage = Dimensions.get('screen').width - 1;
 
 export const HomeDetails = (props: IHomeDetails) => {
   const { data, isLoading, route } = props;
-  console.log('res',data);
   const { userData } = useSelector((state: any) => state.auth);
   const dispatch = useDispatch();
   const [addFavoriteRecipe] = useAddFavoriteRecipeMutation();
@@ -121,12 +120,15 @@ export const HomeDetails = (props: IHomeDetails) => {
                 {userData ?
                   <IconButton names="heart" onPress={() => {
                     if (userData.user.favorite.includes(data?.id)) {
-                      removeFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.id as never] });
+                      removeFavoriteRecipe({
+                        id: userData.user._id ?? '', favorite: [data?.id as never],
+                        token: ""
+                      });
                       const updatedUserData = {
                         ...userData,
                         user: {
                           ...userData.user,
-                          favorite: userData.user.favorite.filter((id: number) => id !== data?.id),
+                          favorite: userData.user.favorite.filter((id: number) => id !== data.id),
                         },
                       };
                       setColor('white');
@@ -134,7 +136,10 @@ export const HomeDetails = (props: IHomeDetails) => {
                       showToast('error', 'Success', 'Thành công - món ăn đã được xóa khỏi danh mục yêu thích');
                       return;
                     }
-                    addFavoriteRecipe({ id: userData.user._id ?? '', favorite: [data?.id as never] });
+                    addFavoriteRecipe({
+                      id: userData.user._id ?? '', favorite: [data?.id as never],
+                      token: ""
+                    });
                     const updatedUserData = {
                       ...userData,
                       user: {
