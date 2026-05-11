@@ -1,37 +1,72 @@
-# Lopremid-react-native-expo-redux-template
- 
-#Update version
-yarn add expo@latest
+# RecipeLens Frontend
 
-The following packages should be updated for best compatibility with the installed expo version:
-  expo@50.0.8 - expected version: ~50.0.13  => yarn add expo@~50.0.13 
-                                            or npm install expo@~50.0.13
+Welcome to the frontend application for **RecipeLens**, a comprehensive mobile app built with React Native and Expo. RecipeLens helps users discover, manage, and explore recipes, featuring advanced capabilities like ingredient recognition via camera and IoT dashboard integration.
 
-  expo-camera@14.0.5 - expected version: ~14.1.1 => yarn add expo-camera@~14.1.1
-                                            or npm install expo-camera@~14.1.1
+## 🚀 Features
 
-  expo-updates@0.24.11 - expected version: ~0.24.12 => yarn add expo-updates@~0.24.12
-                                            or npm install expo-updates@~0.24.12
+* **Recipe Discovery & Search:** Search for recipes, view detailed instructions, and explore ingredients using the Spoonacular API.
+* **Camera Integration:** Recognize ingredients or recipes directly using the device camera.
+* **Smart Kitchen / IoT Dashboard:** Connect and monitor smart kitchen appliances via the IoT Dashboard.
+* **User Authentication:** Secure login, registration, and onboarding flows.
+* **Personalized Experience:** Save favorite recipes, manage your user profile, and track dietary preferences.
+* **Interactive UI:** Smooth navigation with bottom tabs, dynamic animations (Lottie), and a polished design system using NativeBase and React Native Paper.
 
+## 🛠️ Tech Stack
 
-#install NestJs for backend 
-npm i -g @nestjs/cli
+* **Framework:** [React Native](https://reactnative.dev/) & [Expo](https://expo.dev/)
+* **State Management:** [Redux Toolkit](https://redux-toolkit.js.org/) with Redux Persist
+* **Navigation:** [React Navigation](https://reactnavigation.org/) (Native Stack & Bottom Tabs)
+* **UI Components:** [NativeBase](https://nativebase.io/), [React Native Paper](https://reactnativepaper.com/), Styled Components
+* **API Integration:** Axios (communicating with Spoonacular and backend services)
+* **Other Tools:** Lottie (animations), AsyncStorage, i18n-js (localization)
 
-#install indicator lib
-npm install react-native-indicator --save 
-npm install @react-native-community/art --save
+## 📁 Project Structure
 
+The codebase is modular and organized within the `src/` directory:
 
-#install bottom bar package : https://github.com/hoaphantn7604/react-native-curved-bottom-bar?tab=readme-ov-file
+* `Components/`: Reusable, generic UI components.
+* `Config/`: Application environment and configuration settings.
+* `Hooks/`: Custom reusable React hooks.
+* `Localization/`: Multi-language and internationalization support.
+* `Navigation/`: App routing and navigation stacks.
+* `Screens/`: Main application screens (e.g., Home, Login, RecipeDetailAll, Camera, IoTDashboard).
+* `Services/`: API calls and external service integrations.
+* `Store/`: Redux store configuration, actions, and reducers.
+* `Theme/`: Centralized styling, colors, and layout variables.
+* `Utils/`: Helper functions, formatters, and generic utilities.
 
-npm install react-native-curved-bottom-bar --save
+## 🏃‍♂️ Getting Started
 
-npx expo install react-native-svg
+### Prerequisites
 
-npm install @react-navigation/native
-npx expo install react-native-screens react-native-safe-area-context
-npm install @react-navigation/bottom-tabs
-npx expo install @expo/vector-icons 
+* Node.js (v18+ recommended)
+* Expo CLI
+* Expo Go app installed on your iOS or Android device (for physical device testing)
 
+### Installation
 
-#Start with :  npx expo start
+1. **Install dependencies:**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+
+2. **Start the development server:**
+   ```bash
+   npm start
+   # or
+   npx expo start
+   ```
+
+3. **Run the app:**
+   * Press `a` in the terminal to open on an Android emulator.
+   * Press `i` in the terminal to open on an iOS simulator.
+   * Scan the generated QR code with the Expo Go app to run on a physical device.
+
+## 📜 Available Scripts
+
+* `npm start`: Starts the Expo development server.
+* `npm run android`: Runs the app on Android.
+* `npm run ios`: Runs the app on iOS.
+* `npm run web`: Runs the application in a web browser.
